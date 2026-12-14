@@ -1,0 +1,21 @@
+{
+  "name": "wiseworld",
+  "private": true,
+  "version": "0.1.0",
+  "description": "WiseWorld: work experience, internships, schemes and jobs for computing, engineering, science and healthcare students and graduates.",
+  "scripts": {
+    "setup": "npm install && npm --prefix server install && npm --prefix client install",
+    "dev": "concurrently -n api,web -c blue,yellow \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "test": "npm --prefix server test",
+    "test:mongo": "npm --prefix server run test:mongo",
+    "build": "npm --prefix client run build",
+    "import": "npm --prefix server run import",
+    "start": "node server/src/index.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,217 @@
+// Starter dates for the calendar, checked on 4 December 2026.
+// Each entry links to where the date came from. "expected: true" means the date is
+// estimated from last year's timetable and must be confirmed on the official site.
+// Run `npm run seed:calendar` to add or update these (matched by `key`).
+const CHECKED = '2026-12-04';
+
+module.exports = [
+  // ---------- Healthcare: medical and scientific training posts ----------
+  {
+    key: 'specialty-training-2027-round-2',
+    title: 'Medical specialty training 2027, Round 2',
+    organisation: 'NHS England Medical Specialty Recruitment',
+    type: 'training_post',
+    fields: ['healthcare'],
+    summary:
+      'Mainly higher specialty posts (ST3 and above). Apply on Oriel. Prioritisation rules under the Medical Training (Prioritisation) Act 2026 apply this year, so check which group you are in.',
+    closesOn: '2026-12-10',
+    keyDates: [{ on: '2026-12-15', label: 'Deadline to ask for a review of your prioritisation status (17:00)' }],
+    startsLabel: 'From August 2027',
+    url: 'https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/prioritisation-for-specialty-recruitment',
+  },
+  {
+    key: 'specialty-training-2027-round-3',
+    title: 'Medical specialty training, Round 3 (February 2028 starts)',
+    organisation: 'NHS England Medical Specialty Recruitment',
+    type: 'training_post',
+    fields: ['healthcare'],
+    summary: 'Core, run-through and ST3+ posts starting between January and March 2028. Not every specialty advertises in this round.',
+    closesOn: '2027-07-29',
+    startsLabel: 'January to March 2028',
+    url: 'https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/overview-of-specialty-training/recruitment-timelines',
+  },
+  {
+    key: 'ukfp-2027-preferencing',
+    title: 'UK Foundation Programme 2027: preferencing deadline',
+    organisation: 'UK Foundation Programme Office',
+    type: 'training_post',
+    fields: ['healthcare'],
+    summary: 'For final-year medical students who applied in October 2026. Finish ranking your preferences on Oriel by midday.',
+    closesOn: '2027-02-10',
+    closesTime: '12:00',
+    startsLabel: 'August 2027',
+    url: 'https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/',
+  },
+  {
+    key: 'ukfp-2028-application-window',
+    title: 'UK Foundation Programme 2028 application window',
+    organisation: 'UK Foundation Programme Office',
+    type: 'training_post',
+    fields: ['healthcare'],
+    summary:
+      'The two-week national window for final-year medical students. Last year it ran from 23 September to 7 October. Non-UK graduates apply through the eligibility route in July first.',
+    opensOn: '2027-09',
+    closesOn: '2027-10',
+    expected: true,
+    startsLabel: 'August 2028',
+    url: 'https://foundationprogramme.nhs.uk/',
+  },
+  {
+    key: 'stp-2027-direct-entry',
+    title: 'NHS Scientist Training Programme (STP) 2027',
+    organisation: 'National School of Healthcare Science',
+    type: 'training_post',
+    fields: ['science', 'healthcare'],
+    summary:
+      'A paid 3-year NHS programme to become a clinical scientist, with a master’s degree included. Applications usually open in January for a September start. Last year’s deadline was 19 January.',
+    opensOn: '2027-01',
+    expected: true,
+    startsLabel: 'September 2027',
+    url: 'https://nshcs.hee.nhs.uk/programmes/stp/applicants/',
+  },
+
+  // ---------- Graduate schemes ----------
+  {
+    key: 'nhs-gmts-2028',
+    title: 'NHS Graduate Management Training Scheme (2028 entry)',
+    organisation: 'NHS England',
+    type: 'scheme',
+    fields: ['computing', 'engineering', 'science', 'healthcare'],
+    summary:
+      'Paid NHS leadership scheme with general management, finance, HR and health informatics routes. Open to any degree. The 2027 round closed on 28 October 2026.',
+    opensOn: '2027-09',
+    closesOn: '2027-10',
+    expected: true,
+    startsLabel: 'September 2028',
+    url: 'https://www.prospects.ac.uk/employer-profiles/nhs-graduate-management-training-scheme-gmts-30968',
+  },
+  {
+    key: 'civil-service-fast-stream-2028',
+    title: 'Civil Service Fast Stream (2028 entry)',
+    organisation: 'Civil Service',
+    type: 'scheme',
+    fields: ['computing', 'engineering', 'science', 'healthcare'],
+    summary:
+      'Government graduate programme with Science and Engineering, Digital, Data and Technology, and other schemes. Most accept a 2:2. The 2027 round closed on 5 November 2026.',
+    opensOn: '2027-10',
+    closesOn: '2027-11',
+    expected: true,
+    startsLabel: 'September 2028',
+    url: 'https://www.civil-service-careers.gov.uk/fast-stream',
+  },
+
+  // ---------- Internships ----------
+  {
+    key: 'fast-stream-summer-internship-2028',
+    title: 'Fast Stream Summer Internship Programme (2028)',
+    organisation: 'Civil Service',
+    type: 'internship',
+    fields: ['computing', 'engineering', 'science', 'healthcare'],
+    summary:
+      'A paid two-month summer internship in a government department, for undergraduates from lower socio-economic backgrounds. A good review can fast-track a later Fast Stream application.',
+    opensOn: '2027-10',
+    closesOn: '2027-11',
+    expected: true,
+    startsLabel: 'July 2028',
+    url: 'https://www.civil-service-careers.gov.uk/fast-stream/fs-summer-internship-programme',
+  },
+  {
+    key: 'barclays-technology-developer-internship-2027',
+    title: 'Technology Developer Summer Internship 2027',
+    organisation: 'Barclays',
+    type: 'internship',
+    fields: ['computing'],
+    summary:
+      'Software internship in London, Glasgow, Knutsford and Northampton. The advert says Barclays accepts applicants who need visa sponsorship. May close early, so apply soon.',
+    rolling: true,
+    startsLabel: 'June 2027',
+    url: 'https://search.jobs.barclays/job/london/2027-technology-developer-summer-internship-programme-london/13015/100411086928',
+  },
+  {
+    key: 'hsbc-engineering-internship-2027',
+    title: 'Engineering Internship 2027',
+    organisation: 'HSBC',
+    type: 'internship',
+    fields: ['computing'],
+    summary: 'Software engineering internship in HSBC’s technology teams. Applications are reviewed as they arrive and it may close before the advertised date.',
+    rolling: true,
+    startsLabel: 'Summer 2027',
+    url: 'https://www.brightnetwork.co.uk/graduate-jobs/hsbc/engineering-internship-2027',
+  },
+
+  // ---------- Placements (year in industry) ----------
+  {
+    key: 'lloyds-software-engineer-placement-2027',
+    title: 'Software Engineer Industrial Placement 2027',
+    organisation: 'Lloyds Banking Group',
+    type: 'placement',
+    fields: ['computing'],
+    summary: 'A year-long software engineering placement for students on a sandwich degree.',
+    closesOn: '2026-12-13',
+    startsLabel: '2027',
+    url: 'https://www.brightnetwork.co.uk/application-deadlines/jobs/industrial-placements/technology/',
+  },
+  {
+    key: 'wsp-year-in-industry-2027',
+    title: '2027 Year in Industry Placements',
+    organisation: 'WSP',
+    type: 'placement',
+    fields: ['engineering'],
+    summary: 'Civil, chemical, geotechnical, mechanical, electrical, water, environmental and systems engineering placements across the UK.',
+    closesOn: '2026-12-31',
+    startsLabel: 'September 2027',
+    url: 'https://www.gradcracker.com/hub/408/wsp/work-placement-internship/85094/2027-year-in-industry-placements-uk',
+  },
+  {
+    key: 'airbus-uk-placements-2027',
+    title: 'UK industrial placements 2027/28',
+    organisation: 'Airbus',
+    type: 'placement',
+    fields: ['engineering', 'computing'],
+    summary: 'Opened in September 2026 and closes once there are enough candidates, so apply as early as you can.',
+    rolling: true,
+    startsLabel: '2027/28 academic year',
+    url: 'https://www.airbus.com/en/careers/students/uk-industry-placement',
+  },
+  {
+    key: 'john-innes-year-in-industry-2028',
+    title: 'Year in Industry research placements (2028 intake)',
+    organisation: 'John Innes Centre',
+    type: 'placement',
+    fields: ['science'],
+    summary:
+      'Paid 9 to 12-month plant and microbial science projects in Norwich, for students on a degree with a placement year. Last year applications ran from 16 September to 18 October.',
+    opensOn: '2027-09',
+    closesOn: '2027-10',
+    expected: true,
+    startsLabel: 'September 2028',
+    url: 'https://www.jic.ac.uk/training-careers/year-in-industry/',
+  },
+
+  // ---------- Research and lab placements ----------
+  {
+    key: 'raeng-research-ready-2027',
+    title: 'Research Ready summer placements 2027',
+    organisation: 'Royal Academy of Engineering',
+    type: 'research_placement',
+    fields: ['engineering'],
+    summary: 'Paid summer research placements in university engineering departments. Details for students are due from mid-January 2027.',
+    opensOn: '2027-01',
+    expected: true,
+    startsLabel: 'Summer 2027',
+    url: 'https://raeng.org.uk/programmes-and-prizes/programmes/uk-grants-and-prizes/support-for-research/research-ready/how-to-apply',
+  },
+  {
+    key: 'cambridge-repps-trep-2027',
+    title: 'Cambridge research placements in physical sciences and technology',
+    organisation: 'University of Cambridge',
+    type: 'research_placement',
+    fields: ['science', 'computing', 'engineering'],
+    summary:
+      'Summer research placements (Cam REPPS and TREP) for undergraduates from under-represented groups who are thinking about postgraduate study. Last year’s deadline was 9 March.',
+    closesOn: '2027-03',
+    expected: true,
+    startsLabel: 'Summer 2027',
+    url: 'https://www.postgraduate.study.cam.ac.uk/events/placements',
+  },
+].map((entry) => ({ status: 'published', checkedAt: new Date(CHECKED), ...entry }));

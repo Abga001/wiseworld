@@ -1,0 +1,39 @@
+{
+  "count": 2,
+  "results": [
+    {
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "id": "5012345678",
+      "title": "Graduate <strong>Software</strong> Engineer",
+      "description": "Join our early careers programme in Manchester. Hybrid working, 3 days in the office. We can sponsor a Skilled Worker visa for the right candidate...",
+      "company": { "__CLASS__": "Adzuna::API::Response::Company", "display_name": "Kestrel Data Ltd" },
+      "location": {
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Manchester, Greater Manchester",
+        "area": ["UK", "North West England", "Greater Manchester", "Manchester"]
+      },
+      "latitude": 53.4808,
+      "longitude": -2.2426,
+      "salary_min": 32000,
+      "salary_max": 36000,
+      "salary_is_predicted": "0",
+      "contract_type": "permanent",
+      "contract_time": "full_time",
+      "created": "2026-11-30T09:12:00Z",
+      "redirect_url": "https://www.adzuna.co.uk/jobs/land/ad/5012345678?se=abc",
+      "category": { "__CLASS__": "Adzuna::API::Response::Category", "tag": "it-jobs", "label": "IT Jobs" }
+    },
+    {
+      "id": "5012345999",
+      "title": "Summer Data Science Intern",
+      "description": "Paid 10 week internship. Fully remote.",
+      "company": { "display_name": "Northlight Analytics" },
+      "location": { "display_name": "London", "area": ["UK", "London"] },
+      "salary_min": 25000,
+      "salary_is_predicted": "1",
+      "created": "2026-11-29T10:00:00Z",
+      "redirect_url": "https://www.adzuna.co.uk/jobs/land/ad/5012345999",
+      "category": { "tag": "it-jobs", "label": "IT Jobs" }
+    }
+  ]
+}

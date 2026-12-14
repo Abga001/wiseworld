@@ -1,0 +1,503 @@
+/* ---------- hero: full-bleed block, swap in a photo or video later ---------- */
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-areas: 'left text right';
+  min-height: min(78vh, 760px);
+  padding-right: 56px; /* room for the side label */
+  background: var(--ink);
+  color: var(--white);
+  overflow: hidden;
+}
+
+.heroPhoto {
+  position: relative;
+  overflow: hidden;
+  background: transparent; /* the faded edges show the black hero behind */
+}
+
+/* Each photo fades to black towards the middle, so both blend into the text panel.
+   They reach a little under the text column to give the fade more room. */
+.photoLeft {
+  grid-area: left;
+  margin-right: -18%;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 40%, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.25) 82%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 40%, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.25) 82%, transparent 100%);
+}
+.photoRight {
+  grid-area: right;
+  margin-left: -18%;
+  -webkit-mask-image: linear-gradient(to left, #000 0%, #000 40%, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.25) 82%, transparent 100%);
+  mask-image: linear-gradient(to left, #000 0%, #000 40%, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.25) 82%, transparent 100%);
+}
+
+.heroPhoto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.06);
+  transition:
+    opacity 1.2s ease,
+    transform 1.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.photoLeft img {
+  object-position: 40% 50%;
+}
+.photoRight img {
+  object-position: 78% 50%;
+}
+.heroPhoto img.photoIn {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.heroInner {
+  grid-area: text;
+  position: relative;
+  z-index: 1; /* above the faded photo edges */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 28px;
+  padding: 48px 24px;
+  animation: heroText 0.9s ease 0.1s both;
+}
+
+@keyframes heroText {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Phones and small tablets: the two photos sit side by side above the text. */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'left right'
+      'text text';
+    grid-template-rows: clamp(220px, 46vw, 380px) auto;
+    min-height: 0;
+  }
+  /* On smaller screens the photos sit above the text, so they fade down into it instead. */
+  .photoLeft,
+  .photoRight {
+    margin: 0;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 50%, rgba(0, 0, 0, 0.55) 76%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 50%, rgba(0, 0, 0, 0.55) 76%, transparent 100%);
+  }
+  .heroInner {
+    padding: 36px 20px 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroPhoto img {
+    transition: opacity 0.4s ease;
+    transform: none;
+  }
+  .heroPhoto img.photoIn {
+    transform: none;
+  }
+  .heroInner {
+    animation: none;
+  }
+}
+
+.heroTitle {
+  font-size: clamp(40px, 6.2vw, 104px);
+  font-stretch: 125%;
+  line-height: 0.92;
+  letter-spacing: 0;
+}
+
+.heroLead {
+  max-width: 560px;
+  font-size: 18px;
+  color: #e6e6e6;
+}
+
+.heroButtons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  max-width: 620px;
+}
+
+.heroButtons .heroButton {
+  background: var(--white);
+  color: var(--ink);
+  border-color: var(--white);
+}
+.heroButtons .heroButton:hover {
+  background: var(--ink);
+  color: var(--white);
+}
+
+/* Vertical cobalt label down the right edge */
+.sideLabel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 56px;
+  background: var(--blue);
+  color: var(--white);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 28px;
+}
+.sideLabel span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 112%;
+  text-transform: uppercase;
+  font-size: 24px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* ---------- grid of opportunity types ---------- */
+.section {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 56px 24px 0;
+}
+
+.sectionTitle {
+  font-size: clamp(28px, 4vw, 44px);
+  margin-bottom: 28px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 16px;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.tileArt {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  aspect-ratio: 4 / 5;
+  background: var(--grey);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 125%;
+  font-size: clamp(120px, 14vw, 220px);
+  line-height: 1;
+  transition: background 0.15s, color 0.15s;
+}
+.tile:hover .tileArt {
+  background: var(--ink);
+  color: var(--white);
+}
+.tile:nth-child(2):hover .tileArt {
+  background: var(--blue);
+}
+.tile:nth-child(3):hover .tileArt {
+  background: var(--orange);
+}
+
+/* With a photo: the photo fills the tile, a dark tint keeps the white letter readable,
+   and on hover the photo zooms a little and the tint takes the tile's colour. */
+.tileLetter {
+  position: relative;
+  z-index: 2;
+}
+.tilePhoto {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tileHasPhoto {
+  color: var(--white);
+  background: var(--ink);
+  align-items: flex-end; /* letter sits low, so faces in the photo stay clear */
+  padding-bottom: 6%;
+}
+.tileHasPhoto::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, 0.6) 100%);
+  transition: background 0.3s ease;
+}
+/* Film grain: fine noise blended over the photo, like a printed magazine. */
+.tileHasPhoto::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.9;
+  mix-blend-mode: overlay;
+}
+.tileHasPhoto .tilePhoto {
+  filter: contrast(1.05) saturate(0.9);
+}
+.tile:hover .tileHasPhoto .tilePhoto {
+  transform: scale(1.05);
+}
+.tile:hover .tileHasPhoto::after {
+  background: rgba(0, 0, 0, 0.6);
+}
+.tile:nth-child(2):hover .tileHasPhoto::after {
+  background: rgba(43, 95, 180, 0.72);
+}
+.tile:nth-child(3):hover .tileHasPhoto::after {
+  background: rgba(201, 63, 26, 0.72);
+}
+.tile:focus-visible .tileArt {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tilePhoto {
+    transition: none;
+  }
+  .tile:hover .tileHasPhoto .tilePhoto {
+    transform: none;
+  }
+}
+
+.tileTitle {
+  font-size: 17px;
+  font-stretch: 105%;
+  letter-spacing: 0.04em;
+}
+
+.tileText {
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+/* ---------- guides ---------- */
+.deadlines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--ink);
+  border-left: 1px solid var(--ink);
+}
+
+.deadline {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 20px;
+  border-right: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.deadlineDate {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 125%;
+  font-size: clamp(36px, 4vw, 56px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.deadlineKind {
+  padding: 3px 8px;
+  font-size: 11px;
+  background: var(--orange);
+  color: var(--white);
+}
+.deadlineOpens {
+  background: var(--blue);
+}
+
+.deadlineTitle {
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+.deadlineTitle:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.deadlineOrg {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 900px) {
+  .deadlines {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.guidesHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.guideList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+}
+
+.guideRow {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--ink);
+  color: var(--ink);
+  text-decoration: none;
+}
+.guideRow:hover {
+  background: var(--ink);
+  color: var(--white);
+}
+.guideRow:hover .guideMeta {
+  color: #d9d9d9;
+}
+
+.guideNum {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 125%;
+  font-size: 32px;
+  padding-left: 12px;
+}
+
+.guideTitle {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 112%;
+  text-transform: uppercase;
+  font-size: clamp(17px, 2vw, 24px);
+  line-height: 1.1;
+}
+
+.guideMeta {
+  font-size: 12px;
+  color: var(--ink-soft);
+  padding-right: 12px;
+}
+
+/* ---------- closing block ---------- */
+.closing {
+  max-width: 1440px;
+  margin: 72px auto 72px;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.statement {
+  font-size: clamp(32px, 6vw, 80px);
+  font-stretch: 125%;
+  line-height: 0.95;
+  max-width: 1100px;
+}
+
+.closingButtons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+  max-width: 620px;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    padding-right: 48px;
+  }
+  .heroInner {
+    padding: 32px 16px 40px;
+    gap: 22px;
+  }
+  .heroLead {
+    font-size: 16px;
+  }
+  .heroButtons {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .sideLabel {
+    width: 48px;
+  }
+  .sideLabel span {
+    font-size: 20px;
+  }
+  .section,
+  .closing {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .section {
+    padding-top: 40px;
+  }
+  .grid {
+    gap: 24px 10px;
+  }
+  .tileArt {
+    font-size: 110px;
+  }
+  .tileText {
+    display: none;
+  }
+  .guideRow {
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+  .guideNum {
+    font-size: 22px;
+    padding-left: 0;
+  }
+  .guideMeta {
+    grid-column: 2;
+    padding-right: 0;
+  }
+}

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nhsSearch>
+  <totalPages>2</totalPages>
+  <pageNo>1</pageNo>
+  <vacancyDetails>
+    <id>C9123-26-0417</id>
+    <reference>C9123-26-0417</reference>
+    <title>Newly Qualified Staff Nurse - Preceptorship Programme</title>
+    <description>&lt;p&gt;Join our &lt;strong&gt;preceptorship&lt;/strong&gt; programme for newly qualified nurses.&lt;/p&gt;&lt;p&gt;Applications from job seekers who require current Skilled Worker sponsorship to work in the UK are welcome and will be considered alongside all other applications.&lt;/p&gt;</description>
+    <employer>Leeds Teaching Hospitals NHS Trust</employer>
+    <type>Permanent</type>
+    <workingPattern>Full time</workingPattern>
+    <salary>£31,049 to £37,796 a year</salary>
+    <closeDate>2099-12-31</closeDate>
+    <postDate>2026-11-28</postDate>
+    <url>https://www.jobs.nhs.uk/candidate/jobadvert/C9123-26-0417</url>
+    <locations>
+      <location>
+        <locationName>St James's University Hospital</locationName>
+        <postcode>LS9 7TF</postcode>
+      </location>
+    </locations>
+  </vacancyDetails>
+  <vacancyDetails>
+    <title>Trainee Pharmacist (Foundation Year)</title>
+    <description>Foundation training year for pharmacy graduates. We are unable to offer visa sponsorship for this post.</description>
+    <employerName>Royal Brompton Hospital</employerName>
+    <contractType>Fixed term: 12 months</contractType>
+    <salary>£29,970 a year</salary>
+    <closingDate>2099-11-15</closingDate>
+    <publicationDate>2026-11-25</publicationDate>
+    <url>https://www.jobs.nhs.uk/candidate/jobadvert/B0456-26-2210</url>
+    <location>London</location>
+  </vacancyDetails>
+  <vacancyDetails>
+    <title>Consultant Cardiologist</title>
+    <description>Senior post.</description>
+    <employer>Somewhere NHS Trust</employer>
+    <salary>£105,504 to £139,882 a year</salary>
+    <closeDate>2020-01-01</closeDate>
+    <url>https://www.jobs.nhs.uk/candidate/jobadvert/X0001-20-0001</url>
+  </vacancyDetails>
+</nhsSearch>

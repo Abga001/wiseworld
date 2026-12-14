@@ -1,0 +1,153 @@
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 40px 24px 72px;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.title {
+  font-size: clamp(30px, 5vw, 52px);
+  font-stretch: 120%;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px;
+  border: 1px solid var(--ink);
+}
+
+.formTitle {
+  font-size: 24px;
+  font-stretch: 115%;
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.dates {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-top: 6px;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+}
+.check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ink);
+}
+
+.textarea {
+  min-height: 90px;
+  padding-top: 12px;
+  resize: vertical;
+}
+
+.advanced summary {
+  cursor: pointer;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.formButtons {
+  display: flex;
+  gap: 10px;
+}
+
+.listTitle {
+  margin: 48px 0 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ink);
+  font-size: 24px;
+  font-stretch: 115%;
+}
+
+.entries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.entry {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.entryMeta {
+  margin: 0;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+.entryTitle {
+  margin: 4px 0 0;
+  font-weight: 600;
+}
+
+.org {
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.entryDates {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.entryButtons {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  flex: none;
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding: 28px 16px 56px;
+  }
+  .form {
+    padding: 18px;
+  }
+  .twoCol,
+  .dates {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .entry {
+    flex-direction: column;
+  }
+}

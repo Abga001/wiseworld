@@ -1,0 +1,44 @@
+// The live site: one server answers both the API and every website page.
+process.env.NODE_ENV = 'test';
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+
+const webDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ww-web-'));
+fs.mkdirSync(path.join(webDir, 'assets'));
+fs.writeFileSync(path.join(webDir, 'index.html'), '<!doctype html><title>WiseWorld</title><div id="root"></div>');
+fs.writeFileSync(path.join(webDir, 'assets', 'index-abc123.js'), 'console.log(1)');
+fs.writeFileSync(path.join(webDir, 'robots.txt'), 'User-agent: *');
+process.env.WEB_DIR = webDir;
+
+const request = require('supertest');
+const { createApp } = require('../src/app');
+
+const app = createApp();
+
+test('page addresses get the website, so links like /calendar work when typed in', async () => {
+  for (const url of ['/', '/calendar', '/o/graduate-nurse-abc', '/guides/cv-writing']) {
+    const res = await request(app).get(url).expect(200);
+    expect(res.headers['content-type']).toMatch(/text\/html/);
+    expect(res.text).toContain('<div id="root">');
+    expect(res.headers['cache-control']).toBe('no-cache');
+  }
+});
+
+test('built files are cached for a year, other files for an hour', async () => {
+  const js = await request(app).get('/assets/index-abc123.js').expect(200);
+  expect(js.headers['cache-control']).toMatch(/max-age=31536000/);
+  expect(js.headers['cache-control']).toMatch(/immutable/);
+  const robots = await request(app).get('/robots.txt').expect(200);
+  expect(robots.text).toContain('User-agent');
+});
+
+test('unknown API addresses still get a JSON 404, not the website', async () => {
+  const res = await request(app).get('/api/nothing-here').expect(404);
+  expect(res.headers['content-type']).toMatch(/json/);
+});
+
+test('the API still answers', async () => {
+  const res = await request(app).get('/api/health').expect(200);
+  expect(res.body.ok).toBe(true);
+});

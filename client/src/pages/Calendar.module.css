@@ -1,0 +1,660 @@
+.page {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 40px 24px 72px;
+}
+
+/* ---------- header ---------- */
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.title {
+  font-size: clamp(36px, 6vw, 72px);
+  font-stretch: 125%;
+  line-height: 0.95;
+}
+
+.lede {
+  margin: 14px 0 0;
+  max-width: 620px;
+  font-size: 17px;
+  color: var(--ink-soft);
+}
+
+.viewToggle {
+  display: inline-flex;
+  border: 1px solid var(--ink);
+}
+
+.toggle {
+  min-height: 44px;
+  min-width: 88px;
+  padding: 0 18px;
+  border: none;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 13px;
+  cursor: pointer;
+}
+.toggle + .toggle {
+  border-left: 1px solid var(--ink);
+}
+.toggleOn {
+  background: var(--ink);
+  color: var(--white);
+}
+
+/* ---------- type tabs and filters ---------- */
+.tabs {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  flex: none;
+  min-height: 52px;
+  padding: 0 20px;
+  border: none;
+  border-right: 1px solid var(--rule-soft);
+  background: none;
+  color: var(--ink);
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tab:hover {
+  background: var(--grey);
+}
+.tabOn,
+.tabOn:hover {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.filterRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 16px 0;
+}
+
+.selectWrap {
+  display: inline-flex;
+}
+
+.select {
+  min-height: 44px;
+  padding: 0 34px 0 14px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--white)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E")
+    no-repeat right 12px center;
+  appearance: none;
+  font-size: 13px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.pill {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 14px;
+  border: 1px solid var(--ink);
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+}
+.pill:hover {
+  background: var(--grey);
+}
+.pill:focus-within {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+.pillOn,
+.pillOn:hover {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.legend {
+  margin-left: auto;
+  display: flex;
+  gap: 16px;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+}
+
+/* ---------- colour keys (shared by chips, dots and legend) ---------- */
+.chipCloses {
+  background: var(--orange);
+  color: var(--white);
+}
+.chipOpens {
+  background: var(--blue);
+  color: var(--white);
+}
+.chipKey {
+  background: var(--ink);
+  color: var(--white);
+}
+.chipJob {
+  background: var(--grey);
+  color: var(--ink);
+}
+
+/* ---------- month view ---------- */
+.monthBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0 16px;
+}
+
+.monthTitle {
+  font-size: clamp(22px, 3.4vw, 40px);
+  font-stretch: 120%;
+  text-align: center;
+}
+
+.monthNavRight {
+  display: flex;
+  gap: 8px;
+}
+
+.navButton {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--ink);
+  background: var(--white);
+  color: var(--ink);
+  font-size: 13px;
+  cursor: pointer;
+}
+.navButton:hover {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.undated {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  background: var(--grey);
+  font-size: 14px;
+}
+.undated :global(.caps) {
+  font-size: 12px;
+}
+
+.dim {
+  opacity: 0.45;
+  transition: opacity 0.15s;
+}
+
+.grid {
+  border-top: 1px solid var(--ink);
+  border-left: 1px solid var(--ink);
+}
+
+.weekdays,
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.weekday {
+  padding: 8px 10px;
+  border-right: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  font-size: 11px;
+}
+
+.cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  min-height: 118px;
+  padding: 8px;
+  border: none;
+  border-right: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  background: var(--white);
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.cell:hover {
+  background: var(--grey);
+}
+.cell:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: -3px;
+}
+
+.outside {
+  color: #9a9a9a;
+}
+.outside .chip {
+  opacity: 0.55;
+}
+
+.num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.today .num {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.selected {
+  box-shadow: inset 0 0 0 3px var(--ink);
+}
+
+.chips {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.chip {
+  display: block;
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.moreChip {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 0 6px;
+}
+
+.dots {
+  display: none;
+  gap: 3px;
+  justify-content: center;
+}
+.dots i {
+  display: block;
+  width: 7px;
+  height: 7px;
+}
+
+.dayHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin: 36px 0 4px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ink);
+}
+
+/* ---------- event rows ---------- */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 20px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.when {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: 12px;
+}
+
+.whenBig {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 120%;
+  font-size: 44px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.whenMonth {
+  font-size: 26px;
+  font-stretch: 100%;
+}
+
+.body {
+  min-width: 0;
+}
+
+.kind {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 3px 8px;
+  font-size: 11px;
+}
+.closes {
+  background: var(--orange);
+  color: var(--white);
+}
+.opens {
+  background: var(--blue);
+  color: var(--white);
+}
+.keyDate {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.rowTitle {
+  font-size: clamp(18px, 2vw, 22px);
+  font-stretch: 110%;
+  line-height: 1.15;
+  margin: 0;
+}
+.rowTitle a {
+  color: inherit;
+  text-decoration: none;
+}
+.rowTitle a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.meta {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.keyLabel {
+  margin: 8px 0 0;
+  font-weight: 600;
+}
+
+.summary {
+  margin: 10px 0 0;
+  max-width: 760px;
+  font-size: 15px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-top: 14px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--ink);
+  font-size: 11px;
+  color: var(--ink);
+}
+.tagExpected {
+  border-style: dashed;
+}
+
+.official {
+  font-size: 12px;
+  color: var(--ink);
+  text-underline-offset: 4px;
+}
+
+/* "Add to calendar" uses <details>, so it works without JavaScript and with a keyboard. */
+.add {
+  position: relative;
+}
+.addButton {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--ink);
+  font-size: 12px;
+  cursor: pointer;
+}
+.addButton::-webkit-details-marker {
+  display: none;
+}
+.addButton::after {
+  content: '+';
+  margin-left: 8px;
+  font-size: 15px;
+}
+.add[open] .addButton {
+  background: var(--ink);
+  color: var(--white);
+}
+.add[open] .addButton::after {
+  content: '−';
+}
+.addMenu {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--ink);
+  background: var(--white);
+}
+.addMenu a {
+  padding: 12px 14px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 14px;
+}
+.addMenu a + a {
+  border-top: 1px solid var(--rule-soft);
+}
+.addMenu a:hover {
+  background: var(--grey);
+}
+
+.emptyLine {
+  padding: 22px 0;
+  color: var(--ink-soft);
+}
+
+/* ---------- list view ---------- */
+.group + .group {
+  margin-top: 28px;
+}
+
+.groupTitle {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 14px 0 12px;
+  background: var(--white);
+  border-bottom: 1px solid var(--ink);
+  font-size: clamp(22px, 3vw, 34px);
+  font-stretch: 120%;
+}
+
+/* ---------- rolling ---------- */
+.rolling {
+  margin-top: 56px;
+}
+
+.sectionTitle {
+  font-size: clamp(20px, 2.6vw, 28px);
+  font-stretch: 115%;
+  margin: 0;
+}
+
+.sectionNote {
+  margin: 6px 0 0;
+  color: var(--ink-soft);
+}
+
+.rollingList {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  border-top: 1px solid var(--ink);
+  border-left: 1px solid var(--ink);
+}
+
+.rollingItem {
+  padding: 18px;
+  border-right: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+/* ---------- subscribe ---------- */
+.subscribe {
+  margin-top: 64px;
+  padding: clamp(28px, 5vw, 56px);
+  background: var(--ink);
+  color: var(--white);
+}
+
+.subscribeTitle {
+  font-size: clamp(30px, 5vw, 60px);
+  font-stretch: 125%;
+  line-height: 0.95;
+  color: var(--white);
+}
+
+.subscribeText {
+  margin: 16px 0 0;
+  max-width: 620px;
+  font-size: 17px;
+}
+
+.subscribeButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.subscribeButtons .invertButton {
+  background: var(--white);
+  color: var(--ink);
+  border-color: var(--white);
+}
+.subscribeButtons .invertButton:hover {
+  background: var(--grey);
+  color: var(--ink);
+}
+.subscribeButtons .outlineButton {
+  background: transparent;
+  color: var(--white);
+  border-color: var(--white);
+}
+.subscribeButtons .outlineButton:hover {
+  background: var(--white);
+  color: var(--ink);
+}
+
+.note {
+  margin-top: 28px;
+  font-size: 14px;
+  color: var(--ink-soft);
+  max-width: 760px;
+}
+
+/* ---------- phone ---------- */
+@media (max-width: 760px) {
+  .page {
+    padding: 28px 16px 56px;
+  }
+  .legend {
+    margin-left: 0;
+    width: 100%;
+  }
+  .cell {
+    min-height: 56px;
+    padding: 4px;
+    align-items: center;
+    gap: 2px;
+  }
+  .num {
+    font-size: 14px;
+  }
+  .chips {
+    display: none;
+  }
+  .dots {
+    display: flex;
+  }
+  .weekday {
+    padding: 6px 4px;
+    text-align: center;
+  }
+  .row {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 14px;
+  }
+  .whenBig {
+    font-size: 32px;
+  }
+  .whenMonth {
+    font-size: 20px;
+  }
+  .navButton {
+    padding: 0 10px;
+  }
+  .monthTitle {
+    font-size: 20px;
+  }
+}

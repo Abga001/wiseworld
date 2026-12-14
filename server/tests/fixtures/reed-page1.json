@@ -1,0 +1,60 @@
+{
+  "results": [
+    {
+      "jobId": 55123401,
+      "employerId": 601,
+      "employerName": "Northwind Analytics Ltd",
+      "jobTitle": "Graduate Software Developer",
+      "locationName": "Leeds",
+      "minimumSalary": 28000.0,
+      "maximumSalary": 32000.0,
+      "currency": "GBP",
+      "expirationDate": "31/12/2026",
+      "date": "01/12/2026",
+      "jobDescription": " Join our graduate scheme as a software developer. Hybrid working, 2 days in the Leeds office. We are able to offer visa sponsorship&nbsp;for the right candidate... ",
+      "applications": 12,
+      "jobUrl": "https://www.reed.co.uk/jobs/graduate-software-developer/55123401"
+    },
+    {
+      "jobId": 55123402,
+      "employerName": "Brightline Engineering",
+      "jobTitle": "Senior Mechanical Engineer",
+      "locationName": "Bristol",
+      "minimumSalary": 55000.0,
+      "maximumSalary": 65000.0,
+      "currency": "GBP",
+      "expirationDate": "15/01/2027",
+      "date": "02/12/2026",
+      "jobDescription": "Lead a team of graduate engineers on complex projects.",
+      "jobUrl": "https://www.reed.co.uk/jobs/senior-mechanical-engineer/55123402"
+    },
+    {
+      "jobId": 55123403,
+      "employerName": "Helix Bio",
+      "jobTitle": "Summer Laboratory Internship 2027",
+      "locationName": "Cambridge",
+      "minimumSalary": 450.0,
+      "maximumSalary": 450.0,
+      "currency": "GBP",
+      "expirationDate": "28/02/2027",
+      "date": "03/12/2026",
+      "jobDescription": "A 10-week paid internship in our assay development lab for undergraduates.",
+      "jobUrl": "https://www.reed.co.uk/jobs/summer-laboratory-internship-2027/55123403"
+    },
+    {
+      "jobId": 55123404,
+      "employerName": "Oak Lane Care",
+      "jobTitle": "Healthcare Assistant - no experience needed",
+      "locationName": "Birmingham",
+      "minimumSalary": 12.21,
+      "maximumSalary": 13.5,
+      "currency": "GBP",
+      "expirationDate": "20/07/2027",
+      "date": "04/12/2026",
+      "jobDescription": "Full training given. Ideal for students thinking about nursing or medicine.",
+      "jobUrl": "https://www.reed.co.uk/jobs/healthcare-assistant/55123404"
+    }
+  ],
+  "ambiguousLocations": [],
+  "totalResults": 4
+}

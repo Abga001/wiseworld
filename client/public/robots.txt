@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /welcome
+Disallow: /verify
+Disallow: /reset
+
+Sitemap: https://wiseworld.uk/sitemap.xml
