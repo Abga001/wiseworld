@@ -8,7 +8,7 @@ Stack: MongoDB, Express, React (Vite) and Node. One login system (JWT in an http
 
 ## Run it locally
 
-You need Node 22 or newer (Node 26 LTS recommended, the same as the live site) and a MongoDB database (a free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster works, or a local MongoDB).
+You need Node 22+ and a MongoDB database (a free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster works, or a local MongoDB).
 
 ```bash
 npm run setup                          # installs root, server and client packages
@@ -187,7 +187,7 @@ In production one Node app serves both the API and the built website (`client/di
 
 - `npm run build` builds the website; `npm start` starts the server (Azure runs this).
 - `.github/workflows/deploy-azure.yml` deploys automatically after CI passes on `main`, or by hand from the Actions tab. It needs the GitHub variable `AZURE_WEBAPP_NAME` and the secret `AZURE_WEBAPP_PUBLISH_PROFILE`; until the variable is set it skips itself.
-- App Service settings: Linux, Node 26 LTS, Basic B1 or above (custom domains and Always On need it), Always On, HTTPS Only, health check `/api/health`, and `SCM_DO_BUILD_DURING_DEPLOYMENT=false` (the package arrives already built).
+- App Service settings: Linux, Node 22, Basic B1 or above (custom domains and Always On need it), Always On, HTTPS Only, health check `/api/health`, and `SCM_DO_BUILD_DURING_DEPLOYMENT=false` (the package arrives already built).
 - Environment variables on Azure: `NODE_ENV=production`, `MONGO_URL`, `JWT_SECRET`, `CLIENT_URL=https://wiseworld.uk`, `CORS_ORIGINS=https://wiseworld.uk,https://www.wiseworld.uk`, `SMTP_URL`, `EMAIL_FROM`, `REED_API_KEY`, `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`, `IMPORT_EVERY_HOURS=12`.
 - Domain: wiseworld.uk on Cloudflare, with the A, CNAME and TXT records Azure asks for set to **DNS only** (grey cloud) so Azure can issue its free certificate.
 - Email: without `SMTP_URL` nobody can verify their account on the live site. Resend's SMTP works: `smtps://resend:<API key>@smtp.resend.com:465`, with wiseworld.uk verified in Resend.

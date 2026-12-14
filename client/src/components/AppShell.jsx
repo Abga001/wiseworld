@@ -101,6 +101,9 @@ export default function AppShell() {
             <NavLink to="/guides" className={`${s.topLink} caps`}>
               Guides
             </NavLink>
+            <NavLink to="/community" className={`${s.topLink} caps`}>
+              Community
+            </NavLink>
             {user ? (
               <>
                 <Link to="/welcome" className={`${s.topLink} caps`}>
@@ -162,6 +165,9 @@ export default function AppShell() {
             </Link>
             <Link to="/guides" className={`${s.stripLink} caps ${location.pathname.startsWith('/guides') ? s.stripActive : ''}`}>
               Guides
+            </Link>
+            <Link to="/community" className={`${s.stripLink} caps`}>
+              Community<span className={s.soon}>Soon</span>
             </Link>
           </div>
         </nav>
@@ -226,6 +232,9 @@ export default function AppShell() {
                 Calendar admin
               </Link>
             )}
+            <Link to="/community" className={s.overlayLink}>
+              Community
+            </Link>
             {user ? (
               <>
                 <Link to="/welcome" className={s.overlayLink}>

@@ -51,6 +51,10 @@ export default function App() {
             </ProtectedRoute>
           }
         />
+        <Route
+          path="community"
+          element={<ComingSoon title="Community" text="Posts, questions and tips arrive in week 4 of the plan." />}
+        />
         <Route path="*" element={<ComingSoon title="Page not found" text="That page doesn't exist. It may have moved." />} />
       </Route>
     </Routes>
