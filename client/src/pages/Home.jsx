@@ -130,9 +130,6 @@ export default function Home() {
             )}
           </div>
         </div>
-        <div className={s.sideLabel} aria-hidden="true">
-          <span>Issue 01 / 2026</span>
-        </div>
       </section>
 
       <section className={s.section} aria-labelledby="types-title">
