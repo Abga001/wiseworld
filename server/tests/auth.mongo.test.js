@@ -19,13 +19,15 @@ describeIf('auth (real MongoDB)', () => {
       memoryServer = await MongoMemoryServer.create();
       url = memoryServer.getUri('wiseworld-test');
     }
-    await mongoose.connect(url);
+    // Each test file uses its own database, so they never see each other's data.
+    await mongoose.connect(url, { dbName: 'wiseworld-test', serverSelectionTimeoutMS: 10000 });
     const User = require('../src/models/User');
     await User.init(); // builds the unique indexes
     app = require('../src/app').createApp();
   }, 120000);
 
   afterAll(async () => {
+    if (mongoose.connection.readyState !== 1) return;
     await mongoose.disconnect();
     if (memoryServer) await memoryServer.stop();
   });

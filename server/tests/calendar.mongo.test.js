@@ -20,7 +20,8 @@ describeIf('calendar (real MongoDB)', () => {
       memoryServer = await MongoMemoryServer.create();
       url = memoryServer.getUri('wiseworld-calendar-test');
     }
-    await mongoose.connect(url);
+    // Each test file uses its own database, so they never see each other's data.
+    await mongoose.connect(url, { dbName: 'wiseworld-calendar-test', serverSelectionTimeoutMS: 10000 });
     CalendarEntry = require('../src/models/CalendarEntry');
     await CalendarEntry.init();
     ({ seedCalendar } = require('../src/services/calendar'));
@@ -28,6 +29,7 @@ describeIf('calendar (real MongoDB)', () => {
   }, 120000);
 
   afterAll(async () => {
+    if (mongoose.connection.readyState !== 1) return;
     await mongoose.connection.dropDatabase().catch(() => {});
     await mongoose.disconnect();
     if (memoryServer) await memoryServer.stop();

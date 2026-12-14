@@ -25,7 +25,8 @@ describeIf('opportunities (real MongoDB)', () => {
       memoryServer = await MongoMemoryServer.create();
       url = memoryServer.getUri('wiseworld-opps-test');
     }
-    await mongoose.connect(url);
+    // Each test file uses its own database, so they never see each other's data.
+    await mongoose.connect(url, { dbName: 'wiseworld-opps-test', serverSelectionTimeoutMS: 10000 });
     Opportunity = require('../src/models/Opportunity');
     await Opportunity.init();
     ({ saveListings, closeExpired } = require('../src/importers'));
@@ -40,6 +41,7 @@ describeIf('opportunities (real MongoDB)', () => {
   }, 120000);
 
   afterAll(async () => {
+    if (mongoose.connection.readyState !== 1) return;
     await mongoose.disconnect();
     if (memoryServer) await memoryServer.stop();
   });

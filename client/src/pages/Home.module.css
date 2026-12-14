@@ -5,7 +5,6 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
   grid-template-areas: 'left text right';
   min-height: min(78vh, 760px);
-  padding-right: 56px; /* room for the side label */
   background: var(--ink);
   color: var(--white);
   overflow: hidden;
@@ -144,32 +143,6 @@
 .heroButtons .heroButton:hover {
   background: var(--ink);
   color: var(--white);
-}
-
-/* Vertical cobalt label down the right edge */
-.sideLabel {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 56px;
-  background: var(--blue);
-  color: var(--white);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding-bottom: 28px;
-}
-.sideLabel span {
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-stretch: 112%;
-  text-transform: uppercase;
-  font-size: 24px;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
 }
 
 /* ---------- grid of opportunity types ---------- */
@@ -452,9 +425,6 @@
 }
 
 @media (max-width: 760px) {
-  .hero {
-    padding-right: 48px;
-  }
   .heroInner {
     padding: 32px 16px 40px;
     gap: 22px;
@@ -465,12 +435,6 @@
   .heroButtons {
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;
-  }
-  .sideLabel {
-    width: 48px;
-  }
-  .sideLabel span {
-    font-size: 20px;
   }
   .section,
   .closing {

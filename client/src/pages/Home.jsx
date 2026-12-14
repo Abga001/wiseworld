@@ -120,8 +120,8 @@ export default function Home() {
               Search roles
             </Link>
             {user ? (
-              <Link to="/community" className={`${ui.button} ${s.heroButton}`}>
-                Community
+              <Link to="/calendar" className={`${ui.button} ${s.heroButton}`}>
+                Deadline calendar
               </Link>
             ) : (
               <Link to="/join" className={`${ui.button} ${s.heroButton}`}>
@@ -129,9 +129,6 @@ export default function Home() {
               </Link>
             )}
           </div>
-        </div>
-        <div className={s.sideLabel} aria-hidden="true">
-          <span>Issue 01 / 2026</span>
         </div>
       </section>
 
@@ -183,17 +180,17 @@ export default function Home() {
 
       <section className={s.closing} aria-labelledby="closing-title">
         <h2 id="closing-title" className={s.statement}>
-          Nobody gets in alone.
+          Don&rsquo;t miss the date.
         </h2>
         <p className={s.heroLead} style={{ color: 'var(--ink-soft)' }}>
-          Ask the people who just did. Tips, questions and honest stories from grads a year or two ahead.
+          Most internships, placements and graduate schemes open once a year. See every deadline in one place.
         </p>
         <div className={s.closingButtons}>
           <Link to="/opportunities" className={`${ui.button} ${ui.signal} ${ui.full}`}>
             Latest opportunities
           </Link>
-          <Link to="/community" className={`${ui.button} ${ui.secondary} ${ui.full}`}>
-            Visit the community
+          <Link to="/calendar" className={`${ui.button} ${ui.secondary} ${ui.full}`}>
+            Deadline calendar
           </Link>
         </div>
       </section>
