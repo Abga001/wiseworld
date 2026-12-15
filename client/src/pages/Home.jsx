@@ -119,15 +119,9 @@ export default function Home() {
             <Link to="/opportunities" className={`${ui.button} ${s.heroButton}`}>
               Search roles
             </Link>
-            {user ? (
-              <Link to="/calendar" className={`${ui.button} ${s.heroButton}`}>
-                Deadline calendar
-              </Link>
-            ) : (
-              <Link to="/join" className={`${ui.button} ${s.heroButton}`}>
-                Join free
-              </Link>
-            )}
+            <Link to="/calendar" className={`${ui.button} ${s.heroButton}`}>
+              Deadline calendar
+            </Link>
           </div>
         </div>
       </section>

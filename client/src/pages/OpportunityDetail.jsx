@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api } from '../api'
-import { useAuth } from '../context/AuthContext'
 import { FIELDS, TYPE_LABELS } from '../config'
 import { closingLabel, daysUntil, formatDate, formatSalary } from '../lib/format'
 import SourceLabel from '../components/SourceLabel'
@@ -20,7 +19,6 @@ function Fact({ label, value }) {
 
 export default function OpportunityDetail() {
   const { slug } = useParams()
-  const { user } = useAuth()
   const [item, setItem] = useState(null)
   const [error, setError] = useState(null)
 
@@ -131,11 +129,6 @@ export default function OpportunityDetail() {
             <a href={item.applyUrl} target="_blank" rel="noopener noreferrer" className={`${ui.button} ${ui.signal} ${ui.full}`}>
               {applyLabel} ↗
             </a>
-          )}
-          {!user && (
-            <Link to="/join" className={`${ui.button} ${ui.secondary} ${ui.full}`}>
-              Join to save this role
-            </Link>
           )}
           <p className={s.small}>You'll apply on the original site. Never pay to apply for a job.</p>
           <SourceLabel source={item.source} />

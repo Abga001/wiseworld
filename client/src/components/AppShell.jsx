@@ -86,7 +86,7 @@ export default function AppShell() {
   return (
     <>
       <p className={`${s.notice} caps`}>
-        Free for students and grads. <Link to="/join">Join here</Link>
+        Free for students and grads. No account needed.
       </p>
 
       <header className={s.header}>
@@ -101,24 +101,10 @@ export default function AppShell() {
             <NavLink to="/guides" className={`${s.topLink} caps`}>
               Guides
             </NavLink>
-            {user ? (
-              <>
-                <Link to="/welcome" className={`${s.topLink} caps`}>
-                  {user.firstName}
-                </Link>
-                <button type="button" className={`${s.topLink} caps`} onClick={handleLogout}>
-                  Log out
-                </button>
-              </>
-            ) : (
-              <>
-                <Link to="/login" className={`${s.topLink} caps`}>
-                  Log in
-                </Link>
-                <Link to="/join" className={`${s.topLink} caps`}>
-                  Join
-                </Link>
-              </>
+            {user && (
+              <button type="button" className={`${s.topLink} caps`} onClick={handleLogout}>
+                Log out
+              </button>
             )}
           </div>
           <button
@@ -185,15 +171,9 @@ export default function AppShell() {
         <button type="button" className={s.bottomLink} onClick={() => setMenuOpen(true)} aria-expanded={menuOpen}>
           Menu
         </button>
-        {user ? (
-          <Link to="/welcome" className={s.bottomLink}>
-            Profile
-          </Link>
-        ) : (
-          <Link to="/join" className={s.bottomLink}>
-            Join
-          </Link>
-        )}
+        <Link to="/calendar" className={s.bottomLink}>
+          Calendar
+        </Link>
       </div>
 
       {menuOpen && (
@@ -226,24 +206,10 @@ export default function AppShell() {
                 Calendar admin
               </Link>
             )}
-            {user ? (
-              <>
-                <Link to="/welcome" className={s.overlayLink}>
-                  Profile
-                </Link>
-                <button type="button" className={s.overlayLink} onClick={handleLogout}>
-                  Log out
-                </button>
-              </>
-            ) : (
-              <>
-                <Link to="/login" className={s.overlayLink}>
-                  Log in
-                </Link>
-                <Link to="/join" className={s.overlayLink}>
-                  Join
-                </Link>
-              </>
+            {user && (
+              <button type="button" className={s.overlayLink} onClick={handleLogout}>
+                Log out
+              </button>
             )}
           </nav>
         </div>

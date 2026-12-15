@@ -2,6 +2,7 @@
 // (npm run test:mongo, and in GitHub Actions). Uses MONGO_TEST_URL if set,
 // otherwise downloads a temporary MongoDB with mongodb-memory-server.
 process.env.NODE_ENV = 'test';
+const os = require('os');
 const mongoose = require('mongoose');
 const { runAuthTests } = require('./helpers/authFlow');
 
@@ -20,7 +21,9 @@ describeIf('auth (real MongoDB)', () => {
       url = memoryServer.getUri('wiseworld-test');
     }
     // Each test file uses its own database, so they never see each other's data.
-    await mongoose.connect(url, { dbName: 'wiseworld-test', serverSelectionTimeoutMS: 10000 });
+    await mongoose.connect(url, { dbName: 'wiseworld-test', serverSelectionTimeoutMS: 10000,
+      // Jest blocks the driver's own import('os'), which leaves the handshake empty.
+      runtimeAdapters: { os } });
     const User = require('../src/models/User');
     await User.init(); // builds the unique indexes
     app = require('../src/app').createApp();

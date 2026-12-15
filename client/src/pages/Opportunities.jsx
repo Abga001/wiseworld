@@ -215,8 +215,7 @@ export default function Opportunities() {
             </button>
           )}
           <p className={s.note}>
-            Every role links to the original advert. You always apply on the employer's or job board's own site, and you should never pay to apply.{' '}
-            <Link to="/join">Join free</Link> to save roles and track your applications.
+            Every role links to the original advert. You always apply on the employer's or job board's own site, and you should never pay to apply.
           </p>
         </>
       )}

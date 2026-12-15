@@ -32,6 +32,7 @@ GitHub Actions runs both, plus a client build, on every push and pull request.
 - Sign up with email confirmation; the link signs you in and lasts 24 hours
 - Log in, log out, forgot password and reset password (resetting signs out other devices)
 - Onboarding: field, specialism, degree, university, graduation year, city, right to work (kept private)
+- Accounts are switched off on the live site for now: no Join or Log in links, and sign-up is refused unless `SIGNUP_OPEN=true`. The admin logs in at `/login` (not linked anywhere); create that account with `npm run make-admin -- you@example.com`, which needs no email.
 - Invite-only switch for the closed beta (`INVITE_ONLY`, `INVITE_CODES`)
 - Public home page with search form (results arrive in week 2)
 - Security basics: hashed passwords and one-time tokens, rate limiting on auth routes, Helmet headers, no account enumeration on sign-up or password reset

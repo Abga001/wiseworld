@@ -123,6 +123,9 @@ router.post(
     const { firstName, surname, password, field, inviteCode } = req.body;
     const address = req.body.email;
 
+    if (!config.signupOpen) {
+      throw new HttpError(403, 'Sign-up is closed for now. You can still browse everything without an account.', 'SIGNUP_CLOSED');
+    }
     if (config.inviteOnly) {
       const code = (inviteCode || '').toUpperCase();
       if (!config.inviteCodes.includes(code)) {

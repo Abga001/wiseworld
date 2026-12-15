@@ -1,6 +1,7 @@
 // Calendar seeding and queries against a real MongoDB. Runs with MONGO_TESTS=1
 // (npm run test:mongo, and in GitHub Actions).
 process.env.NODE_ENV = 'test';
+const os = require('os');
 const mongoose = require('mongoose');
 const request = require('supertest');
 
@@ -21,7 +22,9 @@ describeIf('calendar (real MongoDB)', () => {
       url = memoryServer.getUri('wiseworld-calendar-test');
     }
     // Each test file uses its own database, so they never see each other's data.
-    await mongoose.connect(url, { dbName: 'wiseworld-calendar-test', serverSelectionTimeoutMS: 10000 });
+    await mongoose.connect(url, { dbName: 'wiseworld-calendar-test', serverSelectionTimeoutMS: 10000,
+      // Jest blocks the driver's own import('os'), which leaves the handshake empty.
+      runtimeAdapters: { os } });
     CalendarEntry = require('../src/models/CalendarEntry');
     await CalendarEntry.init();
     ({ seedCalendar } = require('../src/services/calendar'));

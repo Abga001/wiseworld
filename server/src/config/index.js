@@ -41,6 +41,10 @@ const config = {
   verifyTokenHours: 24,
   resetTokenMinutes: 60,
 
+  // Accounts are switched off on the live site for now. Set SIGNUP_OPEN=true to turn
+  // sign-up back on. Local development and tests keep it on so the auth code stays tested.
+  signupOpen: process.env.SIGNUP_OPEN ? process.env.SIGNUP_OPEN === 'true' : env !== 'production',
+
   // Closed beta: when INVITE_ONLY=true, sign-up needs one of INVITE_CODES.
   inviteOnly: process.env.INVITE_ONLY === 'true',
   inviteCodes: (process.env.INVITE_CODES || '')

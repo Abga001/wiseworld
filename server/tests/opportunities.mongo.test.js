@@ -3,6 +3,7 @@
 process.env.NODE_ENV = 'test';
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 const mongoose = require('mongoose');
 const request = require('supertest');
 
@@ -26,7 +27,9 @@ describeIf('opportunities (real MongoDB)', () => {
       url = memoryServer.getUri('wiseworld-opps-test');
     }
     // Each test file uses its own database, so they never see each other's data.
-    await mongoose.connect(url, { dbName: 'wiseworld-opps-test', serverSelectionTimeoutMS: 10000 });
+    await mongoose.connect(url, { dbName: 'wiseworld-opps-test', serverSelectionTimeoutMS: 10000,
+      // Jest blocks the driver's own import('os'), which leaves the handshake empty.
+      runtimeAdapters: { os } });
     Opportunity = require('../src/models/Opportunity');
     await Opportunity.init();
     ({ saveListings, closeExpired } = require('../src/importers'));

@@ -63,13 +63,13 @@ export default function GuideDetail() {
 
       <aside className={s.cta}>
         <p className={s.ctaTitle}>Put it into practice</p>
-        <p className={s.ctaText}>Find work experience, internships, schemes and first jobs, and get help from people who've just been through it.</p>
+        <p className={s.ctaText}>Find work experience, internships, schemes and first jobs, and see when applications open and close.</p>
         <div className={s.ctaButtons}>
           <Link to="/opportunities" className={`${ui.button} ${ui.signal}`}>
             Browse opportunities
           </Link>
-          <Link to="/join" className={`${ui.button} ${s.ctaSecondary}`}>
-            Join free
+          <Link to="/calendar" className={`${ui.button} ${s.ctaSecondary}`}>
+            Deadline calendar
           </Link>
         </div>
       </aside>

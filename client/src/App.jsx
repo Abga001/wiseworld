@@ -2,13 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import AppShell from './components/AppShell'
 import ProtectedRoute from './components/ProtectedRoute'
 import Home from './pages/Home'
-import Join from './pages/Join'
 import Login from './pages/Login'
-import CheckEmail from './pages/CheckEmail'
-import Verify from './pages/Verify'
-import ForgotPassword from './pages/ForgotPassword'
-import ResetPassword from './pages/ResetPassword'
-import Welcome from './pages/Welcome'
 import ComingSoon from './pages/ComingSoon'
 import Opportunities from './pages/Opportunities'
 import OpportunityDetail from './pages/OpportunityDetail'
@@ -22,22 +16,11 @@ export default function App() {
     <Routes>
       <Route element={<AppShell />}>
         <Route index element={<Home />} />
-        <Route path="join" element={<Join />} />
-        {/* Printed business cards link here, so sign-ups from cards can be counted. */}
-        <Route path="card" element={<Navigate to="/join?utm_source=business_card&utm_medium=print" replace />} />
+        {/* Accounts are switched off for now: old join links and printed cards go to the home page. */}
+        <Route path="join" element={<Navigate to="/" replace />} />
+        <Route path="card" element={<Navigate to="/?utm_source=business_card&utm_medium=print" replace />} />
+        {/* Not linked anywhere: only for the admin to manage the deadline calendar. */}
         <Route path="login" element={<Login />} />
-        <Route path="check-email" element={<CheckEmail />} />
-        <Route path="verify" element={<Verify />} />
-        <Route path="forgot-password" element={<ForgotPassword />} />
-        <Route path="reset" element={<ResetPassword />} />
-        <Route
-          path="welcome"
-          element={
-            <ProtectedRoute>
-              <Welcome />
-            </ProtectedRoute>
-          }
-        />
         <Route path="opportunities" element={<Opportunities />} />
         <Route path="o/:slug" element={<OpportunityDetail />} />
         <Route path="guides" element={<Guides />} />
