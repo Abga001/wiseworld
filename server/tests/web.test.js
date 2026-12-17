@@ -9,6 +9,8 @@ fs.mkdirSync(path.join(webDir, 'assets'));
 fs.writeFileSync(path.join(webDir, 'index.html'), '<!doctype html><title>WiseWorld</title><div id="root"></div>');
 fs.writeFileSync(path.join(webDir, 'assets', 'index-abc123.js'), 'console.log(1)');
 fs.writeFileSync(path.join(webDir, 'robots.txt'), 'User-agent: *');
+fs.writeFileSync(path.join(webDir, 'sw.js'), 'self.addEventListener("fetch", () => {})');
+fs.writeFileSync(path.join(webDir, 'manifest.webmanifest'), '{"name":"WiseWorld"}');
 process.env.WEB_DIR = webDir;
 
 const request = require('supertest');
@@ -41,4 +43,19 @@ test('unknown API addresses still get a JSON 404, not the website', async () => 
 test('the API still answers', async () => {
   const res = await request(app).get('/api/health').expect(200);
   expect(res.body.ok).toBe(true);
+});
+
+test('the app files are always checked for updates, so installed apps stay current', async () => {
+  const sw = await request(app).get('/sw.js');
+  expect(sw.status).toBe(200);
+  expect(sw.headers['content-type']).toMatch(/javascript/);
+  expect(sw.headers['cache-control']).toBe('no-cache');
+
+  const manifest = await request(app).get('/manifest.webmanifest');
+  expect(manifest.status).toBe(200);
+  expect(manifest.headers['content-type']).toMatch(/manifest\+json/);
+  expect(manifest.headers['cache-control']).toBe('no-cache');
+
+  const robots = await request(app).get('/robots.txt');
+  expect(robots.headers['cache-control']).toMatch(/max-age=3600/);
 });

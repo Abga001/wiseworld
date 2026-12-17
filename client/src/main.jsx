@@ -9,6 +9,14 @@ import '@fontsource/inter/600.css'
 import '@fontsource-variable/archivo/wdth.css'
 import './index.css'
 
+// Installable app: register the service worker on the live site only, so local
+// development always shows fresh code.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {})
+  })
+}
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>

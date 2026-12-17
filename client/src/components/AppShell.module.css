@@ -158,6 +158,9 @@
 .footerInner a {
   color: var(--white);
 }
+.footerInstall:empty {
+  display: none;
+}
 
 /* ---------- full-screen menu ---------- */
 .overlay {

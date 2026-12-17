@@ -38,7 +38,18 @@ function createApp() {
   if (webDir && fs.existsSync(path.join(webDir, 'index.html'))) {
     // Built files have a content hash in their names, so they can be cached for a year.
     app.use('/assets', express.static(path.join(webDir, 'assets'), { immutable: true, maxAge: '1y' }));
-    app.use(express.static(webDir, { index: false, maxAge: '1h' }));
+    // The service worker and app manifest must always be checked for updates,
+    // or installed copies of the app could stay on an old version.
+    app.use(
+      express.static(webDir, {
+        index: false,
+        maxAge: '1h',
+        setHeaders(res, filePath) {
+          const name = path.basename(filePath);
+          if (name === 'sw.js' || name === 'manifest.webmanifest') res.set('Cache-Control', 'no-cache');
+        },
+      })
+    );
     // Every other page address (/, /calendar, /o/some-role…) gets the app, which shows the right page.
     app.get(/^(?!\/api\/).*/, (_req, res) => {
       res.set('Cache-Control', 'no-cache');

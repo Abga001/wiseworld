@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-do
 import { useAuth } from '../context/AuthContext'
 import { APP_NAME, CONTACT_EMAIL } from '../config'
 import Logo from './Logo'
+import InstallApp from './InstallApp'
 import s from './AppShell.module.css'
 
 export const CATEGORIES = [
@@ -164,6 +165,9 @@ export default function AppShell() {
           <span>
             Never pay to apply for a job · <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
           </span>
+          <span className={s.footerInstall}>
+            <InstallApp />
+          </span>
         </div>
       </footer>
 
@@ -201,6 +205,7 @@ export default function AppShell() {
             <Link to="/guides" className={s.overlayLink}>
               Guides
             </Link>
+            <InstallApp className={s.overlayLink} />
             {user?.role === 'admin' && (
               <Link to="/admin/calendar" className={s.overlayLink}>
                 Calendar admin
