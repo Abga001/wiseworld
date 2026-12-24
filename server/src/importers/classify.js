@@ -19,6 +19,7 @@ function classifyType(title, text = '') {
   for (const [type, re] of TYPE_RULES) {
     if (re.test(title)) return type;
   }
+  if (isSeniorTitle(title)) return 'job';
   for (const [type, re] of TYPE_RULES) {
     if (type !== 'volunteering' && re.test(text)) return type;
   }
@@ -118,13 +119,29 @@ function periodFromAmount(amount) {
   return 'year';
 }
 
+// Titles that are never early-career, whatever the advert says about graduates or schemes.
+const ALWAYS_SENIOR = /\b(directors?|head of|chief|vice[- ]president|vp|executive officer|partner at)\b/i;
+// Words that mark the title itself as an early-career role ("Graduate Consultant", "Trainee Manager").
+const ENTRY_TITLE = /\b(graduate|grad|trainee|intern(ship)?|apprentice(ship)?|placement|junior|entry[ -]level|work experience|insight)\b/i;
+
+/**
+ * True for senior titles: always for director/head of/chief, and for senior, lead, principal,
+ * manager, consultant and band 7-9 unless the title also says graduate, trainee and so on.
+ * A senior advert that only *mentions* a graduate scheme in its text must not be filed as one.
+ */
+function isSeniorTitle(title = '') {
+  if (ALWAYS_SENIOR.test(title)) return true;
+  return NOT_ENTRY.test(title) && !ENTRY_TITLE.test(title);
+}
+
 /**
  * Keeps a listing only if it's genuinely early-career: an internship, placement, scheme,
  * apprenticeship or work experience, or a job whose title marks it as entry level.
  * Keyword searches on job boards also return senior roles that merely mention "graduate".
  */
 function isEarlyCareer(item) {
-  return Boolean(item) && (item.type !== 'job' || item.entryLevel === true);
+  if (!item || isSeniorTitle(item.title)) return false;
+  return item.type !== 'job' || item.entryLevel === true;
 }
 
 // Words that show an advert belongs to one of WiseWorld's four fields.
@@ -186,6 +203,7 @@ module.exports = {
   parseUkDate,
   periodFromAmount,
   isEarlyCareer,
+  isSeniorTitle,
   dedupeKey,
   classifyType,
   isEntryLevel,

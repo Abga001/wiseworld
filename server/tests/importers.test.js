@@ -122,7 +122,9 @@ describe('NHS Jobs importer', () => {
       return { body: page === '1' ? nhsXml : '<nhsSearch><totalPages>2</totalPages></nhsSearch>' };
     });
     const items = await fetchNhs({ keywords: ['graduate', 'nurse'], maxPages: 5, log: quiet });
-    expect(items).toHaveLength(3); // same three adverts across both keywords
+    // Same three adverts across both keywords; the Consultant Cardiologist is senior, so it's skipped.
+    expect(items).toHaveLength(2);
+    expect(items.map((i) => i.title)).not.toContain('Consultant Cardiologist');
     expect(calls[0]).toContain('https://www.jobs.nhs.uk/api/v1/search_xml?keyword=graduate&page=1');
     expect(calls.some((u) => u.includes('keyword=nurse'))).toBe(true);
   });
@@ -364,5 +366,26 @@ describe('search query builder', () => {
     expect(() => parse({ type: 'wizard' })).toThrow();
     expect(() => parse({ limit: '500' })).toThrow();
     expect(parse({ type: '' }).type).toBeUndefined();
+  });
+});
+
+describe('senior roles never count as early-career', () => {
+  const { isSeniorTitle, classifyType, isEarlyCareer } = require('../src/importers/classify');
+
+  test('director and head-of roles are kept out of graduate schemes', () => {
+    const text = 'You will lead our award-winning graduate scheme and mentor each intake.';
+    expect(classifyType('Director of Early Careers', text)).toBe('job');
+    expect(isEarlyCareer({ title: 'Director of Early Careers', type: 'scheme', entryLevel: false })).toBe(false);
+    expect(isEarlyCareer({ title: 'Head of Graduate Recruitment', type: 'scheme', entryLevel: false })).toBe(false);
+    expect(isEarlyCareer({ title: 'Engineering Director - Graduate Programme', type: 'scheme', entryLevel: false })).toBe(false);
+    expect(isEarlyCareer({ title: 'Senior Process Engineer', type: 'scheme', entryLevel: false })).toBe(false);
+  });
+
+  test('real early-career titles with "manager" or "consultant" in them stay', () => {
+    expect(isSeniorTitle('Graduate Consultant')).toBe(false);
+    expect(isSeniorTitle('Trainee Pharmacy Manager')).toBe(false);
+    expect(isEarlyCareer({ title: 'Graduate Scheme - Engineering', type: 'scheme', entryLevel: true })).toBe(true);
+    expect(isEarlyCareer({ title: 'Summer Internship', type: 'internship', entryLevel: false })).toBe(true);
+    expect(classifyType('Graduate Engineer', 'join our graduate scheme')).toBe('scheme');
   });
 });

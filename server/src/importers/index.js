@@ -1,6 +1,6 @@
 const config = require('../config');
 const Opportunity = require('../models/Opportunity');
-const { slugify, dedupeKey, pickField, isEarlyCareer } = require('./classify');
+const { slugify, dedupeKey, pickField, isEarlyCareer, isSeniorTitle } = require('./classify');
 const { fetchNhs } = require('./nhs');
 const { fetchAdzuna } = require('./adzuna');
 const { fetchReed } = require('./reed');
@@ -113,17 +113,23 @@ async function reopenStillOpen(now = new Date()) {
 }
 
 /**
- * Re-checks live Reed listings against the current rules, so adverts imported by an
+ * Re-checks live imported listings against the current rules, so adverts imported by an
  * older, looser version are filed under the right field or removed.
+ * Reed and Adzuna (keyword searches) get the full early-career check; NHS listings are
+ * only removed for senior titles (director, head of, lead…).
  */
 async function tidyListings() {
   const docs = await Opportunity.find(
-    { 'source.name': 'reed', status: 'live' },
-    { title: 1, summary: 1, field: 1, type: 1, entryLevel: 1 }
+    { 'source.name': { $in: ['reed', 'adzuna', 'nhs'] }, status: 'live' },
+    { title: 1, summary: 1, field: 1, type: 1, entryLevel: 1, 'source.name': 1 }
   ).lean();
   const removeIds = [];
   const moves = [];
   for (const d of docs) {
+    if (d.source?.name === 'nhs') {
+      if (isSeniorTitle(d.title)) removeIds.push(d._id);
+      continue;
+    }
     const field = pickField(d.title, d.summary, d.field);
     if (!field || !isEarlyCareer(d)) removeIds.push(d._id);
     else if (field !== d.field) moves.push({ updateOne: { filter: { _id: d._id }, update: { $set: { field, 'source.category': field } } } });

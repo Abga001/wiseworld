@@ -11,6 +11,7 @@ const {
   toSummary,
   parseSalary,
   parseDate,
+  isSeniorTitle,
 } = require('./classify');
 
 const BASE_URL = 'https://www.jobs.nhs.uk/api/v1/search_xml';
@@ -155,7 +156,10 @@ async function fetchNhs({ keywords, maxPages = 5, log = console.log, sample = fa
       if (!vacancies.length || added === 0 || (totalPages && page >= totalPages)) break;
     }
   }
-  return [...byId.values()];
+  const all = [...byId.values()];
+  const kept = all.filter((item) => !isSeniorTitle(item.title));
+  if (kept.length < all.length) log(`[nhs] skipped ${all.length - kept.length} senior roles (director, head of, lead…)`);
+  return kept;
 }
 
 module.exports = { fetchNhs, parseNhsXml, normalizeNhsVacancy, DEFAULT_KEYWORDS };
