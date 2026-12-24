@@ -1,7 +1,8 @@
 const express = require('express');
 const bcrypt = require('bcryptjs');
 const { z } = require('zod');
-const rateLimit = require('express-rate-limit');
+const { rateLimit, ipKeyGenerator } = require('express-rate-limit');
+const { clientIp } = require('../utils/clientIp');
 
 const config = require('../config');
 const User = require('../models/User');
@@ -24,6 +25,8 @@ const authLimiter = rateLimit({
   standardHeaders: 'draft-8',
   legacyHeaders: false,
   skip: () => config.isTest,
+  // Count attempts per visitor; Azure adds a port to the address, so strip it first.
+  keyGenerator: (req) => ipKeyGenerator(clientIp(req)),
   message: { error: 'Too many attempts. Please wait a few minutes and try again.', code: 'RATE_LIMITED' },
 });
 router.use(authLimiter);
