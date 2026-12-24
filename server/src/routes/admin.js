@@ -1,0 +1,95 @@
+// Admin dashboard API. Every route needs an admin session.
+const express = require('express');
+const mongoose = require('mongoose');
+const Opportunity = require('../models/Opportunity');
+const { requireAdmin } = require('../middleware/auth');
+const { validate } = require('../middleware/validate');
+const { HttpError, asyncHandler } = require('../utils/errors');
+const admin = require('../services/adminOpportunities');
+
+const router = express.Router();
+router.use(requireAdmin);
+router.use((_req, res, next) => {
+  res.set('Cache-Control', 'no-store');
+  next();
+});
+
+function checkId(id) {
+  if (!mongoose.isValidObjectId(id)) throw new HttpError(404, 'That listing does not exist.', 'NOT_FOUND');
+}
+
+router.get(
+  '/overview',
+  asyncHandler(async (_req, res) => {
+    res.json(await admin.overview());
+  })
+);
+
+router.get(
+  '/opportunities',
+  asyncHandler(async (req, res) => {
+    const parsed = admin.listQuery.safeParse(req.query || {});
+    if (!parsed.success) throw new HttpError(400, 'Invalid filter.', 'VALIDATION_ERROR');
+    res.json(await admin.listForAdmin(parsed.data));
+  })
+);
+
+router.get(
+  '/opportunities/:id',
+  asyncHandler(async (req, res) => {
+    checkId(req.params.id);
+    const doc = await Opportunity.findById(req.params.id);
+    if (!doc) throw new HttpError(404, 'That listing does not exist.', 'NOT_FOUND');
+    res.json({ opportunity: doc.toAdmin() });
+  })
+);
+
+router.post(
+  '/opportunities',
+  validate(admin.opportunityInput),
+  asyncHandler(async (req, res) => {
+    const doc = await admin.createOpportunity(req.body);
+    res.status(201).json({ opportunity: doc.toAdmin() });
+  })
+);
+
+router.put(
+  '/opportunities/:id',
+  validate(admin.opportunityInput),
+  asyncHandler(async (req, res) => {
+    checkId(req.params.id);
+    const doc = await admin.updateOpportunity(req.params.id, req.body);
+    if (!doc) throw new HttpError(404, 'That listing does not exist.', 'NOT_FOUND');
+    res.json({ opportunity: doc.toAdmin() });
+  })
+);
+
+// Hide, close or reopen a listing; or let imports update it again (adminLocked: false).
+router.patch(
+  '/opportunities/:id',
+  validate(admin.statusInput),
+  asyncHandler(async (req, res) => {
+    checkId(req.params.id);
+    const doc = await admin.setStatus(req.params.id, req.body);
+    if (!doc) throw new HttpError(404, 'That listing does not exist.', 'NOT_FOUND');
+    res.json({ opportunity: doc.toAdmin() });
+  })
+);
+
+// Only WiseWorld's own posts can be deleted. Imported ones are hidden instead,
+// because the next import would simply add them back.
+router.delete(
+  '/opportunities/:id',
+  asyncHandler(async (req, res) => {
+    checkId(req.params.id);
+    const doc = await Opportunity.findById(req.params.id);
+    if (!doc) throw new HttpError(404, 'That listing does not exist.', 'NOT_FOUND');
+    if (doc.source?.name !== 'wiseworld') {
+      throw new HttpError(409, 'Imported listings come back with the next import, so hide them instead.', 'HIDE_INSTEAD');
+    }
+    await Opportunity.deleteOne({ _id: doc._id });
+    res.status(204).end();
+  })
+);
+
+module.exports = router;

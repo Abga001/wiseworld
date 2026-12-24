@@ -51,9 +51,25 @@ async function saveListings(sourceName, items, { runStartedAt = new Date(), clos
     taken = new Set(existing.map((e) => e.dedupeKey));
   }
 
+  // Listings an admin has edited or hidden: only note that the feed still has them.
+  const lockedIds = new Set(
+    (await Opportunity.find({ 'source.name': sourceName, adminLocked: true }, { 'source.externalId': 1 }).lean()).map(
+      (d) => d.source?.externalId
+    )
+  );
+  let locked = 0;
+
   for (const raw of keyed) {
     if (raw.dedupeKey && taken.has(raw.dedupeKey)) {
       duplicates += 1;
+      continue;
+    }
+    if (lockedIds.has(raw.source?.externalId)) {
+      await Opportunity.updateOne(
+        { 'source.name': sourceName, 'source.externalId': raw.source.externalId },
+        { $set: { lastSeenAt: runStartedAt } }
+      );
+      locked += 1;
       continue;
     }
     const item = compact(raw);
@@ -83,7 +99,7 @@ async function saveListings(sourceName, items, { runStartedAt = new Date(), clos
     );
     closedMissing = res.modifiedCount;
   }
-  return { fetched: items.length, inserted, updated, duplicates, closedMissing };
+  return { fetched: items.length, inserted, updated, duplicates, locked, closedMissing };
 }
 
 /** Closes listings whose closing date has passed (any source). */
@@ -106,6 +122,7 @@ async function reopenStillOpen(now = new Date()) {
       closingDate: { $gt: now },
       lastSeenAt: { $gte: new Date(now.getTime() - 21 * DAY_MS) },
       'source.name': { $in: ['nhs', 'reed'] },
+      adminLocked: { $ne: true },
     },
     { $set: { status: 'live' } }
   );
@@ -120,7 +137,7 @@ async function reopenStillOpen(now = new Date()) {
  */
 async function tidyListings() {
   const docs = await Opportunity.find(
-    { 'source.name': { $in: ['reed', 'adzuna', 'nhs'] }, status: 'live' },
+    { 'source.name': { $in: ['reed', 'adzuna', 'nhs'] }, status: 'live', adminLocked: { $ne: true } },
     { title: 1, summary: 1, field: 1, type: 1, entryLevel: 1, 'source.name': 1 }
   ).lean();
   const removeIds = [];

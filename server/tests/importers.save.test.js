@@ -2,12 +2,15 @@
 process.env.NODE_ENV = 'test';
 
 const mockExisting = [];
+const mockLocked = [];
 const mockWrites = [];
 
 jest.mock('../src/models/Opportunity', () => ({
   find: jest.fn((filter) => ({
     lean: async () =>
-      filter.dedupeKey === undefined
+      filter.adminLocked === true
+        ? mockLocked
+        : filter.dedupeKey === undefined
         ? mockExisting
         : mockExisting.filter(
         (o) => filter.dedupeKey.$in.includes(o.dedupeKey) && filter['source.name'].$in.includes(o.source) && o.status === 'live'
@@ -34,6 +37,7 @@ const job = (id, title, employerName) => ({
 
 beforeEach(() => {
   mockExisting.length = 0;
+  mockLocked.length = 0;
   mockWrites.length = 0;
   jest.clearAllMocks();
 });
@@ -51,7 +55,8 @@ test('NHS Jobs, the original source, never skips its own adverts', async () => {
   mockExisting.push({ dedupeKey: dedupeKey('Staff Nurse', 'Trust'), source: 'reed', status: 'live' });
   const res = await saveListings('nhs', [job('n1', 'Staff Nurse', 'Trust')]);
   expect(res).toMatchObject({ inserted: 1, duplicates: 0 });
-  expect(Opportunity.find).not.toHaveBeenCalled();
+  // No duplicate check: the only lookup is for listings an admin has edited.
+  expect(Opportunity.find.mock.calls.every(([filter]) => filter.dedupeKey === undefined)).toBe(true);
 });
 
 test('Reed only defers to NHS Jobs', async () => {
@@ -96,4 +101,12 @@ test('tidying removes off-field Reed listings and refiles misfiled ones', async 
   expect(res).toEqual({ removed: 2, refiled: 1 });
   expect(Opportunity.updateMany.mock.calls[0][0]._id.$in).toEqual(['a', 'd']);
   expect(Opportunity.bulkWrite.mock.calls[0][0][0].updateOne).toMatchObject({ filter: { _id: 'b' }, update: { $set: { field: 'science' } } });
+});
+
+test('listings an admin has edited or hidden are left alone, apart from being marked as seen', async () => {
+  mockLocked.push({ source: { externalId: 'r9' } });
+  const res = await saveListings('reed', [job('r9', 'Graduate Engineer', 'Acme'), job('r10', 'Lab Intern', 'Helix')]);
+  expect(res).toMatchObject({ locked: 1, inserted: 1 });
+  const lockedWrite = mockWrites.find((w) => w.query['source.externalId'] === 'r9');
+  expect(lockedWrite.update).toEqual({ $set: { lastSeenAt: expect.any(Date) } });
 });

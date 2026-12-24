@@ -143,9 +143,14 @@ export default function AdminCalendar() {
     <div className={s.page}>
       <header className={s.head}>
         <h1 className={s.title}>Calendar admin</h1>
-        <Link to="/calendar" className="caps">
-          View calendar →
-        </Link>
+        <span style={{ display: 'flex', gap: 20 }}>
+          <Link to="/admin" className="caps">
+            ← Dashboard
+          </Link>
+          <Link to="/calendar" className="caps">
+            View calendar →
+          </Link>
+        </span>
       </header>
 
       <form className={s.form} onSubmit={save} noValidate>

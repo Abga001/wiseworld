@@ -11,6 +11,7 @@ const { errorHandler, notFound } = require('./middleware/errorHandler');
 const authRoutes = require('./routes/auth');
 const opportunityRoutes = require('./routes/opportunities');
 const calendarRoutes = require('./routes/calendar');
+const adminRoutes = require('./routes/admin');
 
 function createApp() {
   const app = express();
@@ -29,6 +30,7 @@ function createApp() {
   app.use('/api/auth', authRoutes);
   app.use('/api/opportunities', opportunityRoutes);
   app.use('/api/calendar', calendarRoutes);
+  app.use('/api/admin', adminRoutes);
 
   app.use('/api', notFound);
 

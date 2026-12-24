@@ -2,7 +2,8 @@ const mongoose = require('mongoose');
 
 const TYPES = ['work_experience', 'internship', 'placement', 'scheme', 'job', 'apprenticeship', 'volunteering'];
 const FIELDS = ['computing', 'engineering', 'science', 'healthcare'];
-const SOURCES = ['nhs', 'reed', 'adzuna', 'employer'];
+// 'wiseworld' = posted by an admin through the dashboard.
+const SOURCES = ['nhs', 'reed', 'adzuna', 'employer', 'wiseworld'];
 
 const opportunitySchema = new mongoose.Schema(
   {
@@ -52,6 +53,10 @@ const opportunitySchema = new mongoose.Schema(
 
     dedupeKey: String, // normalised title + employer, to spot the same advert on two job boards
     status: { type: String, enum: ['live', 'closed', 'removed'], default: 'live' },
+    // Set when an admin edits or hides an imported listing: imports then leave its
+    // details and status alone, so the change isn't overwritten by the next run.
+    adminLocked: { type: Boolean, default: false },
+    adminEditedAt: Date,
     lastSeenAt: Date,
     saveCount: { type: Number, default: 0 },
     viewCount: { type: Number, default: 0 },
@@ -96,6 +101,23 @@ opportunitySchema.methods.toPublic = function toPublic() {
   };
 };
 
+/** Dashboard view: the public fields plus what an admin needs to manage the listing. */
+opportunitySchema.methods.toAdmin = function toAdmin() {
+  const o = this.toObject();
+  return {
+    ...this.toPublic(),
+    source: o.source,
+    adminLocked: Boolean(o.adminLocked),
+    adminEditedAt: o.adminEditedAt,
+    viewCount: o.viewCount || 0,
+    saveCount: o.saveCount || 0,
+    lastSeenAt: o.lastSeenAt,
+    createdAt: o.createdAt,
+    updatedAt: o.updatedAt,
+  };
+};
+
 module.exports = mongoose.models.Opportunity || mongoose.model('Opportunity', opportunitySchema);
 module.exports.TYPES = TYPES;
 module.exports.FIELDS = FIELDS;
+module.exports.SOURCES = SOURCES;

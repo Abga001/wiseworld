@@ -25,7 +25,7 @@ export default function Login() {
     try {
       const user = await login(form.email, form.password)
       const safeNext = next && next.startsWith('/') && !next.startsWith('//') ? next : '/'
-      navigate(user.role === 'admin' && safeNext === '/' ? '/admin/calendar' : safeNext, { replace: true })
+      navigate(user.role === 'admin' && safeNext === '/' ? '/admin' : safeNext, { replace: true })
     } catch (err) {
       setError(err)
     } finally {

@@ -207,8 +207,8 @@ export default function AppShell() {
             </Link>
             <InstallApp className={s.overlayLink} />
             {user?.role === 'admin' && (
-              <Link to="/admin/calendar" className={s.overlayLink}>
-                Calendar admin
+              <Link to="/admin" className={s.overlayLink}>
+                Dashboard
               </Link>
             )}
             {user && (
