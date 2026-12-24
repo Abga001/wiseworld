@@ -117,6 +117,24 @@ function runAuthTests({ getApp, resetDb }) {
     await request(app).post('/api/auth/login').send({ email: person.email, password: newPassword }).expect(200);
   });
 
+  test('a logged-in user can change their password, which signs out other devices', async () => {
+    const app = getApp();
+    const phone = await registerAndVerify();
+    const laptop = request.agent(app);
+    await laptop.post('/api/auth/login').send({ email: person.email, password: person.password }).expect(200);
+
+    const wrong = await laptop.post('/api/auth/change-password').send({ currentPassword: 'not it', newPassword: 'another long password' }).expect(400);
+    expect(wrong.body.field).toBe('currentPassword');
+    const same = await laptop.post('/api/auth/change-password').send({ currentPassword: person.password, newPassword: person.password }).expect(400);
+    expect(same.body.code).toBe('SAME_PASSWORD');
+    await request(app).post('/api/auth/change-password').send({ currentPassword: person.password, newPassword: 'x'.repeat(12) }).expect(401);
+
+    await laptop.post('/api/auth/change-password').send({ currentPassword: person.password, newPassword: 'another long password' }).expect(200);
+    await laptop.get('/api/auth/me').expect(200); // this device stays signed in
+    await phone.get('/api/auth/me').expect(401); // others are signed out
+    await request(app).post('/api/auth/login').send({ email: person.email, password: 'another long password' }).expect(200);
+  });
+
   test('validation errors name the field', async () => {
     const res = await request(getApp())
       .post('/api/auth/register')

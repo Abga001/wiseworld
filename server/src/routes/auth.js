@@ -54,6 +54,10 @@ const loginSchema = z.object({
 
 const emailOnlySchema = z.object({ email: emailField });
 const tokenSchema = z.object({ token: z.string().min(10, { error: 'This link is not valid.' }) });
+const changePasswordSchema = z.object({
+  currentPassword: z.string({ error: 'Enter your current password.' }).min(1, { error: 'Enter your current password.' }),
+  newPassword: passwordField,
+});
 const resetSchema = z.object({
   token: z.string().min(10, { error: 'This link is not valid.' }),
   password: passwordField,
@@ -256,6 +260,33 @@ router.post(
 router.get('/me', requireAuth, (req, res) => {
   res.json({ user: req.user.toSelf() });
 });
+
+// Logged-in users change their password by confirming the current one.
+// Signs out every other device, and keeps this one signed in.
+router.post(
+  '/change-password',
+  requireAuth,
+  validate(changePasswordSchema),
+  asyncHandler(async (req, res) => {
+    const user = await User.findById(req.user._id);
+    const ok = user ? await bcrypt.compare(req.body.currentPassword, user.passwordHash) : false;
+    if (!ok) {
+      const err = new HttpError(400, "That isn't your current password.", 'WRONG_PASSWORD');
+      err.field = 'currentPassword';
+      throw err;
+    }
+    if (req.body.currentPassword === req.body.newPassword) {
+      const err = new HttpError(400, 'Choose a password different from your current one.', 'SAME_PASSWORD');
+      err.field = 'newPassword';
+      throw err;
+    }
+    user.passwordHash = await bcrypt.hash(req.body.newPassword, 12);
+    user.tokenVersion = (user.tokenVersion || 0) + 1;
+    await user.save();
+    startSession(res, user);
+    return res.json({ message: 'Password changed.' });
+  })
+);
 
 router.patch(
   '/me',

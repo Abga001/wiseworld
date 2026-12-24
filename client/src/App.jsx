@@ -3,6 +3,8 @@ import AppShell from './components/AppShell'
 import ProtectedRoute from './components/ProtectedRoute'
 import Home from './pages/Home'
 import Login from './pages/Login'
+import ForgotPassword from './pages/ForgotPassword'
+import ResetPassword from './pages/ResetPassword'
 import ComingSoon from './pages/ComingSoon'
 import Opportunities from './pages/Opportunities'
 import OpportunityDetail from './pages/OpportunityDetail'
@@ -13,6 +15,7 @@ import AdminCalendar from './pages/AdminCalendar'
 import AdminHome from './pages/admin/AdminHome'
 import AdminListings from './pages/admin/AdminListings'
 import AdminListingForm from './pages/admin/AdminListingForm'
+import AdminAccount from './pages/admin/AdminAccount'
 
 export default function App() {
   return (
@@ -24,6 +27,8 @@ export default function App() {
         <Route path="card" element={<Navigate to="/?utm_source=business_card&utm_medium=print" replace />} />
         {/* Not linked anywhere: only for the admin, who then lands on the dashboard (/admin). */}
         <Route path="login" element={<Login />} />
+        <Route path="forgot-password" element={<ForgotPassword />} />
+        <Route path="reset" element={<ResetPassword />} />
         <Route path="opportunities" element={<Opportunities />} />
         <Route path="o/:slug" element={<OpportunityDetail />} />
         <Route path="guides" element={<Guides />} />
@@ -33,6 +38,7 @@ export default function App() {
         <Route path="admin/listings" element={<ProtectedRoute><AdminListings /></ProtectedRoute>} />
         <Route path="admin/listings/new" element={<ProtectedRoute><AdminListingForm /></ProtectedRoute>} />
         <Route path="admin/listings/:id" element={<ProtectedRoute><AdminListingForm /></ProtectedRoute>} />
+        <Route path="admin/account" element={<ProtectedRoute><AdminAccount /></ProtectedRoute>} />
         <Route
           path="admin/calendar"
           element={

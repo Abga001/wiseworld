@@ -27,7 +27,7 @@ export default function ResetPassword() {
     try {
       const { user } = await api('/auth/reset-password', { method: 'POST', body: { token, password } })
       setUser(user)
-      navigate(user.onboardedAt ? '/' : '/welcome', { replace: true })
+      navigate(user.role === 'admin' ? '/admin' : '/', { replace: true })
     } catch (err) {
       setError(err)
     } finally {

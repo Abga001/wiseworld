@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { api } from '../api'
 import { useAuth } from '../context/AuthContext'
 import FormField from '../components/FormField'
@@ -66,6 +66,9 @@ export default function Login() {
       <form className={s.form} onSubmit={handleSubmit} noValidate>
         <FormField label="Email" type="email" autoComplete="email" value={form.email} onChange={update('email')} required />
         <FormField label="Password" type="password" autoComplete="current-password" value={form.password} onChange={update('password')} required />
+        <Link to="/forgot-password" style={{ alignSelf: 'flex-start', fontSize: 15 }}>
+          Forgot your password?
+        </Link>
         <button type="submit" className={`${ui.button} ${ui.full}`} disabled={busy}>
           {busy ? 'Logging in…' : 'Log in'}
         </button>

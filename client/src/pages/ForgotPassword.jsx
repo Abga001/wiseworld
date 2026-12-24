@@ -50,7 +50,7 @@ export default function ForgotPassword() {
       <h1 id="forgot-title" className={s.title}>
         Reset your password
       </h1>
-      <p className={s.lead}>Enter the email you joined with and we'll send you a link.</p>
+      <p className={s.lead}>Enter the email you log in with and we'll send you a link to choose a new password.</p>
       <form className={s.form} onSubmit={handleSubmit} noValidate>
         <FormField
           label="Email"

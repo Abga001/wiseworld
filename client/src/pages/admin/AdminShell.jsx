@@ -7,6 +7,7 @@ const TABS = [
   { to: '/admin/listings', label: 'Listings' },
   { to: '/admin/listings/new', label: 'Post a listing', end: true },
   { to: '/admin/calendar', label: 'Calendar' },
+  { to: '/admin/account', label: 'Account' },
 ]
 
 /** Title, tabs and the admin check shared by every dashboard page. */
