@@ -96,14 +96,14 @@ export default function AppShell() {
             <Logo size={30} />
           </Link>
           <div className={s.topLinks}>
+            <NavLink to="/play" className={`${s.topLink} caps`}>
+              Play
+            </NavLink>
             <NavLink to="/calendar" className={`${s.topLink} caps`}>
               Calendar
             </NavLink>
             <NavLink to="/guides" className={`${s.topLink} caps`}>
               Guides
-            </NavLink>
-            <NavLink to="/play" className={`${s.topLink} caps`}>
-              Play
             </NavLink>
             {user && (
               <button type="button" className={`${s.topLink} caps`} onClick={handleLogout}>
@@ -142,6 +142,9 @@ export default function AppShell() {
 
         <nav className={s.strip} aria-label="Opportunity types">
           <div className={s.stripInner}>
+            <Link to="/play" className={`${s.stripLink} caps ${location.pathname.startsWith('/play') ? s.stripActive : ''}`}>
+              Play
+            </Link>
             {CATEGORIES.map((c) => (
               <Link key={c.to} to={c.to} className={`${s.stripLink} caps ${currentUrl === c.to ? s.stripActive : ''}`}>
                 {c.label}
@@ -152,9 +155,6 @@ export default function AppShell() {
             </Link>
             <Link to="/guides" className={`${s.stripLink} caps ${location.pathname.startsWith('/guides') ? s.stripActive : ''}`}>
               Guides
-            </Link>
-            <Link to="/play" className={`${s.stripLink} caps`}>
-              Play
             </Link>
           </div>
         </nav>
@@ -200,6 +200,9 @@ export default function AppShell() {
             <Link to="/" className={s.overlayLink}>
               Home
             </Link>
+            <Link to="/play" className={s.overlayLink}>
+              Play
+            </Link>
             {CATEGORIES.map((c) => (
               <Link key={c.to} to={c.to} className={s.overlayLink}>
                 {c.label}
@@ -210,9 +213,6 @@ export default function AppShell() {
             </Link>
             <Link to="/guides" className={s.overlayLink}>
               Guides
-            </Link>
-            <Link to="/play" className={s.overlayLink}>
-              Play
             </Link>
             <InstallApp className={s.overlayLink} />
             {user?.role === 'admin' && (
