@@ -23,12 +23,16 @@ import AdminAccount from './pages/admin/AdminAccount'
 const DailyShift = lazy(() => import('./games/dailyShift/DailyShift'))
 const PaperPlane = lazy(() => import('./games/paperPlane/PaperPlane'))
 const GrandJobAuto = lazy(() => import('./games/grandJobAuto/GrandJobAuto'))
+const SquadUp = lazy(() => import('./games/squadUp/SquadUp'))
+const Ghosted = lazy(() => import('./games/ghosted/Ghosted'))
 const gameLoading = <div style={{ position: 'fixed', inset: 0, background: '#0c0c1c' }} />
 
 export default function App() {
   return (
     <Routes>
       <Route path="play/daily-shift" element={<Suspense fallback={gameLoading}><DailyShift /></Suspense>} />
+      <Route path="play/squad-up" element={<Suspense fallback={gameLoading}><SquadUp /></Suspense>} />
+      <Route path="play/ghosted" element={<Suspense fallback={gameLoading}><Ghosted /></Suspense>} />
       <Route path="play/grand-job-auto" element={<Suspense fallback={gameLoading}><GrandJobAuto /></Suspense>} />
       <Route path="play/paper-plane" element={<Suspense fallback={gameLoading}><PaperPlane /></Suspense>} />
       <Route element={<AppShell />}>

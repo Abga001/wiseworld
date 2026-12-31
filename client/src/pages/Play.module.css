@@ -8,6 +8,6 @@
 .art:hover .name { text-decoration: underline; }
 .name { font-family: var(--font-display); font-weight: 900; font-stretch: 125%; font-size: 34px; line-height: 0.95; text-transform: uppercase; }
 .line { font-size: 16px; line-height: 1.4; font-weight: 600; }
-.new { position: absolute; top: 16px; left: 20px; background: #000; color: #fff; padding: 4px 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+.new { position: absolute; top: 16px; left: 20px; background: #fff; color: #000; border: 2px solid #000; padding: 4px 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
 .body { display: flex; flex-direction: column; gap: 16px; padding: 20px; flex: 1; }
 .body p { margin: 0; font-size: 16px; line-height: 1.5; flex: 1; }

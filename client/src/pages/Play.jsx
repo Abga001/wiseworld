@@ -15,6 +15,16 @@ const GAMES = [
     about: 'Pick your field, collect skills and get from Sent to Offer. Then dare a friend to beat your score.',
   },
   {
+    to: '/play/ghosted', name: 'Ghosted', bg: '#241a52', ink: '#fff', isNew: true,
+    line: 'They never replied. Punch back.',
+    about: 'Race through a haunted office at night, punch the ghosts who left you on read and beat the giant auto-replies.',
+  },
+  {
+    to: '/play/squad-up', name: 'Squad Up', bg: '#1B7F52', ink: '#fff', isNew: true,
+    line: 'Build your crew. Beat the interviewer.',
+    about: 'Pick the gates that grow your crew, throw CVs at the ghosts and take on five giant interviewers.',
+  },
+  {
     to: '/play/grand-job-auto', name: 'Grand Job Auto', bg: '#E8553D', ink: '#000', isNew: true,
     line: 'One city. One stack of CVs. Every door is a way in.',
     about: 'Ride round town, hand in your CV, answer the call-back, dress for it and land the job before 5:30pm.',
