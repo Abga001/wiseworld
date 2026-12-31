@@ -13,6 +13,10 @@ import Guides from './pages/Guides'
 import GuideDetail from './pages/GuideDetail'
 import Calendar from './pages/Calendar'
 import Play from './pages/Play'
+import Blog from './pages/Blog'
+import BlogPost from './pages/BlogPost'
+import AdminPosts from './pages/admin/AdminPosts'
+import AdminPostForm from './pages/admin/AdminPostForm'
 import AdminCalendar from './pages/AdminCalendar'
 import AdminHome from './pages/admin/AdminHome'
 import AdminListings from './pages/admin/AdminListings'
@@ -52,6 +56,11 @@ export default function App() {
         <Route path="guides/:slug" element={<GuideDetail />} />
         <Route path="calendar" element={<Calendar />} />
         <Route path="play" element={<Play />} />
+        <Route path="blog" element={<Blog />} />
+        <Route path="blog/:slug" element={<BlogPost />} />
+        <Route path="admin/blog" element={<ProtectedRoute><AdminPosts /></ProtectedRoute>} />
+        <Route path="admin/blog/new" element={<ProtectedRoute><AdminPostForm /></ProtectedRoute>} />
+        <Route path="admin/blog/:id" element={<ProtectedRoute><AdminPostForm /></ProtectedRoute>} />
         <Route path="admin" element={<ProtectedRoute><AdminHome /></ProtectedRoute>} />
         <Route path="admin/listings" element={<ProtectedRoute><AdminListings /></ProtectedRoute>} />
         <Route path="admin/listings/new" element={<ProtectedRoute><AdminListingForm /></ProtectedRoute>} />

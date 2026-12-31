@@ -12,12 +12,20 @@ const authRoutes = require('./routes/auth');
 const opportunityRoutes = require('./routes/opportunities');
 const calendarRoutes = require('./routes/calendar');
 const adminRoutes = require('./routes/admin');
+const postRoutes = require('./routes/posts');
 
 function createApp() {
   const app = express();
 
   app.set('trust proxy', 1); // Azure / most hosts sit behind a proxy
-  app.use(helmet());
+  // Blog cover pictures and pictures in posts can come from other https:// sites.
+  app.use(
+    helmet({
+      contentSecurityPolicy: {
+        directives: { ...helmet.contentSecurityPolicy.getDefaultDirectives(), 'img-src': ["'self'", 'data:', 'https:'] },
+      },
+    })
+  );
   app.use(cors({ origin: config.corsOrigins, credentials: true }));
   app.use(express.json({ limit: '100kb' }));
   app.use(cookieParser());
@@ -31,6 +39,7 @@ function createApp() {
   app.use('/api/opportunities', opportunityRoutes);
   app.use('/api/calendar', calendarRoutes);
   app.use('/api/admin', adminRoutes);
+  app.use('/api/posts', postRoutes);
 
   app.use('/api', notFound);
 

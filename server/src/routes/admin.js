@@ -6,6 +6,8 @@ const { requireAdmin } = require('../middleware/auth');
 const { validate } = require('../middleware/validate');
 const { HttpError, asyncHandler } = require('../utils/errors');
 const admin = require('../services/adminOpportunities');
+const Post = require('../models/Post');
+const posts = require('../services/posts');
 
 const router = express.Router();
 router.use(requireAdmin);
@@ -88,6 +90,60 @@ router.delete(
       throw new HttpError(409, 'Imported listings come back with the next import, so hide them instead.', 'HIDE_INSTEAD');
     }
     await Opportunity.deleteOne({ _id: doc._id });
+    res.status(204).end();
+  })
+);
+
+/* ---------- blog ---------- */
+function checkPostId(id) {
+  if (!mongoose.isValidObjectId(id)) throw new HttpError(404, 'That post does not exist.', 'NOT_FOUND');
+}
+
+router.get(
+  '/posts',
+  asyncHandler(async (req, res) => {
+    const parsed = posts.adminListQuery.safeParse(req.query || {});
+    if (!parsed.success) throw new HttpError(400, 'Invalid filter.', 'VALIDATION_ERROR');
+    res.json(await posts.listForAdmin(parsed.data));
+  })
+);
+
+router.get(
+  '/posts/:id',
+  asyncHandler(async (req, res) => {
+    checkPostId(req.params.id);
+    const doc = await Post.findById(req.params.id);
+    if (!doc) throw new HttpError(404, 'That post does not exist.', 'NOT_FOUND');
+    res.json({ post: doc.toAdmin() });
+  })
+);
+
+router.post(
+  '/posts',
+  validate(posts.postInput),
+  asyncHandler(async (req, res) => {
+    const doc = await posts.createPost(req.body);
+    res.status(201).json({ post: doc.toAdmin() });
+  })
+);
+
+router.put(
+  '/posts/:id',
+  validate(posts.postInput),
+  asyncHandler(async (req, res) => {
+    checkPostId(req.params.id);
+    const doc = await posts.updatePost(req.params.id, req.body);
+    if (!doc) throw new HttpError(404, 'That post does not exist.', 'NOT_FOUND');
+    res.json({ post: doc.toAdmin() });
+  })
+);
+
+router.delete(
+  '/posts/:id',
+  asyncHandler(async (req, res) => {
+    checkPostId(req.params.id);
+    const doc = await Post.findByIdAndDelete(req.params.id);
+    if (!doc) throw new HttpError(404, 'That post does not exist.', 'NOT_FOUND');
     res.status(204).end();
   })
 );

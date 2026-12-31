@@ -255,3 +255,8 @@
     justify-content: flex-start;
   }
 }
+
+/* blog editor */
+.tabsSmall { display: flex; gap: 0; margin-bottom: 8px; border-bottom: 1px solid #d6d6d6; }
+.preview { border: 2px solid var(--ink); padding: 24px; min-height: 420px; background: #fff; }
+.previewTitle { font-family: var(--font-display); font-weight: 800; font-stretch: 110%; font-size: 34px; line-height: 1.05; margin: 0 0 20px; }

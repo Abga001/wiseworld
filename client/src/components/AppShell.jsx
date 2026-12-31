@@ -105,6 +105,9 @@ export default function AppShell() {
             <NavLink to="/guides" className={`${s.topLink} caps`}>
               Guides
             </NavLink>
+            <NavLink to="/blog" className={`${s.topLink} caps`}>
+              Blog
+            </NavLink>
             {user && (
               <button type="button" className={`${s.topLink} caps`} onClick={handleLogout}>
                 Log out
@@ -155,6 +158,9 @@ export default function AppShell() {
             </Link>
             <Link to="/guides" className={`${s.stripLink} caps ${location.pathname.startsWith('/guides') ? s.stripActive : ''}`}>
               Guides
+            </Link>
+            <Link to="/blog" className={`${s.stripLink} caps ${location.pathname.startsWith('/blog') ? s.stripActive : ''}`}>
+              Blog
             </Link>
           </div>
         </nav>
@@ -213,6 +219,9 @@ export default function AppShell() {
             </Link>
             <Link to="/guides" className={s.overlayLink}>
               Guides
+            </Link>
+            <Link to="/blog" className={s.overlayLink}>
+              Blog
             </Link>
             <InstallApp className={s.overlayLink} />
             {user?.role === 'admin' && (
