@@ -87,7 +87,7 @@ export default function AppShell() {
   return (
     <>
       <p className={`${s.notice} caps`}>
-        Free for students and grads. No account needed.
+        Free for everyone. No account needed.
       </p>
 
       <header className={s.header}>
