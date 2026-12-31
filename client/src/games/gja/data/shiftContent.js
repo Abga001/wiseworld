@@ -145,7 +145,7 @@ export const META = {
   park:{sign:'TOWN PARK', instruction:'A quiet place to take a breather.'},
   cafe:{sign:'CORNER BREW', name:'Corner Brew UK', role:'Café Shift Assistant', category:'W', color:'#2b5fb4', cvHint:'Highlight teamwork, reliability and customer service.'},
   tech:{sign:'BYTEWORKS', name:'ByteWorks East', role:'Junior Software Intern', category:'I', color:'#e8553d', cvHint:'Lead with relevant projects, GitHub links and examples of problem-solving.'},
-  care:{sign:'NHS HUB', name:'St. Jude NHS Hub', role:'Healthcare Assistant', category:'S', color:'#1b7f52', cvHint:'Emphasise empathy, attention to detail and clear communication.'},
+  care:{sign:'HEALTH HUB', name:'St Jude Health Hub', role:'Healthcare Assistant', category:'S', color:'#1b7f52', cvHint:'Emphasise empathy, attention to detail and clear communication.'},
   works:{sign:'RIVERSIDE', name:'Riverside Works', role:'Engineering Apprentice', category:'W', color:'#2b5fb4', cvHint:'Show practical skills, teamwork and safety awareness.'},
   lab:{sign:'CITY LAB', name:'City Lab', role:'Laboratory Assistant', category:'S', color:'#1b7f52', cvHint:'Describe careful record-keeping, safe working and attention to detail.'},
   hotel:{sign:'GRAND HOTEL', name:'Grand Hotel', role:'Receptionist', category:'E', color:'#f2b705', cvHint:'Give examples of communication, organisation and helping guests.'},

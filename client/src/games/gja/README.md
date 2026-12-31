@@ -1,55 +1,27 @@
-# Grand Job Auto — Phase 2
-A playable game module for WiseWorld. This package replaces the phase-one test build, using React, Phaser 3.90 and the existing React Router route. No server, account or new runtime dependency is required.
+# Grand Job Auto — Stage 4 visual update
 
-## Install in your WiseWorld repo
-1. Back up the current `client/src/games/gja/` folder (or work on a Git branch).
-2. Extract the archive at your repository root, replacing files within `client/src/games/gja/`. Keep your other site files unchanged.
-3. From your normal repo root run `npm run setup` if necessary and `npm run dev`. Open `http://localhost:5173/play/grand-job-auto`.
-4. Verify on desktop and mobile, then run your existing production build and tests. The handoff already defines the lazy route in App.jsx; no routing change should be needed.
-5. When ready for a public launch, add the game card to your Play page using the existing card structure and route. No Play.jsx changes are included in this package; the game can remain a test route until you approve public listing.
+A WiseWorld career adventure built on Stage 3 fixed. Play one shift in Wise Town, print CVs, visit employers and earn an offer before 17:30.
 
-## Controls
-- Arrow keys / WASD, or hold the on-screen directional buttons, to walk or drive.
-- E, Space, or ACT at a marked door / near the car.
-- MAP to select a destination; GO on the waypoint to auto-walk/drive along a collision-aware street route at ordinary movement speed. Manual movement cancels routing.
-- Print five CVs for free, apply to three or more employers, wait for a call, buy the requested kit, attend at the right time, and pass the interview before 17:30.
-- The notice board near the park includes a suspicious advert; reporting it earns reputation.
-- Each fresh local date seeds a reproducible hiring mix and shuffled interview choices. Score and the in-progress shift save locally to `gja.v1`. On resume the character spawns at home rather than restoring its exact position.
-- CRT scanlines are optional (desktop toggle); reduced-motion preferences disable the scanlines and animated meter transition.
-- No data is sent to a server by this module: analytics moments are local custom window events, preserving the handoff's event convention.
+## Integration
 
-## Main source files
-- GrandJobAutoPage.jsx — menu, responsive HUD, mission map, job cards, shop, interview, results.
-- GrandJobAuto.module.css — game styling.
-- game/createGame.js — Phaser boot and event bridge.
-- game/scenes/StreetScene.js — town graphics, sprites, collisions, camera, walking/driving.
-- game/map.js — map geometry, positions, and route planning.
-- data/shiftContent.js — editable fictional places, clothes, timing, tips, and questions.
-- data/shiftEngine.js — pure shift logic, validation, local persistence and scoring.
-- assets/ — transparent PNG frames cropped and keyed from your supplied two sprite sheets, plus four colour variants of the red racer.
-- tests/shift.test.js — ten Node tests for deterministic daily shifts, budget, CVs, interviews, scams, clock, and route planning.
-- data/phase1Jobs.js — original data retained for reference.
+Copy the enclosed `gja` folder to `client/src/games/gja/` in the WiseWorld repository. Use the existing lazy route `/play/grand-job-auto`. The module uses the existing React, React Router and Phaser 3.90 dependencies. It requires no server changes. The separate offline build is for local play only.
+
+Run `node --test client/src/games/gja/tests/*.test.js` from the repository root. Run the normal client production build and check the route under the site's own CSP. Append `?debug=gja` to expose the running scene as `window.__gja`.
+
+## Changes
+
+- Skyline.jsx draws the title backdrop with a pixel sunset, elevated train and clock tower. The artwork uses the selected driver and the existing car.
+- GrandJobAutoPage.jsx and GrandJobAuto.module.css update the driver and pace selection, HUD, mission panel, mobile controls and destination map. Labels sit above or below fixed pin centres. A destination list provides large buttons for close locations. The mobile mission strip can wait for an interview once invited.
+- StreetScene.js adds roof tiles, chimney caps, inset doors, window boxes, shop awnings, glass reflections, cast shadows, foliage, grass and water details. Ground textures and buildings are baked at scene creation. Touch prompts omit the keyboard hint.
+- Rush displays its existing duration of roughly 5½ minutes. City takes roughly 10 minutes. Actions can advance the clock and open panels pause it.
+- Kept the Stage 3 traffic fixes, chosen pace on replay, pedestrian exclusions, transit network and fares, CSP image loader, debug hook, save format and all 124 PNGs.
+
+## Play
+
+Walk or drive with WASD, arrow keys or the touch pad. Use E, Space or the action button at doors and stops. Select a destination in MAP and press GO for automatic travel. Move manually to cancel. MAP → TRANSPORT includes the £1 buses and £2 Underground. The shift and personal best use local storage under `gja.v1`. Resume starts at home.
 
 ## Verification
-Standalone React/Vite development preview and production build passed. Browser smoke test on desktop: start, travel to library, print CVs, apply at three employers, receive call-back, buy smart-casual kit, arrive and pass all three interview questions, see 65 REP and offer screen. A 390 × 844 CSS viewport was inspected for portrait layout, start screen, and controls. The full real WiseWorld monorepo was not supplied so this package has not been built against the complete Azure-hosted website.
 
-Run isolated tests from repo root:
-```sh
-node --test client/src/games/gja/tests/shift.test.js
-```
+All 25 Node tests passed. A standalone React 19 and Vite production build passed. Chromium checks at 1280 × 820 and 390 × 844 covered starting, GO to the library, printing, three applications, waiting, buying kit, answering three questions, winning an offer and replaying. Both runs also took bus 12 from Parkside to High Street West and the Underground from High Street to Parkside. The browser checks used the debug hook to position the player for later interactions. They did not walk every route. The complete WiseWorld client and deployment configuration were outside the supplied archive.
 
-## Prototype boundaries
-The other four driver choices use palette variants of the supplied racer rather than bespoke suit/hi-vis/medical uniforms. Shop clothing is represented in the inventory and interview checks, not composited onto the sprite. Town facades are original procedural pixel art. Traffic is simplified arcade traffic. All vacancies are fictional learning content; real application requirements and interview timelines vary. The private preview is independent of the real WiseWorld site. Public deployment and Play-page listing should be done in your own repo after review.
-
-## Stage 1: the bigger town (added by Claude)
-- The town is now a Tiled map: `data/town.json`. Open it in Tiled (mapeditor.org, free) and drag things about. No code changes needed.
-  - **roads**: polylines with a `width` property (80 main, 64, 52 lanes). Curves are smoothed automatically. An ellipse is a roundabout.
-  - **water**: polylines with a `width` (the river) or ellipses (ponds). Roads over water become bridges.
-  - **parks**, **districts** (name shows in the HUD, optional `tint`), **paths** (park footpaths).
-  - **buildings**: rectangles. Name one after a place id (`library`, `cafe`, `tech`...) to make it interactive; its door is the middle of the bottom edge, so put a road just below it. `style` = shop, office, houses, clinic, warehouse; `sign` = text on the front.
-  - **props**: points of class `carStart`, `crossing`, `bench`, `busstop`.
-- After editing, run `node --test client/src/games/gja/tests/shift.test.js`. It checks no building sits on a road and every door can be reached on foot and by car.
-- Sprites in `assets/` are cut from the Gemini sheets: racer, F1 car, bus, lorry, taxi (8 directions each) and hatchbacks in four colours (moving and parked). The other four drivers are colour variants.
-  - **carparks** layer: rectangles that fill with parked hatchbacks (nose-in or nose-out).
-  - Traffic mix and speeds: `VEHICLES` near the bottom of `StreetScene.js`. Buses keep to main roads and pause at bus stops; lorries keep to the docks, South Road and the Avenue. Traffic follows the roads on the left and waits if you're in its way. Bumps only count when you drive yourself.
-- `game/map.js` turns the map into shapes, an 8px collision grid and the route finder. `game/scenes/StreetScene.js` draws it.
+The Tiled map lives in data/town.json. Transit coordinates remain in game/transit.js. The four extra drivers retain their original palette variants and outfits still affect the interview through inventory. This update focuses on visuals and navigation.

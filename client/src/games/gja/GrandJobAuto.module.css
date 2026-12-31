@@ -58,7 +58,7 @@
 
 /* Stage 1 town map: SVG of the real town with clickable pins */
 .map{display:block;padding:0;aspect-ratio:2400/1952;overflow:hidden;background:#3f6549}
-.mapLarge{max-height:none;min-height:0;aspect-ratio:2400/1952;width:100%}
+.mapLarge{max-height:none;min-height:0;aspect-ratio:2400/1952;width:100%;flex:none}
 .mapSvg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .mapPin{position:absolute;transform:translate(-50%,-50%);min-width:24px;min-height:24px;padding:0;background:transparent;display:flex;align-items:center;gap:4px;border:0!important}
 .mapPin i{display:block;width:12px;height:12px;background:#f7f5e5;border:2px solid #151a20;flex:none;margin-left:6px}
@@ -70,3 +70,128 @@
 .mapLarge .mapPin span{font-size:10px}
 @media(max-width:640px){.mapLarge .mapPin span{font-size:8px;padding:1px 3px}}
 .mapPin.mapDone{background:transparent;color:inherit}
+
+/* Living City: clock-driven winter dusk. HUD stays at full brightness. */
+.canvas canvas{filter:brightness(calc(1 - var(--dusk,0)*.29)) saturate(calc(1 - var(--dusk,0)*.19)) contrast(1.05);transition:filter .7s linear}
+.cityVignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 40%,rgba(9,18,29,.48) 100%);transition:opacity .7s linear}
+@media(prefers-reduced-motion:reduce){.canvas canvas,.cityVignette{transition:none}}
+
+.viewControls{display:flex;align-items:center;gap:6px}.viewButton{pointer-events:auto;background:#121a1fe8;color:#fff;border:1px solid #58615b!important;padding:6px 8px;min-height:44px;min-width:54px;font-weight:800!important;font-size:10px!important;letter-spacing:.07em}
+.paceChoice{display:grid;grid-template-columns:1fr 1fr;gap:8px}.paceChoice button{display:flex;flex-direction:column;align-items:flex-start;padding:10px 12px;min-height:48px;background:#222b38;border:1px solid #424b5a!important;color:#f5f5ee;gap:2px}.paceChoice button strong{font-size:12px}.paceChoice button span{font-size:11px;color:#bec7ce}.paceChoice button.paceSelected{border-color:#f2b705!important;background:#343421;color:#f2b705}
+
+/* Stage 3: original Wise Town public transport */
+.mapTabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mapTabs button{min-height:44px;background:#202a37;color:#c5ced6;border:1px solid #43505b!important;font-weight:800}
+.mapTabs button[aria-pressed=true]{color:#13191e;background:#f2b705;border-color:#f2b705!important}
+.transitPin{justify-content:center;min-width:25px;min-height:25px}
+.transitPin i{font-style:normal;display:grid;place-content:center;font-size:11px;font-weight:950;margin:0;width:19px;height:19px;color:#12191f;border:2px solid #17222a}
+.tubePin i{background:#65c7ff;border-radius:50%}.busPin i{background:#ef655b;color:#fff;border-radius:2px}
+.transitPin.mapSelected i{width:23px;height:23px;background:#f2b705;color:#15191c}
+.transitMapList{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.transitMapList button{display:flex;gap:8px;align-items:center;text-align:left;background:#222e3b;border:1px solid #43515e!important;min-height:44px;color:#eef1f3;font-size:11px!important;padding:6px;font-weight:700}
+.transitMapList b{background:#65c7ff;color:#17232a;padding:4px 6px;font-size:10px}
+.transitMapList button:nth-child(n+7) b{background:#d74943;color:#fff}
+.transitHeader{display:flex;align-items:center;gap:14px;border-bottom:1px solid #434b56;padding-bottom:12px}
+.transitHeader h2{margin:5px 0 3px}.transitHeader p{margin:0;color:#aeb9c3}
+.tubeIcon,.busIcon{display:grid;place-content:center;flex:none;width:50px;height:50px;background:#65c7ff;color:#15222a;font-weight:900;font-size:29px;border:3px solid #edf1ee;border-radius:50%}
+.busIcon{background:#d74943;color:white;border-radius:2px}
+.transitDiagram{width:100%;max-height:235px;background:#17232d;border:1px solid #394c5b;display:block}
+.transitLegend{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:11px;color:#e1e6eb}
+.transitLegend span{display:flex;align-items:center;gap:5px}.transitLegend i{display:inline-block;width:17px;height:5px}
+.transitOptions{display:grid;gap:6px}
+.transitOption{display:grid;grid-template-columns:39px 1fr auto;align-items:center;text-align:left;gap:10px;background:#242d3b;border:1px solid #455462!important;min-height:57px;padding:9px;color:#eef1f2}
+.transitOption:hover:not(:disabled){border-color:#f2b705!important;background:#303b4a}
+.transitOption:disabled{opacity:.44;cursor:not-allowed}.transitOption strong,.transitOption small{display:block}
+.transitOption strong{font-size:14px}.transitOption small{font-size:11px;color:#b2bdc8;margin-top:3px}.transitOption b{color:#f2b705}
+.transitLine{height:30px;display:grid;place-content:center;color:#14202d;font-size:13px;font-weight:900}
+.transitWarning{color:#ffb28b!important;font-weight:700}
+.busJourney{position:absolute;top:62px;left:16px;z-index:5;display:flex;align-items:center;gap:12px;background:#17222ef5;border:1px solid #ef655b;padding:10px 12px;max-width:calc(100% - 32px);box-shadow:4px 4px #0b131983}
+.busJourney span,.busJourney strong,.busJourney small{display:block}.busJourney span{font-weight:900;color:#ff9d86;font-size:10px;letter-spacing:.09em}.busJourney strong{color:#fff;font-size:14px;margin-top:3px}.busJourney small{font-size:11px;color:#bdcad2;margin-top:3px}
+.busJourney button{min-height:44px;padding:7px;background:#f2b705;color:#15191c;font-size:11px;font-weight:900;flex:none}
+.tunnel{height:138px;position:relative;overflow:hidden;background:repeating-linear-gradient(0deg,#18232e 0px,#18232e 19px,#1f2e39 20px,#1f2e39 22px);border:1px solid #384c5c}
+.tunnelLights{position:absolute;inset:8px 0 auto;height:14px;background:repeating-linear-gradient(90deg,transparent 0px,transparent 40px,#b8d5e7 40px,#b8d5e7 54px,transparent 54px,transparent 110px);animation:tunnelMove 1s linear infinite}
+.railTrain{position:absolute;left:8%;right:8%;top:35px;height:63px;background:#d3dcda;box-shadow:0 6px #080f18;clip-path:polygon(0 14%,4% 0,96% 0,100% 15%,100% 100%,0 100%)}
+.trainRoof{height:11px;background:#929da4;border-bottom:3px solid #e5e8e4}
+.trainWindows{display:flex;gap:9px;padding:5px 12px}.trainWindows i{height:19px;flex:1;background:linear-gradient(125deg,#537c97 0 25%,#2c4558 26% 100%);border:3px solid #20343f}
+.trainStripe{height:8px;margin-top:2px}.trainWheels{height:8px;background:#263541}
+.rails{position:absolute;inset:auto 0 6px;height:22px;background:repeating-linear-gradient(90deg,#75644f 0px,#75644f 8px,#293540 8px,#293540 28px);border-top:3px solid #b3c1c5;border-bottom:3px solid #b3c1c5;animation:tunnelMove .5s linear infinite}
+@keyframes tunnelMove{to{background-position:-110px 0}}
+.rideProgress{height:7px;background:#34404b}.rideProgress div{height:100%;transition:width .1s linear}
+.rideStops{padding:0;list-style:none;display:grid;gap:7px}
+.rideStops li{display:flex;align-items:center;gap:10px;color:#9faeb7;font-weight:700;font-size:13px}.rideStops li i{width:11px;height:11px;border:2px solid #6b8294;background:#15212c;border-radius:50%}
+.rideStops .ridePassed{color:#f4f1e6}.rideStops .ridePassed i{background:#f2b705;border-color:#f2b705}.rideStops small{font-size:10px;color:#65c7ff}
+@media(prefers-reduced-motion:reduce){.rails,.tunnelLights{animation:none}.rideProgress div{transition:none}}
+@media(max-width:640px){.busJourney{top:56px;left:8px;gap:8px;padding:7px;max-width:calc(100% - 16px)}.busJourney strong{font-size:12px}.busJourney small{font-size:10px}.transitDiagram{max-height:190px}.transitPin{min-width:22px;min-height:22px}.transitPin i{width:16px;height:16px;font-size:9px}.transitOption{min-height:52px}}
+
+/* Wise Town arcade edition */
+.page{--line:#343d55;--muted:#bdc6da;--yellow:#ffca34}
+.overlay:has(.intro){background:radial-gradient(ellipse at 60% 20%,#353455e8,#090e1afa 85%)}
+.dialog{background:#141c30;border:1px solid #465572;border-top:4px solid var(--yellow);box-shadow:0 16px 48px #0608179e}
+.dialog.intro{width:min(820px,100%);padding:0 22px 17px;gap:13px;border:1px solid #465572;background:#101729}
+.introMain{margin:0 -22px;min-height:clamp(220px,32vh,285px);position:relative;isolation:isolate;overflow:hidden;border-bottom:3px solid #ffca34}
+.skyline,.introMain:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2;image-rendering:pixelated}
+.introMain:after{content:"";background:linear-gradient(97deg,#10152cf7 3%,#14192feb 29%,transparent 68%);z-index:-1}
+.introContent{width:51%;padding:18px 0 15px 27px;gap:4px}
+.gameLogo h2{font:1000 italic clamp(49px,8.3vw,79px)/.82 var(--font-display,Arial,sans-serif);letter-spacing:-.072em;-webkit-text-stroke:.023em currentColor;text-shadow:0 4px #111932,0 7px #a23946;white-space:nowrap;margin:12px 0 16px}
+.gameLogo>span{color:#ffe3a1}
+.racingStripe{height:5px}
+.shiftStart span{background:#10172be6;color:#edf1ff}
+.artwork{position:absolute;inset:0;overflow:visible;background:none;border:none}
+.artwork .heroDriver{width:24%;height:75%;right:5%;bottom:6%;z-index:3;filter:drop-shadow(5px 6px #070c22aa)}
+.artwork .heroCar{width:38%;height:62%;left:44%;bottom:0;filter:drop-shadow(4px 6px #070c22aa)}
+.intro .pitch{font-weight:600;color:#eef1fe}
+.pickTitle{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.pickTitle strong{font-size:12px;color:#ffda72}
+.page .field{position:relative;overflow:hidden;background:linear-gradient(115deg,#202a42,#151d32);color:#edf2ff;border:1px solid #36425b!important;border-bottom:3px solid var(--suit)!important}
+.field:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-60deg,transparent 0 8px,var(--suit) 8px 11px);opacity:.09}
+.field img,.field span{position:relative}
+.page .fieldSelected{background:linear-gradient(130deg,#49342f,#212034);border:2px solid var(--yellow)!important;color:var(--yellow)}
+.fieldSelected:after{content:"✓";position:absolute;right:0;top:0;background:var(--yellow);color:#101729;padding:1px 5px;font-weight:900}
+.paceChoice button{background:#192339;position:relative;padding-left:36px}
+.paceChoice button:before{content:"";position:absolute;left:12px;top:14px;width:11px;height:11px;border:2px solid #77819a;border-radius:50%}
+.paceChoice button.paceSelected{background:#302b26;color:#ffda72}
+.paceChoice .paceSelected:before{background:var(--yellow);box-shadow:inset 0 0 0 3px #302b26;border-color:var(--yellow)}
+.page .button:not(.secondary),.waypoint button,.act{background:var(--yellow);color:#101526;box-shadow:inset 0 -4px #c08421}
+.top{background:#0c1120;padding-block:8px}
+.topActions button:last-child{background:#2b5fb4;box-shadow:inset 0 -3px #18366c}
+.brand h1{font-style:italic;letter-spacing:-.045em}
+.hud{background:#151d31;min-height:52px}
+.hud>div:not(.dayBar){align-items:center}
+.hud>div:nth-child(2) strong{color:#7ee2ad}
+.hud>div:nth-child(3) strong{color:#a5cdfc}
+.hud>div:nth-child(4) strong{color:#ffab95}
+.sidebar{background:#10172a;gap:12px;padding:12px}
+.profile{padding-bottom:10px}.profile img{background:repeating-linear-gradient(-55deg,#243251 0 7px,#1c2740 7px 12px)}
+.mission{padding:12px;background:#1b253c;border-left:3px solid var(--yellow)}
+.mission h2{font-size:20px}
+.mission .eyebrow,.objectiveMobile .eyebrow{color:#ffda72}
+.page .padBtn,.smallBtn{background:#23304a;box-shadow:inset 0 -3px #101729}
+.page .padBtn:active{background:#ffca34;color:#101729}
+.page .mapPin{width:44px;height:44px;justify-content:center;align-items:center;min-width:0;min-height:0}
+.page .mapPin i{margin:0;border-radius:50%;box-shadow:0 1px 0 1px #11193288}
+.page .mapPin.mapInvite i{box-shadow:0 0 0 3px #e8553d}
+.mapLarge .mapPin span{position:absolute;left:50%;bottom:calc(50% + 10px);transform:translateX(-50%);padding:2px 4px}
+.mapLarge .below span{bottom:auto;top:calc(50% + 10px)}
+.mapPin:hover,.mapPin:focus-visible{z-index:5}
+.mapPin:hover i,.mapPin:focus-visible i{outline:2px solid white}
+.page .youDot{pointer-events:none}
+.page .transitMapList button,.page .sectionTitle button,.page .viewButton,.page .scamNav,.page .objectiveMobile button,.introActions a{min-height:44px;min-width:44px}
+.introActions a{display:grid;align-items:center}
+@media(hover:hover){.page button:enabled:hover{filter:brightness(1.18)}}
+@media(max-width:640px){
+ .dialog.intro{padding:0 12px 14px;gap:12px}
+ .introMain{margin:0 -12px;min-height:188px}
+ .introContent{padding:15px 0 10px 12px;width:60%}
+ .gameLogo h2{font-size:clamp(32px,11vw,58px);line-height:.86;text-shadow:0 3px #111932,0 5px #a23946}
+ .artwork .heroDriver{height:61%;right:2%;width:26%;bottom:7%}
+ .artwork .heroCar{width:40%;height:45%;left:45%;bottom:2%}
+ .shiftStart{gap:3px}.shiftStart span{font-size:8px;padding:3px}
+ .pitch{font-size:13px!important}.pickTitle strong,.pickTitle .eyebrow{font-size:10px}
+ .page .field{padding:6px 1px;min-height:88px}.page .field span{font-size:clamp(8px,2.35vw,11px)}
+ .fieldSelected:after{font-size:10px;padding:0 3px}
+ .paceChoice button{padding:9px 3px 9px 26px}.paceChoice button:before{left:6px}
+ .paceChoice button span{font-size:10px}
+ .mapLarge .mapPin span{font-size:8px}
+ .page .hud>div:not(.dayBar){justify-items:start}
+ .page .introActions{flex-wrap:wrap}
+}

@@ -1,3 +1,4 @@
+import { tubeTrip, validBusTrip, FARES, TRANSIT } from '../game/transit.js'
 import { PHASE2_CONFIG as C, LOCATIONS, CLOTHES, DRESS, REPLY_HIRING, REPLY_NOT, COPY, interviewFor, FIELDS } from './shiftContent.js'
 export const EMPLOYERS = Object.values(LOCATIONS).filter(p=>p.employer).map(p=>p.id)
 export const STORE = 'gja.v1'
@@ -34,6 +35,17 @@ export function action(s,a) {
  if(!s||s.status!=='playing')return s
  switch(a.type){
   case 'TICK':return advance(s,a.minutes??1)
+  case 'BUS_FARE': {
+    const trip=validBusTrip(a.from,a.to,a.line)
+    if(!trip||s.money<FARES.bus)return s
+    return {...s,money:s.money-FARES.bus,notice:'Bus '+trip.line+' fare paid. Enjoy the ride.'}
+  }
+  case 'BUS_ARRIVE':return TRANSIT[a.id]?.mode==='bus'?{...s,notice:'You have arrived at '+TRANSIT[a.id].name+'.'}:s
+  case 'TUBE_TRIP': {
+    const trip=tubeTrip(a.from,a.to)
+    if(!trip||s.money<trip.fare)return s
+    return advance({...s,money:s.money-trip.fare,notice:'Underground fare paid. You have arrived at your station.'},trip.minutes)
+  }
   case 'PRINT':return s.cvs>=C.cvsPerPrint?s:advance({...s,cvs:C.cvsPerPrint,printed:true,notice:'CVs printed. Visit at least three employers.'},C.minutes.print)
   case 'APPLY':{
     const id=a.id;if(!EMPLOYERS.includes(id)||s.cvs<1||s.applications.includes(id))return s
