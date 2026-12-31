@@ -1,28 +1,18 @@
-// Starts the Phaser game and returns a small event bridge, so React and the 60fps canvas never fight.
 import Phaser from 'phaser'
-import StreetScene from './scenes/StreetScene'
-
-class SimpleBridge {
-  constructor() { this.listeners = {} }
-  on(event, fn) { (this.listeners[event] ||= []).push(fn) }
-  off(event, fn) { if (this.listeners[event]) this.listeners[event] = this.listeners[event].filter((f) => f !== fn) }
-  emit(event, payload) { (this.listeners[event] || []).forEach((fn) => fn(payload)) }
+import StreetScene from './scenes/StreetScene.js'
+class Bridge {
+ constructor(){this.listeners=new Map()}
+ on(event,fn){if(!this.listeners.has(event))this.listeners.set(event,new Set());this.listeners.get(event).add(fn)}
+ off(event,fn){this.listeners.get(event)?.delete(fn)}
+ emit(event,payload){this.listeners.get(event)?.forEach(fn=>fn(payload))}
 }
-
-export function createGJAGame(parentElement) {
-  const bridge = new SimpleBridge()
-  const game = new Phaser.Game({
-    type: Phaser.AUTO,
-    parent: parentElement,
-    width: 960,
-    height: 540,
-    backgroundColor: '#0c0c0f',
-    pixelArt: true,
-    scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-    physics: { default: 'arcade', arcade: { gravity: { y: 0 }, debug: false } },
-    scene: [], // added below, so the scene starts with the bridge already in hand
-    banner: false,
-  })
-  game.scene.add('StreetScene', StreetScene, true, { bridge })
-  return { game, bridge }
+export function createGJAGame(parent,initial={}){
+ const bridge=new Bridge()
+ const game=new Phaser.Game({
+  type:Phaser.AUTO,parent,width:480,height:360,backgroundColor:'#273d31',pixelArt:true,roundPixels:true,
+  scale:{mode:Phaser.Scale.RESIZE,autoCenter:Phaser.Scale.CENTER_BOTH},
+  physics:{default:'arcade',arcade:{gravity:{y:0},debug:false,fixedStep:false}},scene:[],banner:false,audio:{noAudio:true},loader:{imageLoadType:'HTMLImageElement'}
+ })
+ game.scene.add('StreetScene',StreetScene,true,{bridge,initial})
+ return {game,bridge}
 }

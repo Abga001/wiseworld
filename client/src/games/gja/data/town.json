@@ -1,0 +1,1894 @@
+{
+ "compressionlevel": -1,
+ "height": 61,
+ "width": 75,
+ "infinite": false,
+ "layers": [
+  {
+   "id": 1,
+   "name": "districts",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "objects": [
+    {
+     "id": 1,
+     "name": "High Street",
+     "type": "",
+     "x": 0,
+     "y": 560,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "polygon": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 2400,
+       "y": -20
+      },
+      {
+       "x": 2400,
+       "y": 310
+      },
+      {
+       "x": 1300,
+       "y": 340
+      },
+      {
+       "x": 0,
+       "y": 320
+      }
+     ],
+     "properties": [
+      {
+       "name": "tint",
+       "type": "string",
+       "value": "#7f8a7e"
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "name": "Tech Quarter",
+     "type": "",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "polygon": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 1170,
+       "y": 0
+      },
+      {
+       "x": 1170,
+       "y": 560
+      },
+      {
+       "x": 0,
+       "y": 560
+      }
+     ],
+     "properties": [
+      {
+       "name": "tint",
+       "type": "string",
+       "value": ""
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "name": "Hospital Campus",
+     "type": "",
+     "x": 1230,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "polygon": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 1170,
+       "y": 0
+      },
+      {
+       "x": 1170,
+       "y": 540
+      },
+      {
+       "x": 0,
+       "y": 560
+      }
+     ],
+     "properties": [
+      {
+       "name": "tint",
+       "type": "string",
+       "value": ""
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "name": "Parkside",
+     "type": "",
+     "x": 0,
+     "y": 880,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "polygon": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 1170,
+       "y": 20
+      },
+      {
+       "x": 1170,
+       "y": 680
+      },
+      {
+       "x": 0,
+       "y": 640
+      }
+     ],
+     "properties": [
+      {
+       "name": "tint",
+       "type": "string",
+       "value": ""
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "name": "Business District",
+     "type": "",
+     "x": 1230,
+     "y": 900,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "polygon": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 1170,
+       "y": -30
+      },
+      {
+       "x": 1170,
+       "y": 580
+      },
+      {
+       "x": 0,
+       "y": 600
+      }
+     ],
+     "properties": [
+      {
+       "name": "tint",
+       "type": "string",
+       "value": ""
+      }
+     ]
+    },
+    {
+     "id": 6,
+     "name": "The Docks",
+     "type": "",
+     "x": 0,
+     "y": 1560,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "polygon": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 2400,
+       "y": -40
+      },
+      {
+       "x": 2400,
+       "y": 392
+      },
+      {
+       "x": 0,
+       "y": 392
+      }
+     ],
+     "properties": [
+      {
+       "name": "tint",
+       "type": "string",
+       "value": "#7d817a"
+      }
+     ]
+    }
+   ],
+   "opacity": 1,
+   "visible": true,
+   "x": 0,
+   "y": 0,
+   "color": "#a0a0ff"
+  },
+  {
+   "id": 2,
+   "name": "water",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "objects": [
+    {
+     "id": 7,
+     "name": "River Wise",
+     "type": "",
+     "x": 0,
+     "y": 1490,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "polyline": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 400,
+       "y": -40
+      },
+      {
+       "x": 800,
+       "y": 35
+      },
+      {
+       "x": 1200,
+       "y": -12
+      },
+      {
+       "x": 1600,
+       "y": -70
+      },
+      {
+       "x": 2000,
+       "y": -20
+      },
+      {
+       "x": 2400,
+       "y": -50
+      }
+     ],
+     "properties": [
+      {
+       "name": "width",
+       "type": "int",
+       "value": 140
+      }
+     ]
+    },
+    {
+     "id": 8,
+     "name": "Pond",
+     "type": "",
+     "x": 630,
+     "y": 1076,
+     "width": 120,
+     "height": 68,
+     "rotation": 0,
+     "visible": true,
+     "ellipse": true
+    }
+   ],
+   "opacity": 1,
+   "visible": true,
+   "x": 0,
+   "y": 0,
+   "color": "#3f7fa6"
+  },
+  {
+   "id": 3,
+   "name": "parks",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "objects": [
+    {
+     "id": 9,
+     "name": "Town Park",
+     "type": "",
+     "x": 560,
+     "y": 880,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "polygon": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 340,
+       "y": -10
+      },
+      {
+       "x": 500,
+       "y": 50
+      },
+      {
+       "x": 520,
+       "y": 240
+      },
+      {
+       "x": 390,
+       "y": 312
+      },
+      {
+       "x": 60,
+       "y": 308
+      },
+      {
+       "x": -20,
+       "y": 180
+      }
+     ]
+    },
+    {
+     "id": 10,
+     "name": "Campus Green",
+     "type": "",
+     "x": 1450,
+     "y": 420,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "polygon": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 270,
+       "y": -18
+      },
+      {
+       "x": 310,
+       "y": 184
+      },
+      {
+       "x": 30,
+       "y": 220
+      }
+     ]
+    }
+   ],
+   "opacity": 1,
+   "visible": true,
+   "x": 0,
+   "y": 0,
+   "color": "#5f8f55"
+  },
+  {
+   "id": 4,
+   "name": "paths",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "objects": [
+    {
+     "id": 11,
+     "name": "Park path",
+     "type": "",
+     "x": 556,
+     "y": 1000,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "polyline": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 244,
+       "y": 30
+      },
+      {
+       "x": 516,
+       "y": 0
+      }
+     ],
+     "properties": [
+      {
+       "name": "width",
+       "type": "int",
+       "value": 18
+      }
+     ]
+    },
+    {
+     "id": 12,
+     "name": "Park path",
+     "type": "",
+     "x": 800,
+     "y": 874,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "polyline": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": -10,
+       "y": 156
+      },
+      {
+       "x": 12,
+       "y": 316
+      }
+     ],
+     "properties": [
+      {
+       "name": "width",
+       "type": "int",
+       "value": 18
+      }
+     ]
+    },
+    {
+     "id": 13,
+     "name": "Green path",
+     "type": "",
+     "x": 1455,
+     "y": 520,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "polyline": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 145,
+       "y": -20
+      },
+      {
+       "x": 300,
+       "y": 0
+      }
+     ],
+     "properties": [
+      {
+       "name": "width",
+       "type": "int",
+       "value": 16
+      }
+     ]
+    }
+   ],
+   "opacity": 1,
+   "visible": true,
+   "x": 0,
+   "y": 0,
+   "color": "#d8c9a0"
+  },
+  {
+   "id": 5,
+   "name": "roads",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "objects": [
+    {
+     "id": 14,
+     "name": "High Street West",
+     "type": "",
+     "x": 0,
+     "y": 830,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "polyline": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 300,
+       "y": -15
+      },
+      {
+       "x": 650,
+       "y": -35
+      },
+      {
+       "x": 1000,
+       "y": -45
+      },
+      {
+       "x": 1112,
+       "y": -50
+      }
+     ],
+     "properties": [
+      {
+       "name": "width",
+       "type": "int",
+       "value": 80
+      }
+     ]
+    },
+    {
+     "id": 15,
+     "name": "High Street East",
+     "type": "",
+     "x": 1288,
+     "y": 776,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "polyline": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 312,
+       "y": -21
+      },
+      {
+       "x": 662,
+       "y": -51
+      },
+      {
+       "x": 1112,
+       "y": -71
+      }
+     ],
+     "properties": [
+      {
+       "name": "width",
+       "type": "int",
+       "value": 80
+      }
+     ]
+    },
+    {
+     "id": 16,
+     "name": "North Road",
+     "type": "",
+     "x": 1200,
+     "y": 680,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "polyline": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": -15,
+       "y": -160
+      },
+      {
+       "x": 15,
+       "y": -350
+      },
+      {
+       "x": -5,
+       "y": -680
+      }
+     ],
+     "properties": [
+      {
+       "name": "width",
+       "type": "int",
+       "value": 64
+      }
+     ]
+    },
+    {
+     "id": 17,
+     "name": "South Road",
+     "type": "",
+     "x": 1200,
+     "y": 880,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "polyline": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 15,
+       "y": 220
+      },
+      {
+       "x": -8,
+       "y": 600
+      },
+      {
+       "x": 5,
+       "y": 900
+      },
+      {
+       "x": 0,
+       "y": 1072
+      }
+     ],
+     "properties": [
+      {
+       "name": "width",
+       "type": "int",
+       "value": 64
+      }
+     ]
+    },
+    {
+     "id": 18,
+     "name": "Avenue",
+     "type": "",
+     "x": 1272,
+     "y": 850,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "polyline": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 228,
+       "y": 105
+      },
+      {
+       "x": 528,
+       "y": 190
+      },
+      {
+       "x": 828,
+       "y": 235
+      },
+      {
+       "x": 1128,
+       "y": 245
+      }
+     ],
+     "properties": [
+      {
+       "name": "width",
+       "type": "int",
+       "value": 64
+      }
+     ]
+    },
+    {
+     "id": 19,
+     "name": "Byte Lane",
+     "type": "",
+     "x": 1192,
+     "y": 420,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "polyline": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": -242,
+       "y": -20
+      },
+      {
+       "x": -542,
+       "y": -75
+      },
+      {
+       "x": -842,
+       "y": -55
+      },
+      {
+       "x": -1192,
+       "y": -85
+      }
+     ],
+     "properties": [
+      {
+       "name": "width",
+       "type": "int",
+       "value": 52
+      }
+     ]
+    },
+    {
+     "id": 20,
+     "name": "Hospital Drive",
+     "type": "",
+     "x": 1205,
+     "y": 300,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "polyline": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 295,
+       "y": 20
+      },
+      {
+       "x": 595,
+       "y": -30
+      },
+      {
+       "x": 895,
+       "y": 10
+      },
+      {
+       "x": 1195,
+       "y": -10
+      }
+     ],
+     "properties": [
+      {
+       "name": "width",
+       "type": "int",
+       "value": 52
+      }
+     ]
+    },
+    {
+     "id": 21,
+     "name": "Park Crescent",
+     "type": "",
+     "x": 262,
+     "y": 820,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "polyline": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": -30,
+       "y": 180
+      },
+      {
+       "x": 68,
+       "y": 340
+      },
+      {
+       "x": 338,
+       "y": 415
+      },
+      {
+       "x": 638,
+       "y": 435
+      },
+      {
+       "x": 946,
+       "y": 420
+      }
+     ],
+     "properties": [
+      {
+       "name": "width",
+       "type": "int",
+       "value": 52
+      }
+     ]
+    },
+    {
+     "id": 22,
+     "name": "Dock Road",
+     "type": "",
+     "x": 0,
+     "y": 1760,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "polyline": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 600,
+       "y": 15
+      },
+      {
+       "x": 1205,
+       "y": -2
+      },
+      {
+       "x": 1800,
+       "y": -12
+      },
+      {
+       "x": 2400,
+       "y": 12
+      }
+     ],
+     "properties": [
+      {
+       "name": "width",
+       "type": "int",
+       "value": 64
+      }
+     ]
+    },
+    {
+     "id": 23,
+     "name": "Roundabout",
+     "type": "",
+     "x": 1100,
+     "y": 680,
+     "width": 200,
+     "height": 200,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "width",
+       "type": "int",
+       "value": 56
+      }
+     ],
+     "ellipse": true
+    }
+   ],
+   "opacity": 1,
+   "visible": true,
+   "x": 0,
+   "y": 0,
+   "color": "#343945"
+  },
+  {
+   "id": 6,
+   "name": "buildings",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "objects": [
+    {
+     "id": 24,
+     "name": "library",
+     "type": "place",
+     "x": 375,
+     "y": 599,
+     "width": 210,
+     "height": 135,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 25,
+     "name": "charity",
+     "type": "place",
+     "x": 760,
+     "y": 603,
+     "width": 180,
+     "height": 120,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 26,
+     "name": "cafe",
+     "type": "place",
+     "x": 1430,
+     "y": 576,
+     "width": 180,
+     "height": 115,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 27,
+     "name": "council",
+     "type": "place",
+     "x": 1710,
+     "y": 511,
+     "width": 240,
+     "height": 150,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 28,
+     "name": "",
+     "type": "building",
+     "x": 125,
+     "y": 633,
+     "width": 150,
+     "height": 120,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "style",
+       "type": "string",
+       "value": "shop"
+      },
+      {
+       "name": "sign",
+       "type": "string",
+       "value": "BAKERY"
+      }
+     ]
+    },
+    {
+     "id": 29,
+     "name": "",
+     "type": "building",
+     "x": 605,
+     "y": 618,
+     "width": 120,
+     "height": 110,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "style",
+       "type": "string",
+       "value": "shop"
+      },
+      {
+       "name": "sign",
+       "type": "string",
+       "value": "NEWS"
+      }
+     ]
+    },
+    {
+     "id": 30,
+     "name": "",
+     "type": "building",
+     "x": 940,
+     "y": 615,
+     "width": 100,
+     "height": 105,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "style",
+       "type": "string",
+       "value": "shop"
+      },
+      {
+       "name": "sign",
+       "type": "string",
+       "value": "BARBER"
+      }
+     ]
+    },
+    {
+     "id": 31,
+     "name": "",
+     "type": "building",
+     "x": 2000,
+     "y": 511,
+     "width": 180,
+     "height": 140,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "style",
+       "type": "string",
+       "value": "office"
+      },
+      {
+       "name": "sign",
+       "type": "string",
+       "value": "BANK"
+      }
+     ]
+    },
+    {
+     "id": 32,
+     "name": "",
+     "type": "building",
+     "x": 2215,
+     "y": 482,
+     "width": 170,
+     "height": 160,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "style",
+       "type": "string",
+       "value": "office"
+      }
+     ]
+    },
+    {
+     "id": 33,
+     "name": "tech",
+     "type": "place",
+     "x": 540,
+     "y": 154,
+     "width": 220,
+     "height": 140,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 34,
+     "name": "lab",
+     "type": "place",
+     "x": 230,
+     "y": 179,
+     "width": 200,
+     "height": 130,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 35,
+     "name": "",
+     "type": "building",
+     "x": 865,
+     "y": 204,
+     "width": 170,
+     "height": 130,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "style",
+       "type": "string",
+       "value": "office"
+      },
+      {
+       "name": "sign",
+       "type": "string",
+       "value": "COWORK"
+      }
+     ]
+    },
+    {
+     "id": 36,
+     "name": "",
+     "type": "building",
+     "x": 25,
+     "y": 177,
+     "width": 150,
+     "height": 110,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "style",
+       "type": "string",
+       "value": "office"
+      }
+     ]
+    },
+    {
+     "id": 37,
+     "name": "",
+     "type": "building",
+     "x": 430,
+     "y": 410,
+     "width": 180,
+     "height": 100,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "style",
+       "type": "string",
+       "value": "office"
+      }
+     ]
+    },
+    {
+     "id": 38,
+     "name": "",
+     "type": "building",
+     "x": 745,
+     "y": 440,
+     "width": 150,
+     "height": 96,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "style",
+       "type": "string",
+       "value": "office"
+      },
+      {
+       "name": "sign",
+       "type": "string",
+       "value": "GAMES"
+      }
+     ]
+    },
+    {
+     "id": 39,
+     "name": "care",
+     "type": "place",
+     "x": 1510,
+     "y": 50,
+     "width": 280,
+     "height": 170,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 40,
+     "name": "",
+     "type": "building",
+     "x": 1305,
+     "y": 130,
+     "width": 150,
+     "height": 130,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "style",
+       "type": "string",
+       "value": "clinic"
+      },
+      {
+       "name": "sign",
+       "type": "string",
+       "value": "PHARMACY"
+      }
+     ]
+    },
+    {
+     "id": 41,
+     "name": "",
+     "type": "building",
+     "x": 1985,
+     "y": 114,
+     "width": 190,
+     "height": 130,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "style",
+       "type": "string",
+       "value": "clinic"
+      },
+      {
+       "name": "sign",
+       "type": "string",
+       "value": "GP"
+      }
+     ]
+    },
+    {
+     "id": 42,
+     "name": "",
+     "type": "building",
+     "x": 2235,
+     "y": 121,
+     "width": 150,
+     "height": 120,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "style",
+       "type": "string",
+       "value": "office"
+      }
+     ]
+    },
+    {
+     "id": 43,
+     "name": "",
+     "type": "building",
+     "x": 1910,
+     "y": 360,
+     "width": 200,
+     "height": 110,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "style",
+       "type": "string",
+       "value": "office"
+      }
+     ]
+    },
+    {
+     "id": 44,
+     "name": "home",
+     "type": "place",
+     "x": 355,
+     "y": 1018,
+     "width": 170,
+     "height": 120,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "style",
+       "type": "string",
+       "value": "houses"
+      }
+     ]
+    },
+    {
+     "id": 45,
+     "name": "",
+     "type": "building",
+     "x": 20,
+     "y": 900,
+     "width": 160,
+     "height": 110,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "style",
+       "type": "string",
+       "value": "houses"
+      }
+     ]
+    },
+    {
+     "id": 46,
+     "name": "",
+     "type": "building",
+     "x": 20,
+     "y": 1040,
+     "width": 160,
+     "height": 110,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "style",
+       "type": "string",
+       "value": "houses"
+      }
+     ]
+    },
+    {
+     "id": 47,
+     "name": "",
+     "type": "building",
+     "x": 515,
+     "y": 1296,
+     "width": 170,
+     "height": 90,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "style",
+       "type": "string",
+       "value": "houses"
+      }
+     ]
+    },
+    {
+     "id": 48,
+     "name": "",
+     "type": "building",
+     "x": 705,
+     "y": 1305,
+     "width": 170,
+     "height": 90,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "style",
+       "type": "string",
+       "value": "houses"
+      }
+     ]
+    },
+    {
+     "id": 49,
+     "name": "",
+     "type": "building",
+     "x": 895,
+     "y": 1305,
+     "width": 170,
+     "height": 90,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "style",
+       "type": "string",
+       "value": "houses"
+      }
+     ]
+    },
+    {
+     "id": 50,
+     "name": "scam",
+     "type": "place",
+     "x": 790,
+     "y": 1084,
+     "width": 24,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "style",
+       "type": "string",
+       "value": "notice"
+      }
+     ]
+    },
+    {
+     "id": 51,
+     "name": "hotel",
+     "type": "place",
+     "x": 1645,
+     "y": 811,
+     "width": 230,
+     "height": 134,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 52,
+     "name": "",
+     "type": "building",
+     "x": 2050,
+     "y": 863,
+     "width": 200,
+     "height": 160,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "style",
+       "type": "string",
+       "value": "office"
+      },
+      {
+       "name": "sign",
+       "type": "string",
+       "value": "INSURE"
+      }
+     ]
+    },
+    {
+     "id": 53,
+     "name": "",
+     "type": "building",
+     "x": 1480,
+     "y": 1066,
+     "width": 200,
+     "height": 120,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "style",
+       "type": "string",
+       "value": "office"
+      }
+     ]
+    },
+    {
+     "id": 54,
+     "name": "",
+     "type": "building",
+     "x": 1840,
+     "y": 1131,
+     "width": 180,
+     "height": 140,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "style",
+       "type": "string",
+       "value": "office"
+      },
+      {
+       "name": "sign",
+       "type": "string",
+       "value": "GYM"
+      }
+     ]
+    },
+    {
+     "id": 55,
+     "name": "",
+     "type": "building",
+     "x": 2180,
+     "y": 1150,
+     "width": 180,
+     "height": 120,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "style",
+       "type": "string",
+       "value": "office"
+      }
+     ]
+    },
+    {
+     "id": 56,
+     "name": "works",
+     "type": "place",
+     "x": 300,
+     "y": 1565,
+     "width": 240,
+     "height": 150,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "style",
+       "type": "string",
+       "value": "warehouse"
+      }
+     ]
+    },
+    {
+     "id": 57,
+     "name": "garage",
+     "type": "place",
+     "x": 1650,
+     "y": 1562,
+     "width": 220,
+     "height": 130,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "style",
+       "type": "string",
+       "value": "warehouse"
+      }
+     ]
+    },
+    {
+     "id": 58,
+     "name": "",
+     "type": "building",
+     "x": 825,
+     "y": 1604,
+     "width": 190,
+     "height": 104,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "style",
+       "type": "string",
+       "value": "warehouse"
+      },
+      {
+       "name": "sign",
+       "type": "string",
+       "value": "STORAGE"
+      }
+     ]
+    },
+    {
+     "id": 59,
+     "name": "",
+     "type": "building",
+     "x": 2070,
+     "y": 1570,
+     "width": 220,
+     "height": 130,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "style",
+       "type": "string",
+       "value": "warehouse"
+      }
+     ]
+    },
+    {
+     "id": 60,
+     "name": "",
+     "type": "building",
+     "x": 150,
+     "y": 1827,
+     "width": 220,
+     "height": 100,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "style",
+       "type": "string",
+       "value": "warehouse"
+      }
+     ]
+    },
+    {
+     "id": 61,
+     "name": "",
+     "type": "building",
+     "x": 600,
+     "y": 1831,
+     "width": 200,
+     "height": 100,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "style",
+       "type": "string",
+       "value": "warehouse"
+      }
+     ]
+    },
+    {
+     "id": 62,
+     "name": "",
+     "type": "building",
+     "x": 1380,
+     "y": 1809,
+     "width": 240,
+     "height": 100,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "style",
+       "type": "string",
+       "value": "warehouse"
+      }
+     ]
+    },
+    {
+     "id": 63,
+     "name": "",
+     "type": "building",
+     "x": 1890,
+     "y": 1812,
+     "width": 220,
+     "height": 100,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "style",
+       "type": "string",
+       "value": "warehouse"
+      }
+     ]
+    }
+   ],
+   "opacity": 1,
+   "visible": true,
+   "x": 0,
+   "y": 0,
+   "color": "#c8a070"
+  },
+  {
+   "id": 7,
+   "name": "carparks",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "objects": [
+    {
+     "id": 64,
+     "name": "Hospital car park",
+     "type": "",
+     "x": 1262,
+     "y": 376,
+     "width": 172,
+     "height": 128,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 65,
+     "name": "Avenue car park",
+     "type": "",
+     "x": 1694,
+     "y": 1066,
+     "width": 138,
+     "height": 110,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 66,
+     "name": "Dock car park",
+     "type": "",
+     "x": 566,
+     "y": 1598,
+     "width": 228,
+     "height": 104,
+     "rotation": 0,
+     "visible": true
+    }
+   ],
+   "opacity": 1,
+   "visible": true,
+   "x": 0,
+   "y": 0,
+   "color": "#8a8f96"
+  },
+  {
+   "id": 8,
+   "name": "props",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "objects": [
+    {
+     "id": 67,
+     "name": "",
+     "type": "carStart",
+     "x": 470,
+     "y": 1205,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "point": true
+    },
+    {
+     "id": 68,
+     "name": "",
+     "type": "crossing",
+     "x": 542,
+     "y": 805,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "point": true
+    },
+    {
+     "id": 69,
+     "name": "",
+     "type": "crossing",
+     "x": 910,
+     "y": 789,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "point": true
+    },
+    {
+     "id": 70,
+     "name": "",
+     "type": "crossing",
+     "x": 1600,
+     "y": 760,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "point": true
+    },
+    {
+     "id": 71,
+     "name": "",
+     "type": "crossing",
+     "x": 1906,
+     "y": 734,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "point": true
+    },
+    {
+     "id": 72,
+     "name": "",
+     "type": "crossing",
+     "x": 720,
+     "y": 345,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "point": true
+    },
+    {
+     "id": 73,
+     "name": "",
+     "type": "crossing",
+     "x": 1720,
+     "y": 294,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "point": true
+    },
+    {
+     "id": 74,
+     "name": "",
+     "type": "crossing",
+     "x": 1840,
+     "y": 1033,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "point": true
+    },
+    {
+     "id": 75,
+     "name": "",
+     "type": "crossing",
+     "x": 471,
+     "y": 1772,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "point": true
+    },
+    {
+     "id": 76,
+     "name": "",
+     "type": "crossing",
+     "x": 1810,
+     "y": 1748,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "point": true
+    },
+    {
+     "id": 77,
+     "name": "",
+     "type": "bench",
+     "x": 660,
+     "y": 980,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "point": true
+    },
+    {
+     "id": 78,
+     "name": "",
+     "type": "bench",
+     "x": 930,
+     "y": 1040,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "point": true
+    },
+    {
+     "id": 79,
+     "name": "",
+     "type": "bench",
+     "x": 1600,
+     "y": 560,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "point": true
+    },
+    {
+     "id": 80,
+     "name": "",
+     "type": "busstop",
+     "x": 615,
+     "y": 747,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "point": true
+    },
+    {
+     "id": 81,
+     "name": "",
+     "type": "busstop",
+     "x": 1699,
+     "y": 696,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "point": true
+    },
+    {
+     "id": 82,
+     "name": "",
+     "type": "busstop",
+     "x": 2010,
+     "y": 1033,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "point": true
+    }
+   ],
+   "opacity": 1,
+   "visible": true,
+   "x": 0,
+   "y": 0,
+   "color": "#ffcc00"
+  }
+ ],
+ "nextlayerid": 9,
+ "nextobjectid": 83,
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "tiledversion": "1.11.0",
+ "tileheight": 32,
+ "tilewidth": 32,
+ "tilesets": [],
+ "type": "map",
+ "version": "1.10",
+ "properties": [
+  {
+   "name": "note",
+   "type": "string",
+   "value": "Grand Job Auto town. Edit in Tiled. Roads/water/paths are polylines with a width property; buildings named after a place id are interactive."
+  }
+ ]
+}
