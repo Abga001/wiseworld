@@ -61,7 +61,7 @@ test('the app files are always checked for updates, so installed apps stay curre
 });
 
 test('the games are part of the app, so their addresses (and dare links) get the website', async () => {
-  for (const url of ['/play', '/play/', '/play/paper-plane', '/play/paper-plane/']) {
+  for (const url of ['/play', '/play/', '/play/paper-plane', '/play/paper-plane/', '/play/grand-job-auto']) {
     const res = await request(app).get(url).expect(200);
     expect(res.text).toContain('<div id="root">');
   }

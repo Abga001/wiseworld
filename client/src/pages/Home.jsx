@@ -177,7 +177,7 @@ export default function Home() {
           Play
         </h2>
         <p className={s.heroLead} style={{ color: 'var(--ink-soft)' }}>
-          Two quick games. A new Daily Shift every day, and Paper Plane: fly through the fields and dare a friend to beat you.
+          Three quick games. A new Daily Shift every day, Paper Plane to dare your friends, and Grand Job Auto: ride round the city, hand in your CV and land the job.
         </p>
         <div className={s.closingButtons}>
           <Link to="/play" className={`${ui.button} ${ui.secondary} ${ui.full}`}>
@@ -185,6 +185,9 @@ export default function Home() {
           </Link>
           <Link to="/play/paper-plane" className={`${ui.button} ${ui.secondary} ${ui.full}`}>
             Paper Plane
+          </Link>
+          <Link to="/play/grand-job-auto" className={`${ui.button} ${ui.secondary} ${ui.full}`}>
+            Grand Job Auto
           </Link>
         </div>
       </section>

@@ -21,12 +21,14 @@ import AdminAccount from './pages/admin/AdminAccount'
 // The games are large (their pictures are built in), so each loads only when someone opens it.
 const DailyShift = lazy(() => import('./games/dailyShift/DailyShift'))
 const PaperPlane = lazy(() => import('./games/paperPlane/PaperPlane'))
+const GrandJobAuto = lazy(() => import('./games/grandJobAuto/GrandJobAuto'))
 const gameLoading = <div style={{ position: 'fixed', inset: 0, background: '#0c0c1c' }} />
 
 export default function App() {
   return (
     <Routes>
       <Route path="play" element={<Suspense fallback={gameLoading}><DailyShift /></Suspense>} />
+      <Route path="play/grand-job-auto" element={<Suspense fallback={gameLoading}><GrandJobAuto /></Suspense>} />
       <Route path="play/paper-plane" element={<Suspense fallback={gameLoading}><PaperPlane /></Suspense>} />
       <Route element={<AppShell />}>
         <Route index element={<Home />} />
