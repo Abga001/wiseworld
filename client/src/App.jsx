@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import AppShell from './components/AppShell'
 import ProtectedRoute from './components/ProtectedRoute'
@@ -17,9 +18,16 @@ import AdminListings from './pages/admin/AdminListings'
 import AdminListingForm from './pages/admin/AdminListingForm'
 import AdminAccount from './pages/admin/AdminAccount'
 
+// The games are large (their pictures are built in), so each loads only when someone opens it.
+const DailyShift = lazy(() => import('./games/dailyShift/DailyShift'))
+const PaperPlane = lazy(() => import('./games/paperPlane/PaperPlane'))
+const gameLoading = <div style={{ position: 'fixed', inset: 0, background: '#0c0c1c' }} />
+
 export default function App() {
   return (
     <Routes>
+      <Route path="play" element={<Suspense fallback={gameLoading}><DailyShift /></Suspense>} />
+      <Route path="play/paper-plane" element={<Suspense fallback={gameLoading}><PaperPlane /></Suspense>} />
       <Route element={<AppShell />}>
         <Route index element={<Home />} />
         {/* Accounts are switched off for now: old join links and printed cards go to the home page. */}

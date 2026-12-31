@@ -180,12 +180,12 @@ export default function Home() {
           Two quick games. A new Daily Shift every day, and Paper Plane: fly through the fields and dare a friend to beat you.
         </p>
         <div className={s.closingButtons}>
-          <a href="/play" className={`${ui.button} ${ui.secondary} ${ui.full}`}>
+          <Link to="/play" className={`${ui.button} ${ui.secondary} ${ui.full}`}>
             Daily Shift
-          </a>
-          <a href="/play/paper-plane" className={`${ui.button} ${ui.secondary} ${ui.full}`}>
+          </Link>
+          <Link to="/play/paper-plane" className={`${ui.button} ${ui.secondary} ${ui.full}`}>
             Paper Plane
-          </a>
+          </Link>
         </div>
       </section>
 

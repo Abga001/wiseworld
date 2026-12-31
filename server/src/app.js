@@ -40,30 +40,6 @@ function createApp() {
   if (webDir && fs.existsSync(path.join(webDir, 'index.html'))) {
     // Built files have a content hash in their names, so they can be cached for a year.
     app.use('/assets', express.static(path.join(webDir, 'assets'), { immutable: true, maxAge: '1y' }));
-    // The games (Daily Shift, Paper Plane) are complete pages of their own, served as they are.
-    // They are built from inline script, styles and data: pictures and fonts, which the site's
-    // normal security policy blocks, so these two addresses get a policy that allows them.
-    const gamePolicy = helmet.contentSecurityPolicy({
-      directives: {
-        ...helmet.contentSecurityPolicy.getDefaultDirectives(),
-        'script-src': ["'self'", "'unsafe-inline'"],
-        'style-src': ["'self'", "'unsafe-inline'"],
-        'img-src': ["'self'", 'data:', 'blob:'],
-        'font-src': ["'self'", 'data:'],
-        'media-src': ["'self'", 'data:', 'blob:'],
-        'connect-src': ["'self'"],
-      },
-    });
-    const GAMES = { '/play': 'play/index.html', '/play/paper-plane': 'play/paper-plane/index.html' };
-    for (const [route, file] of Object.entries(GAMES)) {
-      const full = path.join(webDir, file);
-      if (!fs.existsSync(full)) continue;
-      app.get([route, `${route}/`, `${route}/index.html`], gamePolicy, (_req, res) => {
-        res.set('Cache-Control', 'no-cache');
-        res.sendFile(full);
-      });
-    }
-
     // The service worker and app manifest must always be checked for updates,
     // or installed copies of the app could stay on an old version.
     app.use(
