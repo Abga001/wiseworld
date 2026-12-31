@@ -373,7 +373,7 @@ export default function GrandJobAuto() {
           <section className={s.title}>
             <div className={s.bar}>
               <Link to="/" className={cx(s.big, s.wordmark)} aria-label="WiseWorld home">WISEWORLD</Link>
-              <Link to="/" className={s.icon} aria-label="Back to WiseWorld"><Icon d={CROSS} /></Link>
+              <Link to="/play" className={s.icon} aria-label="Back to all games"><Icon d={CROSS} /></Link>
             </div>
             <h1 className={s.big}>GRAND<br />JOB<br />AUTO</h1>
             <div className={s.stripe} aria-hidden="true"><i /><i /><i /><i /></div>

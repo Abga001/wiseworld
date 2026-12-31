@@ -1,0 +1,13 @@
+.page { max-width: 1200px; margin: 0 auto; padding: 32px 20px 64px; }
+.head { margin-bottom: 28px; max-width: 640px; }
+.title { margin: 0 0 10px; font-family: var(--font-display); font-weight: 800; font-stretch: 125%; font-size: clamp(40px, 8vw, 72px); line-height: 0.95; text-transform: uppercase; }
+.lead { margin: 0; font-size: 18px; line-height: 1.5; color: var(--ink-soft); }
+.grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.card { display: flex; flex-direction: column; border: 2px solid currentColor; }
+.art { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; min-height: 220px; padding: 20px; text-decoration: none; }
+.art:hover .name { text-decoration: underline; }
+.name { font-family: var(--font-display); font-weight: 900; font-stretch: 125%; font-size: 34px; line-height: 0.95; text-transform: uppercase; }
+.line { font-size: 16px; line-height: 1.4; font-weight: 600; }
+.new { position: absolute; top: 16px; left: 20px; background: #000; color: #fff; padding: 4px 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+.body { display: flex; flex-direction: column; gap: 16px; padding: 20px; flex: 1; }
+.body p { margin: 0; font-size: 16px; line-height: 1.5; flex: 1; }

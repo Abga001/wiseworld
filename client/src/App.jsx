@@ -12,6 +12,7 @@ import OpportunityDetail from './pages/OpportunityDetail'
 import Guides from './pages/Guides'
 import GuideDetail from './pages/GuideDetail'
 import Calendar from './pages/Calendar'
+import Play from './pages/Play'
 import AdminCalendar from './pages/AdminCalendar'
 import AdminHome from './pages/admin/AdminHome'
 import AdminListings from './pages/admin/AdminListings'
@@ -27,7 +28,7 @@ const gameLoading = <div style={{ position: 'fixed', inset: 0, background: '#0c0
 export default function App() {
   return (
     <Routes>
-      <Route path="play" element={<Suspense fallback={gameLoading}><DailyShift /></Suspense>} />
+      <Route path="play/daily-shift" element={<Suspense fallback={gameLoading}><DailyShift /></Suspense>} />
       <Route path="play/grand-job-auto" element={<Suspense fallback={gameLoading}><GrandJobAuto /></Suspense>} />
       <Route path="play/paper-plane" element={<Suspense fallback={gameLoading}><PaperPlane /></Suspense>} />
       <Route element={<AppShell />}>
@@ -44,6 +45,7 @@ export default function App() {
         <Route path="guides" element={<Guides />} />
         <Route path="guides/:slug" element={<GuideDetail />} />
         <Route path="calendar" element={<Calendar />} />
+        <Route path="play" element={<Play />} />
         <Route path="admin" element={<ProtectedRoute><AdminHome /></ProtectedRoute>} />
         <Route path="admin/listings" element={<ProtectedRoute><AdminListings /></ProtectedRoute>} />
         <Route path="admin/listings/new" element={<ProtectedRoute><AdminListingForm /></ProtectedRoute>} />

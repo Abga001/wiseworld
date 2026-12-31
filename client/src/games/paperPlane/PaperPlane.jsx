@@ -173,7 +173,7 @@ export default function PaperPlane() {
         {mode === 'title' && (
           <section>
             <h1 className={cx(s.title, s.big, s.shadow)}>PAPER<br />PLANE</h1>
-            <Link to="/" className={cx(s.corner, s.close)} aria-label="Back to WiseWorld"><CloseIcon /></Link>
+            <Link to="/play" className={cx(s.corner, s.close)} aria-label="Back to all games"><CloseIcon /></Link>
             <button type="button" className={cx(s.corner, s.sound)} onClick={toggleSound} aria-label={prefs.sound ? 'Turn sound off' : 'Turn sound on'}>
               <Speaker on={prefs.sound} />
             </button>

@@ -1,7 +1,7 @@
 // Daily Shift: the parts that are safe to edit. Links, timings, lives, and every word in the games.
 
 export const CONFIG = {
-  playPath: '/play',
+  playPath: '/play/daily-shift',
   jobs: '/calendar',                       // where "See what's closing soon" goes
   coffees: 3,                              // lives
   speedUp: 0.88,                           // rounds 6 to 9 get this much of the normal time
