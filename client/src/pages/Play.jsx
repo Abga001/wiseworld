@@ -5,29 +5,24 @@ import s from './Play.module.css'
 
 const GAMES = [
   {
-    to: '/play/daily-shift', name: 'Daily Shift', bg: '#F2B705', ink: '#000',
+    to: '/play/daily-shift', thumb: '/play-thumbs/daily-shift.webp', name: 'Daily Shift', bg: '#F2B705', ink: '#000',
     line: 'Ten tiny job games, a new mix every day.',
     about: 'Trim a CV, spot the typo, dodge a scam advert and survive the boss interview. Keep your streak going.',
   },
   {
-    to: '/play/paper-plane', name: 'Paper Plane', bg: '#2B5FB4', ink: '#fff',
+    to: '/play/paper-plane', thumb: '/play-thumbs/paper-plane.webp', name: 'Paper Plane', bg: '#2B5FB4', ink: '#fff',
     line: 'Your CV is a paper plane. Tap to keep it flying.',
     about: 'Pick your field, collect skills and get from Sent to Offer. Then dare a friend to beat your score.',
   },
   {
-    to: '/play/ghosted', name: 'Ghosted', bg: '#241a52', ink: '#fff', isNew: true,
+    to: '/play/ghosted', thumb: '/play-thumbs/ghosted.webp', name: 'Ghosted', bg: '#241a52', ink: '#fff', isNew: true,
     line: 'They never replied. Punch back.',
     about: 'Race through a haunted office at night, punch the ghosts who left you on read and beat the giant auto-replies.',
   },
   {
-    to: '/play/squad-up', name: 'Squad Up', bg: '#1B7F52', ink: '#fff', isNew: true,
+    to: '/play/squad-up', thumb: '/play-thumbs/squad-up.webp', name: 'Squad Up', bg: '#1B7F52', ink: '#fff', isNew: true,
     line: 'Build your crew. Beat the interviewer.',
     about: 'Pick the gates that grow your crew, throw CVs at the ghosts and take on five giant interviewers.',
-  },
-  {
-    to: '/play/grand-job-auto', name: 'Grand Job Auto', bg: '#E8553D', ink: '#000', isNew: true,
-    line: 'One city. One stack of CVs. Every door is a way in.',
-    about: 'Ride round town, hand in your CV, answer the call-back, dress for it and land the job before 5:30pm.',
   },
 ]
 
@@ -42,9 +37,14 @@ export default function Play() {
         {GAMES.map((g) => (
           <li key={g.to} className={s.card}>
             <Link to={g.to} className={s.art} style={{ background: g.bg, color: g.ink }} aria-label={`Play ${g.name}`}>
-              {g.isNew && <span className={s.new}>NEW</span>}
-              <span className={s.name}>{g.name}</span>
-              <span className={s.line}>{g.line}</span>
+              <span className={s.thumb}>
+                <img src={g.thumb} alt="" width="640" height="480" loading="lazy" />
+                {g.isNew && <span className={s.new}>NEW</span>}
+              </span>
+              <span className={s.words}>
+                <span className={s.name}>{g.name}</span>
+                <span className={s.line}>{g.line}</span>
+              </span>
             </Link>
             <div className={s.body}>
               <p>{g.about}</p>
