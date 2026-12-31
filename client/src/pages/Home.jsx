@@ -172,6 +172,23 @@ export default function Home() {
         </ol>
       </section>
 
+      <section className={s.section} aria-labelledby="play-title">
+        <h2 id="play-title" className={s.sectionTitle}>
+          Play
+        </h2>
+        <p className={s.heroLead} style={{ color: 'var(--ink-soft)' }}>
+          Two quick games. A new Daily Shift every day, and Paper Plane: fly through the fields and dare a friend to beat you.
+        </p>
+        <div className={s.closingButtons}>
+          <a href="/play" className={`${ui.button} ${ui.secondary} ${ui.full}`}>
+            Daily Shift
+          </a>
+          <a href="/play/paper-plane" className={`${ui.button} ${ui.secondary} ${ui.full}`}>
+            Paper Plane
+          </a>
+        </div>
+      </section>
+
       <section className={s.closing} aria-labelledby="closing-title">
         <h2 id="closing-title" className={s.statement}>
           Don&rsquo;t miss the date.

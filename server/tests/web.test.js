@@ -11,6 +11,9 @@ fs.writeFileSync(path.join(webDir, 'assets', 'index-abc123.js'), 'console.log(1)
 fs.writeFileSync(path.join(webDir, 'robots.txt'), 'User-agent: *');
 fs.writeFileSync(path.join(webDir, 'sw.js'), 'self.addEventListener("fetch", () => {})');
 fs.writeFileSync(path.join(webDir, 'manifest.webmanifest'), '{"name":"WiseWorld"}');
+fs.mkdirSync(path.join(webDir, 'play', 'paper-plane'), { recursive: true });
+fs.writeFileSync(path.join(webDir, 'play', 'index.html'), '<!doctype html><title>Daily Shift</title><script>1</script>');
+fs.writeFileSync(path.join(webDir, 'play', 'paper-plane', 'index.html'), '<!doctype html><title>Paper Plane</title>');
 process.env.WEB_DIR = webDir;
 
 const request = require('supertest');
@@ -58,4 +61,25 @@ test('the app files are always checked for updates, so installed apps stay curre
 
   const robots = await request(app).get('/robots.txt');
   expect(robots.headers['cache-control']).toMatch(/max-age=3600/);
+});
+
+test('the games open at /play and /play/paper-plane, not the app, with or without a slash', async () => {
+  const pages = { '/play': 'Daily Shift', '/play/': 'Daily Shift', '/play/index.html': 'Daily Shift',
+    '/play/paper-plane': 'Paper Plane', '/play/paper-plane/': 'Paper Plane' };
+  for (const [url, title] of Object.entries(pages)) {
+    const res = await request(app).get(url).expect(200);
+    expect(res.text).toContain(`<title>${title}</title>`);
+    expect(res.text).not.toContain('<div id="root">');
+    expect(res.headers['cache-control']).toBe('no-cache');
+    // The games run from inline script and data: pictures, so their policy must allow them.
+    const csp = res.headers['content-security-policy'];
+    expect(csp).toMatch(/script-src 'self' 'unsafe-inline'/);
+    expect(csp).toMatch(/img-src 'self' data:/);
+    expect(csp).toMatch(/font-src 'self' data:/);
+  }
+});
+
+test('the rest of the site keeps the strict policy', async () => {
+  const res = await request(app).get('/calendar').expect(200);
+  expect(res.headers['content-security-policy']).not.toMatch(/unsafe-inline'[^;]*;\s*$|script-src[^;]*unsafe-inline/);
 });

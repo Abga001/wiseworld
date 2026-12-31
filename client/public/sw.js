@@ -3,7 +3,7 @@
 // - /assets/*: file names change with every build, so a saved copy is always right.
 // - Listings and guides (GET /api/...): network first, saved copy when offline.
 // Accounts (/api/auth) are never saved.
-const VERSION = 'ww-v1';
+const VERSION = 'ww-v2';
 const SHELL = `${VERSION}-shell`;
 const ASSETS = `${VERSION}-assets`;
 const DATA = `${VERSION}-data`;
@@ -34,6 +34,24 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+
+  // The games are pages of their own: keep each under its own address, so a game
+  // never replaces the saved copy of the main app (and works offline once played).
+  if (request.mode === 'navigate' && url.pathname.startsWith('/play')) {
+    const key = url.pathname.replace(/\/(index\.html)?$/, '') || '/play';
+    event.respondWith(
+      fetch(request)
+        .then((res) => {
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(SHELL).then((c) => c.put(key, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(key))
+    );
+    return;
+  }
 
   // Website pages: always the newest version when online.
   if (request.mode === 'navigate') {
