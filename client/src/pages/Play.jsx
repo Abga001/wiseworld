@@ -30,6 +30,11 @@ const GAMES = [
     line: 'Race across the desk. Three laps to the top.',
     about: 'Pick a car, hit the boost pads, drift round the pencils and coffee spills, and beat three rivals to the finish line.',
   },
+  {
+    to: '/play/match', thumb: '/play-thumbs/its-a-match-case.webp', name: "It's a Match!", bg: '#2B5FB4', ink: '#fff', isNew: true,
+    line: 'Match three. Get ahead.',
+    about: "Swap briefcases, CVs and grad caps to build combos. Beat today's 60-second target or play endless Classic.",
+  },
 ]
 
 export default function Play() {
