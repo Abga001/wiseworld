@@ -12,7 +12,8 @@
     "test:mongo": "MONGO_TESTS=1 jest --runInBand",
     "import": "node src/scripts/import.js",
     "seed:calendar": "node src/scripts/seedCalendar.js",
-    "make-admin": "node src/scripts/makeAdmin.js"
+    "make-admin": "node src/scripts/makeAdmin.js",
+    "seed:posts": "node src/scripts/seedPosts.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
