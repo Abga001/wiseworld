@@ -4,16 +4,16 @@
 .lead { margin: 0; font-size: 18px; line-height: 1.5; color: var(--ink-soft); }
 .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: 1fr; }
 @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1100px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .name { font-size: 26px; } }
+@media (min-width: 1100px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .card { display: flex; flex-direction: column; border: 2px solid currentColor; }
 .art { display: flex; flex-direction: column; text-decoration: none; }
 .thumb { position: relative; display: block; aspect-ratio: 1 / 1; overflow: hidden; border-bottom: 2px solid #000; background: radial-gradient(circle at 50% 45%, #3a3a3a, #232323 75%); }
 .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
 .art:hover .thumb img, .art:focus-visible .thumb img { transform: scale(1.05) rotate(-1.5deg); }
-.words { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 20px; }
+.words { container-type: inline-size; display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 20px; }
 @media (prefers-reduced-motion: reduce) { .thumb img { transition: none; } }
 .art:hover .name { text-decoration: underline; }
-.name { font-family: var(--font-display); font-weight: 900; font-stretch: 125%; font-size: 34px; line-height: 0.95; text-transform: uppercase; }
+.name { font-family: var(--font-display); font-weight: 900; font-stretch: 125%; font-size: min(34px, 9.6cqi); line-height: 0.95; text-transform: uppercase; } /* shrinks so long names (RUSH HOUR INTERVIEW) fit the card */
 .line { font-size: 16px; line-height: 1.4; font-weight: 600; }
 .new { position: absolute; top: 12px; right: 12px; background: #fff; color: #000; border: 2px solid #000; padding: 4px 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
 .body { display: flex; flex-direction: column; gap: 16px; padding: 20px; flex: 1; }
