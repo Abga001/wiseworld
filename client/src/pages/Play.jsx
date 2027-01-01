@@ -40,6 +40,11 @@ const GAMES = [
     line: 'Survive four minutes. Skill up. Get hired.',
     about: 'Rejection emails, scam adverts and interview panels swarm in. Your attacks fire on their own, so pick skills and combine them to evolve.',
   },
+  {
+    to: '/play/rush-hour', thumb: '/play-thumbs/rush-hour.webp', name: 'Rush Hour Interview', bg: '#1a5c3a', ink: '#fff', isNew: true,
+    line: "You're late. Run.",
+    about: 'Dodge taxis, jump the cones and slide under scaffolding to reach a hospital shift, a site induction or an interview before the doors close.',
+  },
 ]
 
 export default function Play() {
