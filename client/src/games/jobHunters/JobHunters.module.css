@@ -1,0 +1,75 @@
+/* Job Hunters: ported from the standalone game. Everything is scoped under .page;
+   the inner class names stay plain because engine.js writes the menus as HTML. */
+.page *{box-sizing:border-box}
+.page{position:fixed;inset:0;z-index:50;overflow:hidden;margin:0;background:#101129;color:#fff9e7;font:700 15px system-ui,sans-serif;user-select:none;overscroll-behavior:none}
+.page :global(canvas),.page :global(#overlay),.page :global(#hud){position:fixed;inset:0;width:100%;height:100%}
+.page :global(canvas){touch-action:none;image-rendering:pixelated}
+.page :global(#overlay){display:flex;overflow:auto;text-align:center;padding:max(12px,env(safe-area-inset-top)) 10px max(14px,env(safe-area-inset-bottom));background:#090a20c7}
+.page :global(#overlay.home){background:linear-gradient(#0c0e30aa,transparent 44%,#0e0d22aa 68%,#0d1027 85%)}
+.page :global([hidden]){display:none!important}
+.page :global(main){margin:auto;width:min(94vw,540px)}
+.page :global(.home main){width:min(94vw,640px)}
+.page :global(button),.page :global(select){font:inherit;color:inherit;background:#202748;border:2px solid #656a92;border-radius:7px;box-shadow:0 4px #090a1d;cursor:pointer;min-height:43px;padding:8px 14px;touch-action:manipulation}
+.page :global(button:hover),.page :global(button:focus-visible),.page :global(button.active){border-color:#ffdb53;color:#ffdf61}
+.page :global(button:active){transform:translateY(2px)}
+.page :global(button.go){background:linear-gradient(#ffe772,#ffb72f);box-shadow:inset 0 -4px #e8871a,0 5px #421b29;border:2px solid #fff6b0;color:#261633;font:italic 1000 21px system-ui;letter-spacing:.5px;text-transform:uppercase;width:100%;min-height:55px}
+.page :global(.tag),.page :global(small),.page :global(#hud){font:bold 13px monospace;letter-spacing:1.5px;text-transform:uppercase}
+.page :global(.tag){color:#ffdc68;text-shadow:1px 2px #171431}
+.page :global(h1),.page :global(h2){font:italic 1000 clamp(37px,min(10vw,8vh),76px)/.98 system-ui;letter-spacing:-.055em;margin:10px 0 0;transform:rotate(-3deg);-webkit-text-stroke:5px #1a1437;paint-order:stroke fill;text-shadow:0 4px #856798,0 8px #191431}
+.page :global(h1 span){display:block;color:#ffdb4b;font-size:1.29em;text-shadow:0 5px #e85127,0 9px #231433}
+.page :global(h2){font-size:42px;color:#ffda51;margin:12px 0 24px}
+.page :global(#roster){display:flex;justify-content:center;margin:clamp(30px,6vh,75px) 0 15px;gap:2%}
+.page :global(.actor){appearance:none;position:relative;width:22%;background:linear-gradient(transparent 50%,#161732cc);border:0;box-shadow:none;padding:6px 0;font:bold clamp(10px,2.8vw,15px) monospace;text-transform:uppercase}
+.page :global(.actor img){display:block;object-fit:contain;width:100%;height:clamp(95px,min(38vw,23vh),200px);margin:0 auto 9px;filter:drop-shadow(0 6px 1px #10112699);image-rendering:pixelated}
+.page :global(.actor.active){background:linear-gradient(transparent,#ffd83d42);border:0;border-bottom:3px solid}
+.page :global(.actor.active:before){content:'▼';position:absolute;top:-22px;left:0;width:100%;font-size:21px;text-shadow:1px 2px #120e2a}
+.page :global(.actor.active img){filter:drop-shadow(2px 0 #fff8c3) drop-shadow(-2px 0 #fff8c3) drop-shadow(0 0 10px #ffd636a1)}
+.page :global(.controls){max-width:405px;margin:auto}
+.page :global(.row){display:flex;gap:9px;margin:12px 0}
+.page :global(.row>*){flex:1;min-width:0}
+.page :global(p){font-size:13px;line-height:1.45;color:#e0e1fa;margin:13px 0}
+.page :global(.link){border:0;box-shadow:none;background:none;font:700 13px monospace;color:#c7cdf2;min-height:36px}
+.page :global(.panel){background:#141832;border:2px solid #666e9d;box-shadow:0 8px #080b20;padding:clamp(12px,4vw,26px);border-radius:14px}
+.page :global(.card){text-align:left;width:100%;display:flex;align-items:center;gap:12px;margin:11px 0;line-height:1.4;padding:12px}
+.page :global(.card img){width:15%;max-width:64px}
+.page :global(.card small){color:#6ef7d9;display:block;font:600 12px system-ui;letter-spacing:0;text-transform:none}
+.page :global(.card span){color:#e0e6ff;font-size:13px;display:block}
+.page :global(#hud){pointer-events:none;padding:max(9px,env(safe-area-inset-top)) 9px;letter-spacing:0}
+.page :global(#strip){display:flex;align-items:center;gap:10px;background:#10132ce8;border:2px solid #62698e;border-radius:8px;padding:6px 9px;max-width:750px;margin:auto}
+.page :global(#bars){flex:1}
+.page :global(progress){display:block;width:100%;height:10px;accent-color:#f85667;background:#333657;border:0;margin:3px 0}
+.page :global(progress::-webkit-progress-bar){background:#353a61}
+.page :global(progress::-webkit-progress-value){background:#ff5365}
+.page :global(#xp::-webkit-progress-value){background:#56eacb}
+.page :global(#xp){accent-color:#56eacb}
+.page :global(#time){font-size:21px;color:#ffdc57}
+.page :global(#pause){pointer-events:auto;font-size:17px;min-width:42px;padding:5px}
+.page :global(#stack){text-align:center;margin-top:6px}
+.page :global(#stack img){width:25px;vertical-align:middle;border-radius:3px}
+.page :global(#stack b){color:#ffe063;text-shadow:1px 1px #000;margin-right:4px}
+.page :global(#toast){text-align:center;color:#ffdf62;text-shadow:1px 2px #17142a;margin:14px auto;font-size:15px}
+.page :global(#result){height:92px}
+.page :global(select){width:100%}
+.page :global(input){max-width:100%}
+@media(max-height:520px) and (orientation:landscape){.page :global(.home main){display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:850px;width:96vw;align-items:center}
+.page :global(h1){font-size:7vh}
+.page :global(#roster){margin:32px 0 5px}
+.page :global(.card){padding:5px;margin:5px 0}
+.page :global(.card img){width:38px}
+.page :global(h2){font-size:29px;margin:5px 0 12px}
+.page :global(.panel){padding:10px}}
+@media(max-height:660px){.page :global(.upgrade .card){padding:7px;margin:6px 0}
+.page :global(.upgrade h2){font-size:32px;margin:6px 0 15px}
+.page :global(.upgrade p){margin:6px 0}
+.page :global(.panel){padding:10px}}
+.page :global(.actor b){display:block;width:55%;margin:20px auto 10px;height:80px;background:linear-gradient(#fff 14%,#151634 14% 34%,white 34% 45%,#ed4242 45%);color:white;padding-top:36px;box-shadow:0 4px #0c0d25;border-radius:12px 12px 3px 3px}
+.page :global(#perk){background:#141631cc;display:inline-block;padding:6px 10px;border-radius:4px}
+.page :global(.actor){background:linear-gradient(#16173200 30%,#161732ed)}
+
+/* back to the games list: hidden during a run so it never covers the HUD */
+.close{position:fixed;z-index:5;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));width:42px;height:42px;display:grid;place-items:center;
+ text-decoration:none;color:#fff9e7;font:700 20px/1 system-ui;background:#202748;border:2px solid #656a92;border-radius:7px;box-shadow:0 4px #090a1d}
+.close:hover,.close:focus-visible{border-color:#ffdb53;color:#ffdf61;outline:none}
+.page[data-state="play"] .close{display:none}
+.page :global(#copy){width:100%;margin:6px 0 0;padding:8px;font:600 13px monospace;color:#fff9e7;background:#0c0f28;border:2px solid #656a92;border-radius:7px;user-select:text}
+.page :global(#best){color:#ffdc68}
