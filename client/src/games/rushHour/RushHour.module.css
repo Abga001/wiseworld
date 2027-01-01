@@ -1,0 +1,20 @@
+/* Rush Hour Interview: full-screen page. The game draws its own menus into the canvas. */
+.page { position: fixed; inset: 0; z-index: 50; overflow: hidden; overscroll-behavior: none; background: #0b0d10; color: #fff;
+  font-family: "Courier New", ui-monospace, Menlo, monospace; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.stage { position: fixed; inset: env(safe-area-inset-top, 0) env(safe-area-inset-right, 0) env(safe-area-inset-bottom, 0) env(safe-area-inset-left, 0);
+  display: grid; place-items: center; }
+.screen { display: block; image-rendering: crisp-edges; image-rendering: pixelated; touch-action: none; outline: none; }
+.live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* back to the games list: hidden while running so it never sits over the HUD */
+.close { position: fixed; z-index: 3; top: max(8px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right));
+  width: 40px; height: 40px; display: grid; place-items: center; text-decoration: none;
+  font: bold 18px/1 "Courier New", ui-monospace, monospace; color: #fff; background: #14181c; border: 2px solid #fff; border-radius: 4px; }
+.close:focus-visible { outline: 3px solid #ffd23e; outline-offset: 2px; }
+.page[data-state="run"] .close, .page[data-state="count"] .close, .page[data-state="crash"] .close, .page[data-state="arrive"] .close { display: none; }
+
+/* shown only if the browser can't copy the dare link */
+.copy { position: fixed; z-index: 3; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+  width: min(92vw, 520px); padding: 10px; font: bold 13px "Courier New", ui-monospace, monospace; color: #14181c; background: #ffd23e;
+  border: 0; border-radius: 4px; user-select: text; }
+.copy[hidden] { display: none; }
