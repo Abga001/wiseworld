@@ -172,6 +172,26 @@ export default function Home() {
         </ol>
       </section>
 
+      <section className={s.section} aria-labelledby="tools-title">
+        <h2 id="tools-title" className={s.sectionTitle}>
+          Tools
+        </h2>
+        <p className={s.heroLead} style={{ color: 'var(--ink-soft)' }}>
+          Work out your take-home pay, track your applications, build a CV and prepare interview answers. Free, and nothing leaves your device.
+        </p>
+        <div className={s.closingButtons}>
+          <Link to="/tools/take-home-pay" className={`${ui.button} ${ui.secondary} ${ui.full}`}>
+            Take-home pay
+          </Link>
+          <Link to="/tools/cv-builder" className={`${ui.button} ${ui.secondary} ${ui.full}`}>
+            CV builder
+          </Link>
+          <Link to="/tools" className={`${ui.button} ${ui.full}`}>
+            All the tools
+          </Link>
+        </div>
+      </section>
+
       <section className={s.section} aria-labelledby="play-title">
         <h2 id="play-title" className={s.sectionTitle}>
           Play

@@ -1,0 +1,37 @@
+.layout { display: grid; gap: 24px; grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 900px) { .layout { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } .results { position: sticky; top: calc(var(--header-h, 0px) + 16px); } }
+.form { display: flex; flex-direction: column; gap: 22px; }
+.fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.money, .pct { display: flex; align-items: center; gap: 8px; font: 800 22px var(--font-display); }
+.money input { font-size: 22px; font-weight: 700; }
+.pct input { max-width: 120px; }
+.check { display: flex; align-items: center; gap: 10px; font-size: 15px; min-height: 44px; cursor: pointer; }
+.check input { width: 22px; height: 22px; accent-color: #000; }
+.examples { margin-top: 8px; }
+.examples button { font-size: 13px; }
+
+.results { display: flex; flex-direction: column; gap: 18px; border: 2px solid #000; padding: 22px; background: #fff; }
+.headline { display: flex; flex-direction: column; gap: 4px; background: #1B7F52; color: #fff; margin: -22px -22px 0; padding: 22px; }
+.kicker { font: 600 13px var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; }
+.big { font: 900 clamp(44px, 9vw, 72px)/1 var(--font-display); font-stretch: 112%; font-variant-numeric: tabular-nums; }
+.per { font-size: 18px; font-weight: 600; }
+
+.bar { display: flex; height: 18px; border: 1px solid #000; }
+.bar span { display: block; min-width: 2px; }
+.net { background: #1B7F52; }
+.tax { background: #E8553D; }
+.ni { background: #2B5FB4; }
+.loan { background: #F2B705; }
+.pension { background: #7a7a7a; }
+.gross { background: #000; }
+
+.table { width: 100%; border-collapse: collapse; font-size: 16px; }
+.table th, .table td { padding: 11px 0; border-bottom: 1px solid var(--rule-soft); text-align: left; font-weight: 500; }
+.table td { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.total th, .total td { border-bottom: 0; border-top: 2px solid #000; font-size: 18px; font-weight: 800; }
+.dot { display: inline-block; width: 12px; height: 12px; margin-right: 10px; vertical-align: -1px; }
+
+.help { border: 1px solid var(--rule-soft); padding: 12px 14px; font-size: 15px; line-height: 1.5; }
+.help summary { cursor: pointer; font-weight: 700; min-height: 28px; }
+.help ul { margin: 10px 0; padding-left: 20px; }
+.help p { margin: 8px 0 0; }

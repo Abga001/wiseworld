@@ -48,6 +48,16 @@ export default function AppShell() {
   const [q, setQ] = useState('')
   const closeRef = useRef(null)
   const menuButtonRef = useRef(null)
+  const headerRef = useRef(null)
+
+  // Share the sticky header's height (--header-h) so sticky panels on tool pages sit below it.
+  useEffect(() => {
+    const el = headerRef.current
+    if (!el || typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(() => document.documentElement.style.setProperty('--header-h', el.offsetHeight + 'px'))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
 
   // Close the menu whenever the page changes.
   useEffect(() => {
@@ -90,7 +100,7 @@ export default function AppShell() {
         Free for everyone. No account needed.
       </p>
 
-      <header className={s.header}>
+      <header ref={headerRef} className={s.header}>
         <div className={s.bar}>
           <Link to="/" className={s.brand} aria-label={`${APP_NAME} home`}>
             <Logo size={30} />
@@ -98,6 +108,9 @@ export default function AppShell() {
           <div className={s.topLinks}>
             <NavLink to="/play" className={`${s.topLink} caps`}>
               Play
+            </NavLink>
+            <NavLink to="/tools" className={`${s.topLink} caps`}>
+              Tools
             </NavLink>
             <NavLink to="/calendar" className={`${s.topLink} caps`}>
               Calendar
@@ -147,6 +160,9 @@ export default function AppShell() {
           <div className={s.stripInner}>
             <Link to="/play" className={`${s.stripLink} caps ${location.pathname.startsWith('/play') ? s.stripActive : ''}`}>
               Play
+            </Link>
+            <Link to="/tools" className={`${s.stripLink} caps ${location.pathname.startsWith('/tools') ? s.stripActive : ''}`}>
+              Tools
             </Link>
             {CATEGORIES.map((c) => (
               <Link key={c.to} to={c.to} className={`${s.stripLink} caps ${currentUrl === c.to ? s.stripActive : ''}`}>
@@ -208,6 +224,9 @@ export default function AppShell() {
             </Link>
             <Link to="/play" className={s.overlayLink}>
               Play
+            </Link>
+            <Link to="/tools" className={s.overlayLink}>
+              Tools
             </Link>
             {CATEGORIES.map((c) => (
               <Link key={c.to} to={c.to} className={s.overlayLink}>

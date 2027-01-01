@@ -6,6 +6,7 @@ import { closingLabel, daysUntil, formatDate, formatSalary } from '../lib/format
 import SourceLabel from '../components/SourceLabel'
 import s from './OpportunityDetail.module.css'
 import ui from '../styles/ui.module.css'
+import SaveToTracker from '../tools/SaveToTracker.jsx'
 
 function Fact({ label, value }) {
   if (!value) return null
@@ -130,6 +131,7 @@ export default function OpportunityDetail() {
               {applyLabel} ↗
             </a>
           )}
+          <SaveToTracker item={item} className={s.small} />
           <p className={s.small}>You'll apply on the original site. Never pay to apply for a job.</p>
           <SourceLabel source={item.source} />
         </aside>

@@ -33,6 +33,13 @@ const Match = lazy(() => import('./games/match/Match'))
 const JobHunters = lazy(() => import('./games/jobHunters/JobHunters'))
 const RushHour = lazy(() => import('./games/rushHour/RushHour'))
 // Grand Job Auto: phase 1 test build (Phaser). Not on the Play page yet.
+// Tools: each loads only when opened.
+const Tools = lazy(() => import('./tools/Tools'))
+const TakeHomePay = lazy(() => import('./tools/TakeHomePay'))
+const Tracker = lazy(() => import('./tools/Tracker'))
+const CvBuilder = lazy(() => import('./tools/CvBuilder'))
+const StarBuilder = lazy(() => import('./tools/StarBuilder'))
+const toolLoading = <div style={{ minHeight: '60vh' }} />
 const GrandJobAuto = lazy(() => import('./games/gja/GrandJobAutoPage'))
 const gameLoading = <div style={{ position: 'fixed', inset: 0, background: '#0c0c1c' }} />
 
@@ -65,6 +72,11 @@ export default function App() {
         <Route path="guides/:slug" element={<GuideDetail />} />
         <Route path="calendar" element={<Calendar />} />
         <Route path="play" element={<Play />} />
+        <Route path="tools" element={<Suspense fallback={toolLoading}><Tools /></Suspense>} />
+        <Route path="tools/take-home-pay" element={<Suspense fallback={toolLoading}><TakeHomePay /></Suspense>} />
+        <Route path="tools/application-tracker" element={<Suspense fallback={toolLoading}><Tracker /></Suspense>} />
+        <Route path="tools/cv-builder" element={<Suspense fallback={toolLoading}><CvBuilder /></Suspense>} />
+        <Route path="tools/star-answers" element={<Suspense fallback={toolLoading}><StarBuilder /></Suspense>} />
         <Route path="blog" element={<Blog />} />
         <Route path="blog/:slug" element={<BlogPost />} />
         <Route path="admin/blog" element={<ProtectedRoute><AdminPosts /></ProtectedRoute>} />
