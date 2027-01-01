@@ -35,6 +35,11 @@ const GAMES = [
     line: 'Match three. Get ahead.',
     about: "Swap briefcases, CVs and grad caps to build combos. Beat today's 60-second target or play endless Classic.",
   },
+  {
+    to: '/play/job-hunters', thumb: '/play-thumbs/job-hunters-case.webp', name: 'Job Hunters', bg: '#8f2a1c', ink: '#fff', isNew: true,
+    line: 'Survive four minutes. Skill up. Get hired.',
+    about: 'Rejection emails, scam adverts and interview panels swarm in. Your attacks fire on their own, so pick skills and combine them to evolve.',
+  },
 ]
 
 export default function Play() {

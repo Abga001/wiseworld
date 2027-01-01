@@ -30,6 +30,7 @@ const SquadUp = lazy(() => import('./games/squadUp/SquadUp'))
 const Ghosted = lazy(() => import('./games/ghosted/Ghosted'))
 const GetAhead = lazy(() => import('./games/getAhead/GetAhead'))
 const Match = lazy(() => import('./games/match/Match'))
+const JobHunters = lazy(() => import('./games/jobHunters/JobHunters'))
 // Grand Job Auto: phase 1 test build (Phaser). Not on the Play page yet.
 const GrandJobAuto = lazy(() => import('./games/gja/GrandJobAutoPage'))
 const gameLoading = <div style={{ position: 'fixed', inset: 0, background: '#0c0c1c' }} />
@@ -42,6 +43,7 @@ export default function App() {
       <Route path="play/ghosted" element={<Suspense fallback={gameLoading}><Ghosted /></Suspense>} />
       <Route path="play/get-ahead" element={<Suspense fallback={gameLoading}><GetAhead /></Suspense>} />
       <Route path="play/match" element={<Suspense fallback={gameLoading}><Match /></Suspense>} />
+      <Route path="play/job-hunters" element={<Suspense fallback={gameLoading}><JobHunters /></Suspense>} />
       <Route path="play/grand-job-auto" element={<Suspense fallback={gameLoading}><GrandJobAuto /></Suspense>} />
       <Route path="games/grand-job-auto" element={<Navigate to="/play/grand-job-auto" replace />} />
       <Route path="play/paper-plane" element={<Suspense fallback={gameLoading}><PaperPlane /></Suspense>} />
