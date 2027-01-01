@@ -16,6 +16,22 @@ const GAMES = [
     about: 'Pick your field, collect skills and get from Sent to Offer. Then dare a friend to beat your score.',
   },
   {
+    to: '/play/match', thumb: '/play-thumbs/its-a-match-case.webp', name: "It's a Match!", bg: '#2B5FB4', ink: '#fff', isNew: true,
+    line: 'Match three. Get ahead.',
+    about: "Swap briefcases, CVs and grad caps to build combos. Beat today's 60-second target or play endless Classic.",
+  },
+  {
+    to: '/play/rush-hour', thumb: '/play-thumbs/rush-hour-case.webp', name: 'Rush Hour Interview', bg: '#1a5c3a', ink: '#fff', isNew: true,
+    line: "You're late. Run.",
+    about: 'Dodge taxis, jump the cones and slide under scaffolding to reach a hospital shift, a site induction or an interview before the doors close.',
+  },
+]
+
+// Parked for now: the games still work at their addresses, they are just not listed.
+// To bring one back, move its entry up into GAMES (and add it back to public/sitemap.xml).
+// eslint-disable-next-line no-unused-vars
+const PARKED = [
+  {
     to: '/play/ghosted', thumb: '/play-thumbs/ghosted-case.webp', name: 'Ghosted', bg: '#241a52', ink: '#fff', isNew: true,
     line: 'They never replied. Punch back.',
     about: 'Race through a haunted office at night, punch the ghosts who left you on read and beat the giant auto-replies.',
@@ -31,19 +47,9 @@ const GAMES = [
     about: 'Pick a car, hit the boost pads, drift round the pencils and coffee spills, and beat three rivals to the finish line.',
   },
   {
-    to: '/play/match', thumb: '/play-thumbs/its-a-match-case.webp', name: "It's a Match!", bg: '#2B5FB4', ink: '#fff', isNew: true,
-    line: 'Match three. Get ahead.',
-    about: "Swap briefcases, CVs and grad caps to build combos. Beat today's 60-second target or play endless Classic.",
-  },
-  {
     to: '/play/job-hunters', thumb: '/play-thumbs/job-hunters-case.webp', name: 'Job Hunters', bg: '#8f2a1c', ink: '#fff', isNew: true,
     line: 'Survive four minutes. Skill up. Get hired.',
     about: 'Rejection emails, scam adverts and interview panels swarm in. Your attacks fire on their own, so pick skills and combine them to evolve.',
-  },
-  {
-    to: '/play/rush-hour', thumb: '/play-thumbs/rush-hour-case.webp', name: 'Rush Hour Interview', bg: '#1a5c3a', ink: '#fff', isNew: true,
-    line: "You're late. Run.",
-    about: 'Dodge taxis, jump the cones and slide under scaffolding to reach a hospital shift, a site induction or an interview before the doors close.',
   },
 ]
 
