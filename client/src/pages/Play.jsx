@@ -25,6 +25,11 @@ const GAMES = [
     line: 'Build your crew. Beat the interviewer.',
     about: 'Pick the gates that grow your crew, throw CVs at the ghosts and take on five giant interviewers.',
   },
+  {
+    to: '/play/get-ahead', thumb: '/play-thumbs/get-ahead-case.webp', name: 'Get Ahead!', bg: '#E8553D', ink: '#fff', isNew: true,
+    line: 'Race across the desk. Three laps to the top.',
+    about: 'Pick a car, hit the boost pads, drift round the pencils and coffee spills, and beat three rivals to the finish line.',
+  },
 ]
 
 export default function Play() {

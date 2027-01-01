@@ -1,0 +1,85 @@
+/* It's a Match!: full-screen page. Ported from the standalone game's stylesheet.
+   The engine sets --top and --size on .page so the HUD and tip line up with the board. */
+.page { position: fixed; inset: 0; z-index: 50; overflow: hidden; background: #060920; color: #fff;
+  font: 500 15px system-ui, sans-serif; user-select: none; -webkit-user-select: none; }
+.page * { box-sizing: border-box; }
+.page [hidden] { display: none !important; }
+
+.board, .main { position: fixed; inset: 0; width: 100%; height: 100%; }
+.board { touch-action: none; outline: none; display: block; }
+.main { display: grid; place-items: center; pointer-events: none; padding: 8px; overflow: auto; }
+
+.btn, .glass {
+  border: 1px solid #a7daff54; background: linear-gradient(150deg, #39559b66, #111644bd);
+  box-shadow: inset 0 1px #ffffff30, 0 8px 30px #02052855; border-radius: 20px; backdrop-filter: blur(15px);
+}
+.btn { pointer-events: auto; font: inherit; color: inherit; cursor: pointer; padding: 12px 20px; transition: .2s;
+  font-weight: 700; text-decoration: none; text-align: center; }
+.btn:hover, .btn:focus-visible { transform: translateY(-2px); border-color: #fff; box-shadow: 0 0 22px #5deaff66; outline: none; }
+.btn:active { transform: scale(.97); }
+.btn[aria-pressed="false"] { color: #99a7c8; background: #131939; }
+.primary { background: linear-gradient(#9afff9, #45e5ff 55%, #38bbff); color: #071c50; border-color: #bcffff;
+  box-shadow: inset 0 -3px #067dc456, 0 0 32px #0cdfff47; }
+
+.nav { position: fixed; right: 12px; top: max(12px, env(safe-area-inset-top)); display: flex; gap: 7px; }
+.nav .btn { width: 40px; height: 40px; border-radius: 50%; padding: 9px; display: grid; place-items: center; }
+.nav svg { width: 100%; height: 100%; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.menu, .panel { text-align: center; width: min(410px, 92vw); pointer-events: auto; }
+.menu { margin-top: 32px; }
+.menu p, .panel p { color: #c1d4fa; font-size: 14px; line-height: 1.55; }
+
+.logo { position: relative; font: italic 1000 min(19vw, 92px, 12vh)/.95 Arial, sans-serif; letter-spacing: -.065em;
+  margin: 0 0 .43em; transform: rotate(-5deg) skew(-4deg);
+  filter: drop-shadow(0 6px 0 #102475) drop-shadow(0 0 17px #58aeff77); }
+.logo span, .logo strong { display: block; background: linear-gradient(#fff 20%, #a4e2ff 52%, #fff 55%, #bbd8ff);
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 1px #fff; }
+.logo span { font-size: .62em; letter-spacing: -.06em; }
+.logo strong { background-image: linear-gradient(#fff 5%, #71fff8 42%, #14bcff 50%, #5087ff 85%, #c0fdff); font-weight: 1000; }
+.logo small { display: inline-block; vertical-align: top; font: 900 .16em/2 system-ui; letter-spacing: .22em;
+  background: linear-gradient(#fff9af, #ffb63c); color: #251852; padding: 0 1.6em;
+  clip-path: polygon(5% 50%, 0 0, 100% 0, 95% 50%, 100% 100%, 0 100%); }
+
+.menu .btn, .panel .btn { display: block; width: 100%; margin: 10px auto; }
+.menu .btn { font-size: 21px; min-height: 68px; text-align: left; padding: 12px 22px; position: relative; }
+.menu .btn::after { content: "›"; position: absolute; right: 22px; top: 50%; transform: translateY(-52%); font-size: 32px; font-weight: 400; }
+.menu .btn small { display: block; font-size: 13px; opacity: .85; font-weight: 500; margin-top: 2px; }
+
+.hud { position: fixed; top: var(--top); width: var(--size); display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 12px; height: 74px; font-size: clamp(11px, 3.4vw, 16px); }
+.hud small { display: block; color: #afcbff; font-size: .8em; }
+.points { position: absolute; left: 50%; transform: translateX(-50%); text-align: center; }
+.score { font-size: 1.6em; display: inline-block; font-variant-numeric: tabular-nums; }
+.combo { color: #ffe278; }
+.clock { border-radius: 50%; width: 54px; height: 54px; display: grid; place-items: center;
+  background: conic-gradient(#65fff1 var(--time), #46538888 0); }
+.clock div { background: #10183d; border-radius: 50%; width: 48px; height: 48px; text-align: center; display: grid; align-content: center; }
+
+.tip { position: fixed; top: calc(var(--top) + var(--size) + 92px); width: var(--size); padding: 9px; text-align: center;
+  color: #d6ebff; font-size: clamp(12px, 3vw, 14px); }
+.tip b { color: #73f8ff; }
+
+.panel { padding: 22px; background-color: #0b1036ed; }
+.panel h2 { margin: 5px auto; font-size: 28px; }
+.total { font-size: 46px; color: #76fff5; }
+.copy { width: 100%; background: #071435; color: #fff; border: 1px solid #a7daff54; border-radius: 10px; padding: 8px;
+  font: inherit; user-select: text; pointer-events: auto; }
+
+@media (max-height: 570px) {
+  .menu { margin-top: 42px; }
+  .menu .btn { padding: 6px 15px; min-height: 48px; font-size: 18px; }
+  .menu p, .panel p { margin: 5px; }
+  .logo { margin-bottom: .2em; }
+  .panel { padding: 10px; }
+  .panel .btn { padding: 7px; }
+}
+@media (max-height: 509px) and (min-width: 631px) {
+  .hud, .tip { width: calc((100vw - var(--size)) / 2 - 20px); left: 10px; }
+  .hud { top: 16px; flex-direction: column; height: 185px; text-align: center; }
+  .points { top: 59px; }
+  .tip { top: 210px; }
+}
+@media (max-height: 500px) {
+  .panel { max-height: 94vh; overflow: auto; }
+  .menu { margin-top: 8px; }
+}
