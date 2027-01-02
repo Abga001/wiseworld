@@ -2,6 +2,11 @@ const nodemailer = require('nodemailer');
 const config = require('../config');
 
 let transport;
+
+// Say loudly at start-up if the live site has no way to send email.
+if (config.env === 'production' && !config.email.smtpUrl) {
+  console.warn('[email] WARNING: SMTP_URL is not set, so no emails are being sent. Password reset and sign-up links are only printed in this log.');
+}
 const outbox = []; // last emails sent, for tests and local development
 
 function getTransport() {

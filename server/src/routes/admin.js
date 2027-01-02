@@ -8,6 +8,7 @@ const { HttpError, asyncHandler } = require('../utils/errors');
 const admin = require('../services/adminOpportunities');
 const Post = require('../models/Post');
 const posts = require('../services/posts');
+const team = require('../services/adminUsers');
 
 const router = express.Router();
 router.use(requireAdmin);
@@ -144,6 +145,33 @@ router.delete(
     checkPostId(req.params.id);
     const doc = await Post.findByIdAndDelete(req.params.id);
     if (!doc) throw new HttpError(404, 'That post does not exist.', 'NOT_FOUND');
+    res.status(204).end();
+  })
+);
+
+// ---- Admin team: only admins can register other admins ----
+
+router.get(
+  '/admins',
+  asyncHandler(async (req, res) => {
+    res.json({ admins: await team.listAdmins(), me: String(req.user._id) });
+  })
+);
+
+router.post(
+  '/admins',
+  validate(team.adminInput),
+  asyncHandler(async (req, res) => {
+    const result = await team.registerAdmin(req.body);
+    res.status(result.created ? 201 : 200).json(result);
+  })
+);
+
+router.delete(
+  '/admins/:id',
+  asyncHandler(async (req, res) => {
+    if (!mongoose.isValidObjectId(req.params.id)) throw new HttpError(404, 'That admin does not exist.', 'NOT_FOUND');
+    await team.removeAdmin(req.params.id, req.user);
     res.status(204).end();
   })
 );

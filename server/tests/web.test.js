@@ -11,6 +11,8 @@ fs.writeFileSync(path.join(webDir, 'assets', 'index-abc123.js'), 'console.log(1)
 fs.writeFileSync(path.join(webDir, 'robots.txt'), 'User-agent: *');
 fs.writeFileSync(path.join(webDir, 'sw.js'), 'self.addEventListener("fetch", () => {})');
 fs.writeFileSync(path.join(webDir, 'manifest.webmanifest'), '{"name":"WiseWorld"}');
+fs.mkdirSync(path.join(webDir, 'embed', 'top-of-the-pile'), { recursive: true });
+fs.writeFileSync(path.join(webDir, 'embed', 'top-of-the-pile', 'index.html'), '<!doctype html><title>Top of the Pile</title><script src="game.js"></script>');
 process.env.WEB_DIR = webDir;
 
 const request = require('supertest');
@@ -61,8 +63,17 @@ test('the app files are always checked for updates, so installed apps stay curre
 });
 
 test('the games are part of the app, so their addresses (and dare links) get the website', async () => {
-  for (const url of ['/play', '/play/', '/play/daily-shift', '/play/paper-plane', '/play/paper-plane/', '/play/ghosted', '/play/squad-up', '/play/get-ahead', '/play/match', '/play/job-hunters', '/play/rush-hour', '/tools', '/tools/take-home-pay', '/tools/application-tracker', '/tools/cv-builder', '/tools/star-answers']) {
+  for (const url of ['/play', '/play/', '/play/daily-shift', '/play/paper-plane', '/play/paper-plane/', '/play/ghosted', '/play/squad-up', '/play/get-ahead', '/play/match', '/play/job-hunters', '/play/rush-hour', '/play/top-of-the-pile', '/play/wiseworld', '/tools', '/tools/take-home-pay', '/tools/application-tracker', '/tools/cv-builder', '/tools/star-answers']) {
     const res = await request(app).get(url).expect(200);
     expect(res.text).toContain('<div id="root">');
   }
+});
+
+test('games in /embed/ are served as their own pages, allowed in a frame on this site only', async () => {
+  const res = await request(app).get('/embed/top-of-the-pile/index.html').expect(200);
+  expect(res.text).toContain('Top of the Pile');
+  expect(res.text).not.toContain('<div id="root">');
+  expect(res.headers['x-frame-options']).toBe('SAMEORIGIN');
+  expect(res.headers['content-security-policy']).toMatch(/frame-ancestors 'self'/);
+  expect(res.headers['content-security-policy']).toMatch(/script-src 'self'/);
 });

@@ -84,6 +84,28 @@ class FakeUser {
     return [...store.values()].some((u) => matches(u, q)) ? { _id: 'x' } : null;
   }
 
+  static async create(data) {
+    return new FakeUser(data).save();
+  }
+
+  static async countDocuments(q = {}) {
+    return [...store.values()].filter((u) => matches(u, q)).length;
+  }
+
+  static find(q = {}) {
+    let rows = [...store.values()].filter((u) => matches(u, q));
+    const chain = {
+      sort(spec) {
+        const [[key, dir]] = Object.entries(spec);
+        rows = rows.sort((a, b) => (a[key] > b[key] ? dir : a[key] < b[key] ? -dir : 0));
+        return chain;
+      },
+      lean: () => Promise.resolve(rows),
+      then: (ok, bad) => Promise.resolve(rows).then(ok, bad),
+    };
+    return chain;
+  }
+
   static async deleteMany() {
     store.clear();
   }

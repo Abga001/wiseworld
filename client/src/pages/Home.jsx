@@ -197,7 +197,7 @@ export default function Home() {
           Play
         </h2>
         <p className={s.heroLead} style={{ color: 'var(--ink-soft)' }}>
-          Four quick games about getting your first job: a new Daily Shift every day, Paper Plane, It's a Match! and the new Rush Hour Interview.
+          Quick games about getting your first job: a new Daily Shift every day, Paper Plane, It's a Match!, Rush Hour Interview and the new Top of the Pile.
         </p>
         <div className={s.closingButtons}>
           <Link to="/play/daily-shift" className={`${ui.button} ${ui.secondary} ${ui.full}`}>

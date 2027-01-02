@@ -25,6 +25,16 @@ const GAMES = [
     line: "You're late. Run.",
     about: 'Dodge taxis, jump the cones and slide under scaffolding to reach a hospital shift, a site induction or an interview before the doors close.',
   },
+  {
+    to: '/play/top-of-the-pile', thumb: '/play-thumbs/top-of-the-pile-case.webp', name: 'Top of the Pile', bg: '#3a2a1c', ink: '#f6e9c8', isNew: true,
+    line: 'Tap to stack the CVs. Don\u2019t let them tear.',
+    about: 'One tap drops each CV on the pile. Whatever hangs over gets torn off. Climb from Reception to outer space, then dare a friend.',
+  },
+  {
+    to: '/play/wiseworld', thumb: '/play-thumbs/wiseworld-test.webp', name: 'WiseWorld', bg: '#2a1b12', ink: '#fff3d8', badge: 'EARLY TEST',
+    line: 'A little town to work your way up in.',
+    about: 'Wait tables, make deliveries and get hired, then save up for a bike, a scooter and a car. Still being built: things may break and saves may be reset.',
+  },
 ]
 
 // Parked for now: the games still work at their addresses, they are just not listed.
@@ -66,7 +76,7 @@ export default function Play() {
             <Link to={g.to} className={s.art} style={{ background: g.bg, color: g.ink }} aria-label={`Play ${g.name}`}>
               <span className={s.thumb}>
                 <img src={g.thumb} alt={`${g.name} game case`} width="800" height="800" loading="lazy" />
-                {g.isNew && <span className={s.new}>NEW</span>}
+                {(g.badge || g.isNew) && <span className={`${s.new} ${g.badge ? s.test : ''}`}>{g.badge || 'NEW'}</span>}
               </span>
               <span className={s.words}>
                 <span className={s.name}>{g.name}</span>

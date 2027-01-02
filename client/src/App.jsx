@@ -22,6 +22,7 @@ import AdminHome from './pages/admin/AdminHome'
 import AdminListings from './pages/admin/AdminListings'
 import AdminListingForm from './pages/admin/AdminListingForm'
 import AdminAccount from './pages/admin/AdminAccount'
+import AdminTeam from './pages/admin/AdminTeam'
 
 // The games are large (their pictures are built in), so each loads only when someone opens it.
 const DailyShift = lazy(() => import('./games/dailyShift/DailyShift'))
@@ -30,6 +31,8 @@ const SquadUp = lazy(() => import('./games/squadUp/SquadUp'))
 const Ghosted = lazy(() => import('./games/ghosted/Ghosted'))
 const GetAhead = lazy(() => import('./games/getAhead/GetAhead'))
 const Match = lazy(() => import('./games/match/Match'))
+const TopOfThePile = lazy(() => import('./games/embedded/TopOfThePile'))
+const WiseWorldLife = lazy(() => import('./games/embedded/WiseWorldLife'))
 const JobHunters = lazy(() => import('./games/jobHunters/JobHunters'))
 const RushHour = lazy(() => import('./games/rushHour/RushHour'))
 // Grand Job Auto: phase 1 test build (Phaser). Not on the Play page yet.
@@ -56,6 +59,8 @@ export default function App() {
       <Route path="games/rush-hour" element={<Navigate to="/play/rush-hour" replace />} />
       <Route path="play/grand-job-auto" element={<Suspense fallback={gameLoading}><GrandJobAuto /></Suspense>} />
       <Route path="games/grand-job-auto" element={<Navigate to="/play/grand-job-auto" replace />} />
+      <Route path="play/top-of-the-pile" element={<Suspense fallback={gameLoading}><TopOfThePile /></Suspense>} />
+      <Route path="play/wiseworld" element={<Suspense fallback={gameLoading}><WiseWorldLife /></Suspense>} />
       <Route path="play/paper-plane" element={<Suspense fallback={gameLoading}><PaperPlane /></Suspense>} />
       <Route element={<AppShell />}>
         <Route index element={<Home />} />
@@ -87,6 +92,7 @@ export default function App() {
         <Route path="admin/listings/new" element={<ProtectedRoute><AdminListingForm /></ProtectedRoute>} />
         <Route path="admin/listings/:id" element={<ProtectedRoute><AdminListingForm /></ProtectedRoute>} />
         <Route path="admin/account" element={<ProtectedRoute><AdminAccount /></ProtectedRoute>} />
+        <Route path="admin/team" element={<ProtectedRoute><AdminTeam /></ProtectedRoute>} />
         <Route
           path="admin/calendar"
           element={

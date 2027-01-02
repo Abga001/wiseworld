@@ -13,7 +13,10 @@
     "import": "node src/scripts/import.js",
     "seed:calendar": "node src/scripts/seedCalendar.js",
     "make-admin": "node src/scripts/makeAdmin.js",
-    "seed:posts": "node src/scripts/seedPosts.js"
+    "seed:posts": "node src/scripts/seedPosts.js",
+    "email:test": "node src/scripts/testEmail.js",
+    "admins": "node src/scripts/listAdmins.js",
+    "reset-link": "node src/scripts/resetLink.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

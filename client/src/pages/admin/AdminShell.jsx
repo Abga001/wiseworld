@@ -8,6 +8,7 @@ const TABS = [
   { to: '/admin/listings/new', label: 'Post a listing', end: true },
   { to: '/admin/blog', label: 'Blog' },
   { to: '/admin/calendar', label: 'Calendar' },
+  { to: '/admin/team', label: 'Admins' },
   { to: '/admin/account', label: 'Account' },
 ]
 

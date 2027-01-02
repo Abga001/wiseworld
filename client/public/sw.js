@@ -3,7 +3,7 @@
 // - /assets/*: file names change with every build, so a saved copy is always right.
 // - Listings and guides (GET /api/...): network first, saved copy when offline.
 // Accounts (/api/auth) are never saved.
-const VERSION = 'ww-v13';
+const VERSION = 'ww-v14';
 const SHELL = `${VERSION}-shell`;
 const ASSETS = `${VERSION}-assets`;
 const DATA = `${VERSION}-data`;
@@ -36,6 +36,9 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   // Website pages: always the newest version when online.
+  // Games in /embed/ open inside the app in a frame: never save them as the app's page.
+  if (url.pathname.startsWith('/embed/')) return;
+
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
