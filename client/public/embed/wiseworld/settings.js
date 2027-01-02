@@ -6,7 +6,7 @@
 // ============================================================
 
 export const SETTINGS = {
-  version: 'Test 1',       // shown in the test report
+  version: 'Test 6',       // shown in the test report
 
 
   // ---------- THUMB CONTROL ----------
@@ -44,7 +44,7 @@ export const SETTINGS = {
 
   // ---------- PICKING UP AND CARRYING ----------
   carry: {
-    limits: [3, 5, 8],     // how many things the player can hold: to begin with, then after each upgrade
+    limits: [3],           // how many things the player can hold to begin with. The gym takes it further
     reach: 1.2,            // how close to a pile before things start hopping
     timeBetween: 0.08,     // gap between one box hopping and the next
     hopTime: 0.24,         // how long one hop takes
@@ -92,6 +92,7 @@ export const SETTINGS = {
     tipBase: 5,            // pounds for any delivery...
     tipPerMetre: 0.11,     // ...plus this much for every metre from the café
     tipPerFloor: 0.8,      // ...plus this much for every floor up in an office tower
+    farWalking: 95, farRiding: 290,   // how far away parcels can be going, in metres, on foot and once you own a ride
     newEvery: 9,           // seconds between new parcels (up to three wait at once)
     reach: 1.6,            // how close to the person you need to be
   },
@@ -172,7 +173,7 @@ export const SETTINGS = {
       laptop: 450, pc: 350,                         // at the electronics store
     },
     // The order they turn up in, for each place.
-    order: { flat: ['plant', 'rug', 'lamp', 'record', 'sofa', 'telly', 'fish', 'kitchen', 'arcade', 'bigbed', 'piano', 'pool'], terrace: ['hottub', 'telescope'], move: ['move1', 'move2', 'move3'], market: ['carry5', 'carry8'], kicks: ['kicks1', 'kicks2', 'kicks3'], rides: ['bike', 'scooter', 'car'], sports: ['rucksack', 'football'], tech: ['laptop', 'pc'] },
+    order: { flat: ['plant', 'rug', 'lamp', 'record', 'sofa', 'telly', 'fish', 'kitchen', 'arcade', 'bigbed', 'piano', 'pool'], terrace: ['hottub', 'telescope'], move: ['move1', 'move2', 'move3'], market: [], kicks: ['kicks1', 'kicks2', 'kicks3'], rides: ['bike', 'scooter', 'car'], sports: ['rucksack', 'football'], tech: ['laptop', 'pc'] },
   },
 
   // ---------- DAY AND NIGHT ----------
@@ -228,13 +229,162 @@ export const SETTINGS = {
   // ---------- GOLDEN HELMETS ----------
   helmets: { pays: 15, all: 500 },         // pounds for each one, and for finding the lot
 
+  // ---------- THE UNDERGROUND (where the stations are is in places.js) ----------
+  underground: {
+    cardAfter: 6,          // finish this many goals and you can have a Lobster card
+    fare: 2,               // pounds for any journey
+    per100m: 2,            // and this much more for every 100 metres
+    arrives: 1.9,          // seconds for the train to pull in
+    leaves: 1.7,           // seconds for it to pull away
+  },
+
+  // ---------- THE WAREHOUSE: the other first job ----------
+  warehouse: {
+    colours: ['#ff5f4a', '#ffd23f', '#4f8fe8'],   // the three sorts of box
+    boxEvery: 1.5,         // seconds between boxes rolling in
+    boxHigh: 0.38,         // how tall each box makes the stack
+    mostBoxes: 4,          // most boxes one van wants
+    vanBack: 3,            // seconds before the next van is ready
+    tip: 2, perBox: 1.5,   // pounds for every van you load, plus this much a box
+    rep: 1,                // stars for each van
+    discount: 0.15,        // staff discount: 0.15 is 15% off...
+    at: ['tech', 'sports', 'rides', 'little'],   // ...in these shops
+  },
+  coffee: { price: 3, fills: 45 },   // the staff coffee in the café: free if you work there. fills = seconds it keeps you going
+
+  // ---------- STAMINA: the little green bar that shows when you've been running outdoors ----------
+  stamina: {
+    start: 45,             // seconds of running before you're puffed out, to begin with
+    perRun: 7,             // extra seconds for every go on the treadmill
+    most: 150,             // the most it can ever be
+    refill: 9,             // seconds of rest (or riding, or being indoors) to fill right up again
+    puffed: 0.78,          // how fast you go when you're puffed out (0.78 = 78% of normal)
+    ready: 0.3,            // you get your speed back once the bar is this full
+  },
+  // ---------- THE GYM ----------
+  gym: {
+    joins: 30,             // pounds to join, once and for all
+    reps: 10,              // taps in each workout
+    fastest: 0.16,         // the least time between taps, in seconds
+    levels: [1, 3, 6, 10, 15],   // after this many weights workouts you can carry one more thing each time (3 to begin with, 8 at the end)
+  },
+
+  // ---------- THE WOODS ----------
+  wood: {
+    treesADay: 20,         // how many trees you may cut down each day (a new day starts at 6 in the morning)
+    chops: 4, chopTime: 0.42,   // swings for each tree, and seconds for each swing
+    logsATree: 2, price: 5,     // logs from each tree, and pounds for each log at the sawmill
+  },
+  wolves: {
+    from: 20, to: 6,       // they come out at 8 in the evening and go home at 6 in the morning
+    howMany: 3, speed: 4.1, dashes: 5.6, barkAt: 4, scaredFor: 9, dogRests: 14, runsOff: 6.5,   // metres a second, and when they make a dash (you run at 4.5 to begin with). barkAt: your dog barks when one is this close. scaredFor: seconds they run away. dogRests: seconds before he can do it again
+  },
+  // ---------- THE LAKE ----------
+  lake: {
+    boat: { speed: 1.15, speedUp: 0.9, slowDown: 1.1, turn: 3.2, size: 0.85, zoomOut: 1.25 },   // like the rides above
+    bucket: 10,            // how many fish you can keep before you sell them
+    waitLeast: 2, waitMore: 5,   // seconds before a fish bites: at least, and up to this much longer
+    pullWithin: 1.3,       // seconds to tap once it bites
+    chest: [25, 60],       // pounds in the island's chest, least and most. It fills up again every day
+  },
+  // ---------- FOOTBALL MATCHES against the other towns ----------
+  match: {
+    kickOffs: [9, 11, 13, 15, 17, 19],   // what time of day they start
+    hours: 0.6,            // how long they last, in game hours (0.6 is 3 real minutes)
+    callBefore: 0.5,       // you hear about it this many game hours before
+    speed: 3.5, pass: 6.5, shot: 10.5,   // how fast they run and kick
+    win: 40, draw: 20, lose: 10, stars: 3,   // pounds if you played, and stars for a win
+  },
+
+  // ---------- TROUBLE: the robber, the thief and the scammer ----------
+  trouble: {
+    first: 200,            // seconds of play out in the street before the first one
+    every: 170,            // and about this long between them
+    share: 0.2,            // a robber takes this much of the cash in your pocket (never the bank)...
+    mostRobbed: 40,        // ...but never more than this many pounds
+    leastCash: 20,         // he leaves you alone if you have less than this
+    robberTires: 13,       // run away for this long and he gives up
+    mostScam: 20,          // the most a scammer asks for
+    thiefSpeed: 0.84,      // how fast they run away, compared with you
+    headStart: 1.4,        // seconds he gets to dash off before you can grab him
+    fromRide: 0.6,         // the same, when you chase them on a ride (rides turn more slowly)
+    tiredSpeed: 0.78,      // after a while they get tired and slow down to this much of that
+    chaseFor: 45,          // seconds before they get away
+    reward: 25, backReward: 10,   // pounds for catching someone's thief, and extra when you win back your own money
+    stars: 3, spotStars: 1,       // stars for catching one, and for spotting a scam or dodging a robber
+  },
+
+  // ---------- SPORT at Greenside ----------
+  football: { aim: 0.7, kick: 2.2, slows: 0.85, keeper: 1.5, pays: 2, starEvery: 5 },   // how much the game helps you aim (0 = not at all), how hard you kick, how soon the ball slows, how fast the keepers are, pounds a goal, goals for a star
+  golf: {
+    clubs: [9, 22, 50],    // how far each club can hit, in metres
+    barTime: 1.1,          // seconds for the bar to fill
+    perfect: 0.05,         // how close to the yellow mark counts as perfect
+    holeSize: 1.1,         // how close to the hole counts as in
+    mostGoes: 8,           // after this many goes you move on to the next hole
+    pays: 45, lessEach: 4, least: 10,   // pounds for 3 goes in all, less this for every extra one, but never under this
+    stars: 2,
+  },
+
+  // ---------- FOOD (what each place sells, and the prices, are in food.js) ----------
+  food: {
+    faster: 1.12,          // how much faster you run when you're full
+    arms: 1,               // how many more things you can carry when you're full
+    longest: 420,          // the longest you can be full for, in seconds
+    cupboard: 12,          // how many groceries you can keep at home
+    cookWith: 3,           // how many groceries make a dinner
+    homeCooked: 1.3,       // dinner at home keeps you full for this much longer than the food on its own
+    cookStars: 1,          // stars for cooking dinner
+  },
+
+  // ---------- IBAY: selling things you find ----------
+  ibay: {
+    name: 'Ibay',          // what the app is called
+    around: 18,            // how many things are lying round town at once
+    newEvery: 25,          // seconds before another one turns up
+    pockets: 6, rucksack: 14,   // how many things you can carry, without and with a rucksack
+    most: 4,               // how many you can have for sale at once
+    // what they ask compared with what it's worth, how many seconds it takes to sell, and the words on the button
+    prices: { quick: [0.7, 15, 'Quick'], fair: [1, 60, 'Fair'], cheeky: [1.5, 180, 'Cheeky'] },
+    oldSneakers: 0.4,      // your old sneakers are worth this much of what they cost
+    stars: 1,              // stars for each sale
+  },
+
+  // ---------- RACES against Zip and Blaze (the way round is in race.js) ----------
+  races: {
+    pace: [0.68, 0.74, 0.80, 0.84],   // how fast they go compared with you: first race, then after each win
+    waits: 0.8,            // if they get far ahead they ease off to this much of their speed
+    pays: [30, 45, 60, 25],   // pounds for your first win, second, third, then every one after
+    goodTry: 5,            // pounds just for finishing second
+    stars: 3,              // stars for a win
+    callEvery: 14,         // seconds between them calling out to you
+  },
+
+  // ---------- LIBRARY BOOKS (the books are in books.js) ----------
+  books: { stars: 2 },     // stars the first time you finish each book
+
   // ---------- NAMES (players can change all of these in the game) ----------
   names: {
     longest: 12,           // most letters in a name
-    first: { player: 'You', dog: 'Biscuit', poppy: 'Poppy', milo: 'Milo', nina: 'Nina', jax: 'Jax', lola: 'Lola', theo: 'Theo', vivi: 'Vivi', otis: 'Otis', clara: 'Clara', red: 'Red', tess: 'Tess', joss: 'Joss', gus: 'Gus', bea: 'Bea', penny: 'Penny', wren: 'Wren', ada: 'Ada', bolt: 'Bolt' },
+    first: { player: 'You', dog: 'Biscuit', cat: 'Mittens', fern: 'Fern', poppy: 'Poppy', milo: 'Milo', nina: 'Nina', jax: 'Jax', lola: 'Lola', theo: 'Theo', vivi: 'Vivi', otis: 'Otis', clara: 'Clara', red: 'Red', tess: 'Tess', joss: 'Joss', gus: 'Gus', bea: 'Bea', penny: 'Penny', wren: 'Wren', ada: 'Ada', bolt: 'Bolt', zip: 'Zip', blaze: 'Blaze', duke: 'Duke', dot: 'Dot', enzo: 'Enzo', mei: 'Mei', hank: 'Hank', pip: 'Pip', rosa: 'Rosa', bram: 'Bram', spoke: 'Spoke', peel: 'Sergeant Peel', max: 'Max', ash: 'Ash', nell: 'Nell' },
   },
 
-  // ---------- BISCUIT THE DOG ----------
+  // ---------- THE PET STORE ----------
+  pets: { dog: 80, cat: 60 },          // pounds for each
+  cat: {
+    speed: 5.4, followGap: 1.7, startFollowing: 2.4, sitAfter: 2,   // like the dog's, just below
+    size: 0.82,            // how big the cat is
+    sees: 0.95,            // how much brighter the night is with a cat (0 = no difference)
+  },
+  darkWoods: 0.6,         // how bright the woods are at night without a cat (1 = the same as town)
+
+  // ---------- THE SEASONS ----------
+  seasons: {
+    days: 2,               // game days each season lasts. Sleeping till morning counts as a day
+    falling: 110,          // how many snowflakes at once (petals and leaves are about a third of this)
+  },
+
+  // ---------- THE DOG ----------
   dog: {
     speed: 5.2,            // a bit quicker than the player, so he can catch up
     followGap: 1.25,       // how far behind he likes to be
@@ -251,6 +401,7 @@ export const SETTINGS = {
   // ---------- GOALS (the goals themselves, and their rewards, are in goals.js) ----------
   goals: {
     showDone: 2.4,         // seconds "Done!" stays up before the next goal
+    openFor: 4,            // seconds the goal box stays open before it folds away to the left
   },
 
   // ---------- TITLE SCREEN ----------

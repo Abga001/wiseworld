@@ -1,6 +1,7 @@
 // The world: ground, fountain, trees, benches, walls, flowers and light.
 import * as THREE from './lib/three.min.js';
 import { box, tube, ball, paint, at, join, seeded, canvasTexture } from './shapes.js';
+import { ground as seasonal, onSeason, snowy, treeTone } from './seasons.js';
 import { VIEW } from './movement.js';
 import { townGround, townWater, buildTown, townTrees, stall, STALLS, TOWN_BENCHES, TOWN_LAMPS } from './town.js';
 
@@ -143,10 +144,15 @@ function cat() {
   ];
 }
 
-function treeShape(detail) {
-  const r = seeded(33), p = [tube(0.13, 0.24, 1.9, 7, '#7a5232', 0, 0.95, 0), tube(0.07, 0.1, 0.9, 5, '#6b472b', 0.3, 1.9, 0.1, 0, 0, -0.7)];
-  const blobs = [[0, 3.0, 0, 1.15], [0.85, 2.5, 0.25, 0.8], [-0.8, 2.55, 0.35, 0.85], [0.15, 2.4, 0.9, 0.78], [-0.1, 2.5, -0.85, 0.8], [0.35, 3.65, -0.1, 0.72]];
-  const base = '#5aa83c';
+function treeShape(detail, kind) {
+  const r = seeded(33), leaf = '#ffffff';
+  if (kind === 'pine') {
+    const p = [tube(0.14, 0.24, 1.3, 7, '#6b4a2e', 0, 0.65, 0)];
+    for (const [y, w, h] of [[1.35, 1.5, 1.15], [2.15, 1.22, 1.1], [2.95, 0.92, 1.05], [3.75, 0.6, 1.0]]) { const g = new THREE.ConeGeometry(w, h, 9, 2), P = g.attributes.position; for (let i = 0; i < P.count; i++) if (P.getY(i) < 0) { const k = 0.9 + ((Math.round(Math.atan2(P.getZ(i), P.getX(i)) * 4) % 2) ? 0.16 : 0); P.setXYZ(i, P.getX(i) * k, P.getY(i), P.getZ(i) * k); } g.computeVertexNormals(); p.push(at(paint(g, leaf, (pp, n, i) => 0.45 + 0.75 * Math.max(0, pp.getY(i) / h + 0.5) + (pp.getX(i) > 0 ? 0 : 0.1)), 0, y, 0, 0, y * 2)); }
+    return leafUV(tagLeaves(join(p.map(q => { q.deleteAttribute('uv'); return q; }))));
+  }
+  const birch = kind === 'birch', p = birch ? [tube(0.09, 0.15, 2.6, 7, '#efeae0', 0, 1.3, 0), tube(0.04, 0.06, 0.9, 5, '#e0d9cc', 0.28, 2, 0.1, 0, 0, -0.7), ...[0.4, 0.8, 1.15, 1.55].map((y, i) => box(0.16, 0.05, 0.05, '#4a423c', i % 2 ? 0.03 : -0.03, y, 0.11)), ...[0.6, 1.0, 1.4].map(y => box(0.05, 0.05, 0.16, '#4a423c', 0.11, y, 0))] : [tube(0.13, 0.24, 1.9, 7, '#7a5232', 0, 0.95, 0), tube(0.07, 0.1, 0.9, 5, '#6b472b', 0.3, 1.9, 0.1, 0, 0, -0.7)];
+  const blobs = birch ? [[0, 3.7, 0, 0.82], [0.5, 3.0, 0.2, 0.62], [-0.5, 3.15, 0.15, 0.66], [0.05, 2.85, -0.45, 0.58], [0.05, 4.35, 0, 0.5]] : [[0, 3.0, 0, 1.15], [0.85, 2.5, 0.25, 0.8], [-0.8, 2.55, 0.35, 0.85], [0.15, 2.4, 0.9, 0.78], [-0.1, 2.5, -0.85, 0.8], [0.35, 3.65, -0.1, 0.72]];
   for (const [x, y, z, s] of blobs) {
     const g = new THREE.IcosahedronGeometry(s, detail), P = g.attributes.position, seen = new Map();
     for (let i = 0; i < P.count; i++) {               // crinkle it a little
@@ -155,11 +161,13 @@ function treeShape(detail) {
       const m = seen.get(k); P.setXYZ(i, P.getX(i) * m, P.getY(i) * m * 0.92, P.getZ(i) * m);
     }
     g.computeVertexNormals();
-    p.push(at(paint(g, base, (pp, n, i) => 0.38 + 1.0 * Math.max(0, (pp.getY(i) / s + 1) / 2)), x, y, z));
+    p.push(at(paint(g, leaf, (pp, n, i) => 0.38 + 1.0 * Math.max(0, (pp.getY(i) / s + 1) / 2)), x, y, z));
   }
   const g = join(p.map(q => { q.deleteAttribute('uv'); return q; }));
-  return leafUV(g);
+  return leafUV(tagLeaves(g));
 }
+// Marks which parts are leaves (drawn in greys), so only they change colour with the seasons.
+function tagLeaves(g) { const c = g.attributes.color, n = c.count, a = new Float32Array(n); for (let i = 0; i < n; i++) a[i] = Math.abs(c.getX(i) - c.getY(i)) < 1e-4 && Math.abs(c.getY(i) - c.getZ(i)) < 1e-4 ? 1 : 0; g.setAttribute('aLeaf', new THREE.BufferAttribute(a, 1)); return g; }
 
 export function leafUV(g) {
   const P = g.attributes.position, N = g.attributes.normal, uv = new Float32Array(P.count * 2);
@@ -214,13 +222,13 @@ export class World {
   shade(x, z, rx, rz = rx, dark = 0.34) { if (Math.abs(x) < 20 && Math.abs(z) < 20) this.shadows.push([x, z, rx, rz, dark]); else (this.far ||= []).push({ x, z, rx, rz, s: Math.max(rx, rz) }); }
 
   ground() {
-    const flat = (w, h, tex, rep, y) => {
+    const flat = (w, h, tex, rep, y, kind) => {
       tex.repeat.set(w / rep, h / rep);
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: tex }));
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), seasonal(new THREE.MeshLambertMaterial({ map: tex }), kind));
       m.rotation.x = -Math.PI / 2; m.position.y = y; this.scene.add(m);
     };
-    flat(300, 260, grass(), 4, -0.03);
-    flat(HALF * 2, HALF * 2, cobbles(), 7, 0);
+    flat(980, 320, grass(), 4, -0.03, 'grass');
+    flat(HALF * 2, HALF * 2, cobbles(), 7, 0, 'pave');
     townGround(this);
     // A ring of paving round the fountain.
     const r = seeded(3), ringTex = canvasTexture(256, 64, (g, w, h) => {
@@ -260,7 +268,7 @@ export class World {
     const mat = this.waterMat = new THREE.MeshBasicMaterial({ map: this.waterTex });
     townWater(this, mat);
     for (const [s, y] of [[1, 0.46], [0.45, 2.08]]) {
-      const m = new THREE.Mesh(pool, mat); m.rotation.x = -Math.PI / 2; m.scale.setScalar(s); m.position.y = y; this.scene.add(m);
+      const m = new THREE.Mesh(pool, mat); m.rotation.x = -Math.PI / 2; m.scale.setScalar(s); m.position.y = y; this.scene.add(m); (this.ponds ||= []).push(m);
     }
     // Falling drops
     this.drops = new THREE.InstancedMesh(new THREE.BoxGeometry(0.075, 0.15, 0.075), new THREE.MeshBasicMaterial({ color: '#dff8ff' }), 60);
@@ -333,9 +341,9 @@ export class World {
 
     this.leafTex = leaves();
     // Trees and lamps in front of the player turn see-through in a dotted pattern, like old consoles did.
-    const mats = [this.leafTex, null].map(map => new THREE.MeshLambertMaterial({ vertexColors: true, map }));
+    const mats = [this.leafTex, null, this.leafTex].map(map => new THREE.MeshLambertMaterial({ vertexColors: true, map }));
     for (const mat of mats) mat.onBeforeCompile = s => {
-      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float aFade; varying float vFade;')
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float aFade; attribute float aLeaf; varying float vFade;').replace('#include <color_vertex>', '#include <color_vertex>\n#ifdef USE_INSTANCING_COLOR\nvColor.rgb = color.rgb * mix(vec3(1.0), instanceColor.rgb, aLeaf);\n#endif')
         .replace('#include <begin_vertex>', '#include <begin_vertex>\nvFade = aFade;');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vFade;')
         .replace('#include <map_fragment>', `#include <map_fragment>
@@ -344,7 +352,7 @@ export class World {
             float b = mod(q.x + q.y * 2.0, 4.0) * 4.0 + mod(q.y + floor(q.x * 0.5) * 2.0, 4.0);
             if (vFade * 16.0 < b + 0.5) discard;
           }`);
-    };
+    }; mats.forEach((m, i) => { m.customProgramCacheKey = () => 'tree' + i; snowy(m, [0.3, 0.6, 0.72][i], i === 2 ? 'aLeaf * color.r' : 'normal.y'); });
     // Trees you can stand behind are more detailed than the ones out on the grass.
     const o = new THREE.Object3D(), tint = new THREE.Color();
     const plant = (trees, geo, mat, vary) => {
@@ -353,23 +361,24 @@ export class World {
       const m = new THREE.InstancedMesh(geo, mat, trees.length);
       trees.forEach((t, i) => {
         o.position.set(t.x, t.inside ? 0.1 : vary ? -0.1 : 0, t.z); o.rotation.y = vary ? r() * 6.28 : 0; o.scale.setScalar(t.s); o.updateMatrix(); m.setMatrixAt(i, o.matrix); t.matrix = o.matrix.clone();
-        if (vary) { t.tint = tint.setHSL(0.2 + r() * 0.12, 0.5, 0.8 + r() * 0.1).clone(); m.setColorAt(i, t.tint); } t.clear = 1;
+        if (vary) { t.pick = r(); t.tint = treeTone(t, 1, tint).clone(); m.setColorAt(i, t.tint); } t.clear = 1;
       });
       (this.plants ||= []).push({ m, trees, fade });
       m.frustumCulled = false; this.scene.add(m);
     };
-    plant(list.filter(t => t.inside), treeShape(2), mats[0], true); plant(list.filter(t => !t.inside), treeShape(1), mats[0], true);
+    plant(list.filter(t => t.inside), treeShape(2), mats[0], true); plant(list.filter(t => !t.inside && !t.kind), treeShape(1), mats[0], true); for (const k of ['pine', 'birch']) plant(list.filter(t => t.kind === k), treeShape(1, k), k === 'pine' ? mats[2] : mats[0], true);
+    onSeason(i => { for (const t of list) treeTone(t, i, t.tint); });
     plant(this.lamps, join(lamp().map(g => { g.deleteAttribute('uv'); return g; })), mats[1], false);
     this.stalls = STALLS.map(([x, z]) => ({ x, z, s: 1, mid: 1.3, wide: 1.9, tall: 1.6, inside: false }));
     plant(this.stalls, join(stall().map(g => { g.deleteAttribute('uv'); return g; })), mats[1], false);
     for (const [x, z] of STALLS) { this.solids.rect(x - 1.35, z - 0.5, x + 1.35, z + 0.5); this.shade(x + 0.3, z - 0.3, 1.9, 1.1); }
     this.treeList = list;
-    const hedges = new THREE.Mesh(leafUV(join(this.leafy.map(g => { g.deleteAttribute('uv'); return g; }))), new THREE.MeshLambertMaterial({ vertexColors: true, map: this.leafTex }));
-    this.scene.add(hedges);
+    const hedges = new THREE.Mesh(leafUV(join(this.leafy.map(g => { g.deleteAttribute('uv'); return g; }))), snowy(new THREE.MeshLambertMaterial({ vertexColors: true, map: this.leafTex })));
+    this.scene.add(hedges); onSeason(i => hedges.material.color.set(['#e8ffd0', '#ffffff', '#ffdca8', '#dfeaf0'][i]));
   }
 
   finish() {
-    const mat = new THREE.MeshLambertMaterial({ vertexColors: true });
+    const mat = snowy(new THREE.MeshLambertMaterial({ vertexColors: true }));
     for (const list of this.groups.values()) this.scene.add(new THREE.Mesh(join(list), mat));
     this.groups.clear();
   }
@@ -435,7 +444,7 @@ export class World {
     this.farMesh.count = count; this.farMesh.instanceMatrix.needsUpdate = true;
     for (const { m, trees, fade } of this.plants) {
       let n = 0;
-      for (const t of trees) if (camera.sees(t.x, t.z, 4.5 * t.s)) { m.setMatrixAt(n, t.matrix); if (t.tint) m.setColorAt(n, t.tint); fade.array[n++] = t.clear; }
+      for (const t of trees) if (!t.gone && camera.sees(t.x, t.z, 4.5 * t.s)) { m.setMatrixAt(n, t.matrix); if (t.tint) m.setColorAt(n, t.tint); fade.array[n++] = t.clear; }
       m.count = n; m.instanceMatrix.needsUpdate = fade.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true;
     }
   }

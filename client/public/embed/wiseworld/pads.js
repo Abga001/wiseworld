@@ -47,14 +47,15 @@ export class Pads {
     this.refresh();
   }
 
-  price(id) { return P.prices[id]; }
+  // The warehouse gives its staff money off in some shops.
+  price(id) { const a = this.places[id].area, d = S.warehouse; return this.state.work === 'warehouse' && d.at.includes(a) ? Math.round(P.prices[id] * (1 - d.discount)) : P.prices[id]; }
   // Can it be bought right now? If not, why not?
   locked(id) { const w = this.places[id].wants; return w && !this.state.bought.has(w) ? w : this.stars(id) > this.state.rep - this.state.starsSpent ? 'stars' : null; }
   stars(id) { return S.home.stars[id] || 0; }
   // Everything in your flat has moved, so the pads have too.
   shift() { for (const f of this.faces) if (f.id) f.m.position.set(this.places[f.id].x, 0.022, this.places[f.id].z); }
   canPay(id) { return !this.locked(id) && canSpend(this.state, this.price(id)) >= this.left(id); }
-  left(id) { return P.prices[id] - (this.state.paid[id] || 0); }
+  left(id) { return Math.max(1, this.price(id) - (this.state.paid[id] || 0)); }
 
   // Which pads show now: the next few in order, and only ones whose place is open.
   refresh() {
@@ -92,7 +93,7 @@ export class Pads {
         pouring = true;
         if (pay > 0) { this.owed -= pay; spend(this.state, this.price(on), pay); this.state.paid[on] = (this.state.paid[on] || 0) + pay; this.hooks.paid(this.state.paid[on] / this.price(on)); }
         if ((this.tick -= dt) <= 0) { cash.pour(p, this.places[on]); this.tick = 0.05; }
-        if (this.left(on) <= 0) { const id = on; this.state.bought.add(id); delete this.state.paid[id]; this.on = null; this.stand = 0; this.owed = 0; this.refresh(); this.hooks.bought(id); }
+        if (this.price(on) <= (this.state.paid[on] || 0)) { const id = on; this.state.bought.add(id); delete this.state.paid[id]; this.on = null; this.stand = 0; this.owed = 0; this.refresh(); this.hooks.bought(id); }
       }
     }
     for (const f of this.faces) if (f.id) {

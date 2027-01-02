@@ -31,7 +31,7 @@ const GAMES = [
     about: 'One tap drops each CV on the pile. Whatever hangs over gets torn off. Climb from Reception to outer space, then dare a friend.',
   },
   {
-    to: '/play/wiseworld', thumb: '/play-thumbs/wiseworld-test.webp', name: 'WiseWorld', bg: '#2a1b12', ink: '#fff3d8', badge: 'EARLY TEST',
+    to: '/play/wiseworld', thumb: '/play-thumbs/wiseworld-cartridge.webp', name: 'WiseWorld', bg: '#2a1b12', ink: '#fff3d8', badge: 'EARLY TEST',
     line: 'A little town to work your way up in.',
     about: 'Wait tables, make deliveries and get hired, then save up for a bike, a scooter and a car. Still being built: things may break and saves may be reset.',
   },

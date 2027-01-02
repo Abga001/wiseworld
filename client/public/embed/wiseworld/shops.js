@@ -69,8 +69,8 @@ export const footballShapes = (s = 1) => { const p = [ball(0.2 * s, '#ffffff', 0
 export const DESKS = [-34.4, -32, -29.6];                // the library computers
 
 export class Shop {
-  constructor(id, scene, solids, crowd) {
-    const D = SHOPS[id], R = ROOMS[id]; this.id = id; this.def = D; this.room = R; this.crowd = crowd; this.next = 0;
+  constructor(id, scene, solids, crowd, D = SHOPS[id]) {
+    const R = ROOMS[id]; this.id = id; this.def = D; this.room = R; this.crowd = crowd; this.next = 0;
     this.sign = buildRoom(scene, solids, R, D.style, { sign: D.sign, signSize: D.size }); meshOf(scene, D.fill(solids));
     if (D.counter) solids.rect(D.counter[0] - 0.5, D.counter[1] - 0.95, D.counter[0] + 0.5, D.counter[1] + 0.95); if (D.solid) solids.rect(D.solid[0], D.solid[2], D.solid[1], D.solid[3]);
     const x = D.x ?? D.at[0], z = D.at[1]; this.staff = crowd.add(D.look, x, z, { id: D.who, staff: true, yaw: D.at[2] }); solids.circle(x, z, 0.3);

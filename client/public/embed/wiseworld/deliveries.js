@@ -24,7 +24,7 @@ export class Deliveries {
     const K = this.carry, p = runner.pos, W = this.crowd;
     if ((this.nextIn -= dt) <= 0) {
       const i = this.stand.indexOf(null); this.nextIn = i < 0 ? 1 : D.newEvery;
-      if (i >= 0) { const used = new Set([...this.stand.filter(Boolean).map(b => b.tag), ...this.out.map(o => o.h)].map(q => q.id)), h = pick(BUILDINGS.filter(q => q.kind !== 'home' && !used.has(q.id))), b = h && K.make('bag', this.slot(i), 0.8); if (b) { b.tag = this.label(h); this.stand[i] = b; } }
+      if (i >= 0) { const used = new Set([...this.stand.filter(Boolean).map(b => b.tag), ...this.out.map(o => o.h)].map(q => q.id)), rides = this.hooks.riding && this.hooks.riding(), far = rides ? D.farRiding : D.farWalking, h = pick(BUILDINGS.filter(q => q.kind !== 'home' && !used.has(q.id) && (rides || q.z > -60) && Math.hypot(q.x - STAND.x, q.z - STAND.z) < far)), b = h && K.make('bag', this.slot(i), 0.8); if (b) { b.tag = this.label(h); this.stand[i] = b; } }
     }
     if (K.room('bag') && inside(p, ROOMS.cafe) && p.z < -19.1 && gapTo(p, STAND.x, STAND.z, 0.8, 0.4) <= S.carry.reach) { const i = this.stand.findIndex(b => b && b.state === 'rest'); if (i >= 0) { const b = this.stand[i]; this.stand[i] = null; K.take(b); this.send(b); this.hooks.picked(); } }
     for (const o of [...this.out]) {

@@ -52,3 +52,9 @@ export function fadeSign(s, p, dt) {
   const hide = deep > 0 && Math.abs(side) < 2 && Math.abs(up) < 1.9; s.fade.value += ((hide ? 0.2 : 1) - s.fade.value) * (1 - Math.exp(-dt * 9));
 }
 export const plantShapes = () => { const p = [tube(0.3, 0.22, 0.5, 9, '#f4ead2', 0, 0.25, 0), tube(0.26, 0.26, 0.03, 9, '#4a2f1c', 0, 0.5, 0)]; for (let i = 0; i < 7; i++) { const a = i * 0.9; p.push(ball(0.24, ['#3f8a35', '#56a341', '#2f7430'][i % 3], Math.cos(a) * 0.2, 0.8 + (i % 3) * 0.17, Math.sin(a) * 0.2, 1, 1.25, 1, 7)); } return p; };
+// A sign whose words can change.
+export function plate(scene, x, y, z, w, h) {           // a sign you can rewrite
+  const cv = document.createElement('canvas'); cv.width = 256; cv.height = Math.round(256 * h / w); const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex })); m.position.set(x, y, z); scene.add(m);
+  return (text, bg = '#1f3a5e', ink = '#ffe9b0') => { const g = cv.getContext('2d'); g.fillStyle = bg; g.fillRect(0, 0, 256, cv.height); g.strokeStyle = '#d8b25a'; g.lineWidth = 8; g.strokeRect(4, 4, 248, cv.height - 8); g.fillStyle = ink; g.font = `900 ${Math.round(cv.height * 0.55)}px "Arial Black", "Helvetica Neue", Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 128, cv.height / 2 + 3, 232); tex.needsUpdate = true; m.visible = !!text; };
+}

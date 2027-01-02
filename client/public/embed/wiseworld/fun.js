@@ -54,7 +54,7 @@ export class Dash {
   times(ride) { const s = LENGTH / (S.rides[ride].speed * S.player.runSpeed0); return [s * S.dash.gold, s * S.dash.silver]; }
   start() { this.on = { i: 0, t: 0, ride: this.rides.on }; this.hooks.go(); }
   stop() { this.on = null; this.ring.visible = this.beam.visible = false; }
-  next() { const [x, z] = RINGS[this.on.i]; return { x, z, y: 1, words: this.on.i < RINGS.length - 1 ? 'Ride through the ring!' : 'Last one. Go go go!', far: true }; }
+  next() { const [x, z] = RINGS[this.on.i]; return { x, z, y: 1, words: this.on.i ? this.words() : 'Ride through the ring!', far: true }; }
   words() { return `${clock(this.on.t)}   ${this.on.i} / ${RINGS.length}`; }
   update(dt, calm) {
     const q = this.on; if (!q) return; q.t += dt; const [x, z] = RINGS[q.i], p = this.runner.pos;
@@ -97,7 +97,7 @@ export class Paint {
 const room = (id, name) => ({ x: ROOMS[id].door, z: ROOMS[id].z1 + 1.2, name }), door = (id, name) => ({ x: at(id).stand.x, z: at(id).stand.z, name }), up = (id, floor, name) => ({ tower: at(id), floor, name });
 // there: where to go. fetch: true means bring it back again.
 const FAVOURS = {
-  gus: [{ item: 'spanner', ask: 'I left my spanner at the fire station. Could you fetch it?', there: door('fire', 'the fire station'), fetch: true }, { item: 'sandwich', ask: 'I\'d love a sandwich from the bakery!', there: door('bakery', 'the bakery'), fetch: true }, { item: 'hammer', ask: 'Could you take this hammer to the gym? They\'re building a shelf.', there: door('gym', 'the gym') }],
+  gus: [{ item: 'spanner', ask: 'I left my spanner at the fire station. Could you fetch it?', there: door('fire', 'the fire station'), fetch: true }, { item: 'sandwich', ask: 'I\'d love a sandwich from the bakery!', there: door('bakery', 'the bakery'), fetch: true }, { item: 'hammer', ask: 'Could you take this hammer to the gym? They\'re building a shelf.', there: room('gym', 'the gym') }],
   tess: [{ item: 'keyboard', ask: 'My new keyboard is ready at the electronics store!', there: room('tech', 'the electronics store'), fetch: true }, { item: 'library book', ask: 'This library book is due back. Could you drop it in?', there: room('library', 'the library') }, { item: 'memory stick', ask: 'Big Ideas needs this on floor 5. Quick!', there: up('o4', 5, 'Big Ideas, floor 5') }],
   joss: [{ item: 'plasters', ask: 'Could you run these plasters to the hospital?', there: door('hospital', 'the hospital') }, { item: 'teddy', ask: 'The school needs this teddy for show and tell.', there: door('school', 'the school') }, { item: 'flowers', ask: 'Could you bring me some flowers from the market?', there: { x: 39, z: 7.8, name: 'the market' }, fetch: true }],
   bea: [{ item: 'letter', ask: 'This letter goes to Cloud Nine, right at the top.', there: up('o3', 20, 'Cloud Nine, floor 20') }, { item: 'ice cream', ask: 'I fancy an ice cream from the seafront!', there: { x: 0, z: 51.6, name: 'the seafront' }, fetch: true }, { item: 'keys', ask: 'Harbour House left their keys with me. Floor 6, please.', there: up('o6', 6, 'Harbour House, floor 6') }],

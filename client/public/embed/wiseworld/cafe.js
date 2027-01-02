@@ -17,6 +17,7 @@ const QUEUE = [...Array(C.queueLength)].map((_, i) => ({ x: -5.4, z: -33.6 + i *
 const TABLES = { table1: [-8.4, -34], table2: [-2.9, -30.3], table3: [-8.1, -30.9], table4: [-9.9, -37.2], table5: [-15.4, -35.6], table6: [-15.6, -30.7], table7: [-17.5, -42.4], table8: [-11.5, -42.4] };
 export const STAND = { x: -5.6, z: -27.9 };      // takeaway parcels
 const DOOR = { x: -9.5, z: -27 };
+export const COFFEE = { x: -0.62, z: -29 }, TILL_FRONT = { x: -5.4, z: -33.5 };
 
 // ---------- looks ----------
 const STAFF = {
@@ -132,6 +133,8 @@ export class Cafe {
     this.mesh(all);
     all.length = 0; all.push(...put(this.machineShapes(), MACHINES[1].x, MACHINES[1].z), ...put(this.trayShapes(), TRAYS[1].x, TRAYS[1].z));
     for (const [x, z] of [[-21.3, -27.7], [-21.3, -44.2], [-0.7, -44.2], [-6.5, -44.2]]) all.push(...put(pot(r), x, z));
+    // The staff coffee pot, by the east wall
+    all.push(...put([box(0.7, 0.78, 0.7, WOOD, 0, 0.39, 0), box(0.78, 0.07, 0.78, WOOD_L, 0, 0.81, 0), tube(0.17, 0.2, 0.36, 9, '#d8392f', 0, 1.03, 0), tube(0.06, 0.06, 0.08, 6, '#2b2025', 0, 1.25, 0), box(0.05, 0.2, 0.05, '#2b2025', 0.23, 1.05, 0), tube(0.08, 0.06, 0.13, 7, '#fbf6ea', -0.22, 0.91, 0.2)], COFFEE.x, COFFEE.z)); this.solids.rect(COFFEE.x - 0.4, COFFEE.z - 0.4, 0, COFFEE.z + 0.4);
     // The takeaway stand by the door, where deliveries wait
     all.push(...put([box(1.5, 0.74, 0.62, '#2f7f58', 0, 0.37, 0), box(1.6, 0.07, 0.72, WOOD_L, 0, 0.77, 0), box(1.1, 0.4, 0.03, '#fff1cf', 0, 0.42, 0.32), box(0.7, 0.07, 0.02, '#1f5c3f', 0, 0.5, 0.34), box(0.5, 0.07, 0.02, '#1f5c3f', 0, 0.36, 0.34)], STAND.x, STAND.z));
     this.mesh(all); this.solids.rect(STAND.x - 0.8, STAND.z - 0.36, STAND.x + 0.8, STAND.z + 0.5);
@@ -156,7 +159,7 @@ export class Cafe {
   join(c, want) { Object.assign(c, { doing: 'coming', want: Math.min(C.biggestOrder, want), t: 0, wait: 0, slot: -1, table: null, claimed: false, mine: false }); this.guests.push(c); this.queue.push(c); return c; }
   // A brand new player finds somebody already sitting down and waiting.
   firstCustomer() {
-    const t = this.tables[1], c = this.join(this.crowd.add(FRIENDS.joss, t.x - 0.84, t.z, { id: 'joss', yaw: Math.PI / 2 }), 1); this.queue.pop();
+    const t = this.tables[1]; if (t.guest || t.cups.length) return; const c = this.join(this.crowd.add(FRIENDS.joss, t.x - 0.84, t.z, { id: 'joss', yaw: Math.PI / 2 }), 1); this.queue.pop();
     Object.assign(c, { doing: 'waiting', sitting: true, table: t, wait: -40 }); t.guest = c; c.bubble = { icon: 'mug', words: 1, first: true }; this.nextIn = 6;
   }
   waiting() { return this.guests.filter(c => c.doing === 'waiting' && c.got.length < c.want); }
@@ -228,14 +231,14 @@ export class Cafe {
     }
     // You only pick up as many coffees as people are waiting for. If someone else gets there first, the spare goes back.
     const need = this.need(), have = K.holding === 'drink' ? K.arms.length : 0, byCounter = gapTo(p, STOCK.x, STOCK.z, STOCK.hw, STOCK.hd) <= S.carry.reach;
-    if (have < need) {
+    const mine = this.hooks.works(); if (mine && have < need) {
       const top = this.stock[this.stock.length - 1]; if (byCounter && top && top.state === 'rest' && K.room('drink')) { this.stock.pop(); K.take(top); }
       for (const k of [0, 1]) { const t = this.trays[k], b = t[t.length - 1]; if (b && b.state === 'rest' && K.room('drink') && gapTo(p, TRAYS[k].x, TRAYS[k].z, 0.65, 0.45) <= S.carry.reach) { t.pop(); K.take(b); } }
     } else if (have > need && byCounter && K.wait <= 0) { const a = this.onCounter(this.stock.length); this.stock.push(K.give(() => a)); this.hooks.dropped(0); }
     // Coffees hop off onto the table of anyone who is waiting.
     if (K.holding === 'drink' && K.wait <= 0) { const c = this.waiting().find(q => gapTo(p, q.table.x, q.table.z, 1.05, 0.5) <= S.carry.reach * 0.8); if (c) { const b = K.top0(), to = this.setDown(c, b, true); K.giveThis(b, to); this.hooks.handed(c.got.length); if (c.got.length === c.want) this.hooks.sale(1); } }
     // Empty cups: from tables into your arms, then into the sink.
-    if (K.room('cup')) for (const t of this.tables) if (t.cups.length && !t.claimed && gapTo(p, t.x, t.z, 1.05, 0.5) <= S.carry.reach * 0.75) { const b = t.cups[t.cups.length - 1]; if (b.state === 'rest') { t.cups.pop(); K.take(b); break; } }
+    if (mine && K.room('cup')) for (const t of this.tables) if (t.cups.length && !t.claimed && gapTo(p, t.x, t.z, 1.05, 0.5) <= S.carry.reach * 0.75) { const b = t.cups[t.cups.length - 1]; if (b.state === 'rest') { t.cups.pop(); K.take(b); break; } }
     if ((K.holding === 'cup' || K.holding === 'drink') && K.wait <= 0 && gapTo(p, SINK.x, SINK.z, SINK.hw, SINK.hd) <= S.carry.reach) K.give(() => ({ x: SINK.x, y: 0.85, z: SINK.z }), b => { K.remove(b); this.hooks.washed(); });
 
     for (const t of this.tables) if (t.cups.length) t.dirtyFor += dt;
@@ -258,7 +261,7 @@ export class Cafe {
     if (K.holding === 'cup') return { ...SINK, y: 1.1, words: 'Cups go in the sink' };
     if (K.holding === 'drink') { const full = K.arms.length >= Math.min(K.limit, this.need()); return people.length ? (full || !this.stock.length || gapTo(p, STOCK.x, STOCK.z, STOCK.hw, STOCK.hd) > S.carry.reach ? { x: people[0].table.x, y: 1, z: people[0].table.z, words: 'Take the coffee to the table' }   : { ...counter, words: 'Pick up a coffee' }) : { ...counter, words: 'Pop that back on the counter' }; }
     const money = this.cash.nearest(p, 14); if (money) return { ...money, y: 0.3, words: 'Collect your tip' };
-    if (people.length && (this.stock.length || this.trays[0].length)) return { ...counter, words: 'Pick up a coffee' };
+    if (this.hooks.works() && people.length && (this.stock.length || this.trays[0].length)) return { ...counter, words: 'Pick up a coffee' };
     return null;
   }
 

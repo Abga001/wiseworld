@@ -63,6 +63,7 @@ export class Device {
   constructor(state, bills, hooks) {
     Object.assign(this, { state, bills, hooks }); this.panel = $('device'); this.kind = 'phone';
     $('phonebtn').addEventListener('click', () => { hooks.opened(); this.show(this.panel.hidden ? 'phone' : null); }); $('laptopbtn').addEventListener('click', () => { hooks.opened(); this.show(this.panel.hidden ? 'laptop' : null); });
+    for (const k of ['bills', 'ibay']) $('tab' + k).addEventListener('click', () => this.tab(k)); $('tabibay').textContent = S.ibay.name;
     $('devdone').addEventListener('click', () => this.show(null)); this.panel.addEventListener('click', e => { if (e.target === this.panel) this.show(null); });
     $('payall').addEventListener('click', () => { if (bills.pay(bills.due(), KINDS[this.kind].online)) this.fill(); }); $('findcash').addEventListener('click', () => { this.show(null); hooks.findCash(); });
     this.rows = {}; for (const [id, b] of Object.entries(BILLS)) {
@@ -70,7 +71,9 @@ export class Device {
       n.textContent = b.name; go.type = 'button'; go.addEventListener('click', () => { if (bills.pay([id], KINDS[this.kind].online)) this.fill(); }); row.append(n, c, go); $('billlist').append(row); this.rows[id] = { row, c, go };
     }
   }
-  show(kind) { this.panel.hidden = !kind; if (kind) { this.kind = kind; this.fill(); } }
+  show(kind) { this.panel.hidden = !kind; if (kind) { this.kind = kind; this.tab(this.bills.due().length || !this.app ? 'bills' : this.app); this.fill(); } else $('ibaypart').hidden = true; }
+  // Which app is open: your bills, or Ibay
+  tab(id) { this.app = id; $('billpart').hidden = id !== 'bills'; $('ibaypart').hidden = id === 'bills'; for (const k of ['bills', 'ibay']) $('tab' + k).className = k === id ? 'on' : ''; if (id === 'ibay') this.hooks.ibay(); }
   fill() {
     const s = this.state, K = KINDS[this.kind], due = this.bills.due(), all = this.bills.total(K.online), short = due.some(id => this.bills.cost(id, K.online) > s.bank);
     this.panel.className = K.online ? 'wide' : ''; $('devtitle').textContent = K.title; $('devbank').textContent = pounds(s.bank); $('devcash').textContent = pounds(s.money);

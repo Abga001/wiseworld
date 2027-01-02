@@ -1,9 +1,11 @@
 // Going inside tall buildings: front doors, lifts, stairs and every floor.
 // The floors are built far away from the town. Going through a door just moves you there and back.
+import { plate } from './rooms.js';
+export { plate };
 import * as THREE from './lib/three.min.js';
 import { SETTINGS as S } from './settings.js';
 import { box, tube, ball, seeded, canvasTexture } from './shapes.js';
-import { BUILDINGS, HOME, HOME_FLOORS, OFFICE_FLOORS, SOUTH } from './places.js';
+import { BUILDINGS, HOME, HOME_FLOORS, OFFICE_FLOORS, SOUTH, STATIONS, STATION_FLOOR } from './places.js';
 import { meshOf, moved, plantShapes } from './rooms.js';
 import { computerDesk } from './shops.js';
 import { clean } from './things.js';
@@ -30,12 +32,6 @@ function floor(scene, look, x0, z0, x1, z1) {
 }
 const tallWall = (look, len) => { const p = [box(len, 2.6, 0.2, look.dado, len / 2, 1.3, -0.08)], n = Math.max(1, Math.round(len / 0.5)), s = len / n; for (let i = 0; i < n; i++) p.push(box(s, 2.05, 0.05, look.wall[i % 2], (i + 0.5) * s, 1.55, 0.045)); p.push(box(len, 0.56, 0.1, look.dado, len / 2, 0.28, 0.06), box(len, 0.07, 0.15, look.rail, len / 2, 0.58, 0.07), box(len + 0.02, 0.12, 0.34, look.cap, len / 2, 2.62, 0)); return p; };
 const lowWall = (look, x0, z0, x1, z1) => { const lx = Math.abs(x1 - x0) || 0.24, lz = Math.abs(z1 - z0) || 0.24, x = (x0 + x1) / 2, z = (z0 + z1) / 2; return [box(lx, 0.5, lz, look.low, x, 0.25, z), box(lx + 0.1, 0.09, lz + 0.1, look.rail, x, 0.54, z)]; };
-export function plate(scene, x, y, z, w, h) {           // a sign you can rewrite
-  const cv = document.createElement('canvas'); cv.width = 256; cv.height = Math.round(256 * h / w); const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex })); m.position.set(x, y, z); scene.add(m);
-  return (text, bg = '#1f3a5e', ink = '#ffe9b0') => { const g = cv.getContext('2d'); g.fillStyle = bg; g.fillRect(0, 0, 256, cv.height); g.strokeStyle = '#d8b25a'; g.lineWidth = 8; g.strokeRect(4, 4, 248, cv.height - 8); g.fillStyle = ink; g.font = `900 ${Math.round(cv.height * 0.55)}px "Arial Black", "Helvetica Neue", Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 128, cv.height / 2 + 3, 232); tex.needsUpdate = true; m.visible = !!text; };
-}
-
 // The landing: lift on the left, stairs up in the middle, stairs down on the right.
 function landing(st, { up, down }) {
   const { L, N } = st, p = [], x = L + 1.5;
@@ -93,7 +89,7 @@ export class Inside {
   constructor(scene, solids, crowd, camera, runner, dog, hooks) {
     Object.assign(this, { scene, solids, crowd, camera, runner, dog, hooks }); this.at = null; this.busy = null; this.people = []; this.still = 0; this.seen = false; this.wants = null; this.last = {};
     HOME_FLOORS.forEach((st, f) => this.buildHome(st, f)); this.office = OFFICE_FLOORS.map((st, i) => this.buildOffice(st, i));
-    this.doors = [HOME, ...TOWERS]; this.cover = $('cover'); this.shownAs = ''; this.panel = $('lift');
+    this.doors = [HOME, ...TOWERS, ...STATIONS.filter(s => !s.open)]; this.cover = $('cover'); this.shownAs = ''; this.panel = $('lift');
     $('liftdone').addEventListener('click', () => this.show(false)); this.panel.addEventListener('click', e => { if (e.target === this.panel) this.show(false); });
   }
   // ---------- building the floors ----------
@@ -135,7 +131,7 @@ export class Inside {
   labelFlats(mine) { this.lets.forEach((say, f) => (f === mine ? say('YOUR FLAT', '#8a3f1f', '#fff1cf') : f > mine ? say('TO LET', '#2f8f58', '#ffffff') : say('TAKEN', '#5a4a44', '#e6d4ae'))); }
 
   // ---------- where am I? ----------
-  stage(b, f) { return b === HOME ? HOME_FLOORS[f] : OFFICE_FLOORS[layoutFor(b, f)]; }
+  stage(b, f) { return b.kind === 'station' ? STATION_FLOOR : b === HOME ? HOME_FLOORS[f] : OFFICE_FLOORS[layoutFor(b, f)]; }
   spot(b, f) { const i = layoutFor(b, f), st = OFFICE_FLOORS[i], [x, z] = OFFICES[i].spot; return { x: st.R + x, z: st.N + z }; }
   top(b) { return b === HOME ? 3 : b.floors; }
   is(b, f) { return !!this.at && this.at.b === b && (f === undefined || this.at.floor === f); }
@@ -170,6 +166,7 @@ export class Inside {
   }
   // People who work on this floor
   fill(b, f) {
+    if (b.kind === 'station') return;
     const i = layoutFor(b, f), D = OFFICES[i], st = OFFICE_FLOORS[i], g = this.office[i], add = (x, z, more) => this.people.push(this.crowd.add(this.crowd.anyone(), st.R + x, st.N + z, { staff: true, ...more }));
     g.name(b.name.toUpperCase(), ['#2f6fc9', '#7a3a28', '#22364e', '#2f7f78'][b.style]); g.floor(f ? `FLOOR ${f}` : 'GROUND');
     D.seats.forEach(([x, z], k) => { if ((k * 7 + f * 3) % 4) add(x, z, { sitting: true, yaw: i === 2 && k > 2 ? Math.PI : i === 2 ? 0 : i === 3 ? 0.8 : Math.PI }); }); if (D.staff) add(D.staff[0], D.staff[1], { yaw: D.staff[2] });
@@ -191,17 +188,18 @@ export class Inside {
     void calm; if (R.ride) { this.still = 0; return; }
     this.still = R.speed < 0.5 ? this.still + dt : 0;
     if (!this.at) {
-      for (const b of this.doors) { const e = b.faces === 'e', side = e ? p.z - b.z : p.x - b.x, out = e ? p.x - b.x : p.z - b.z; if (Math.abs(side) < 1 && out > 0 && out < 0.95 && (this.still > 0.25 || (out < 0.5 && (e ? -Math.sin(R.yaw) : -Math.cos(R.yaw)) > 0.6))) { this.go(b, 0, 'door'); return; } }
+      for (const b of this.doors) { const e = b.faces === 'e', side = e ? p.z - b.z : p.x - b.x, out = e ? p.x - b.x : p.z - b.z; if (Math.abs(side) < (b.wide || 1) && out > 0 && out < 0.95 && (this.still > 0.25 || (out < 0.5 && (e ? -Math.sin(R.yaw) : -Math.cos(R.yaw)) > 0.6))) { this.go(b, 0, 'door'); return; } }
       return;
     }
     const { b, floor, st } = this.at, x = p.x - st.L, z = p.z - st.N;
     if (floor === 0 && (p.z > SOUTH - 0.55 || (p.z > SOUTH - 1.05 && this.still > 0.2)) && Math.abs(x - 3.5) < 1.2) { this.go(null, 0, 'door'); return; }
+    if (b.kind === 'station') return;
     const byLift = Math.abs(x - 1.5) < 0.95 && z < 1.65; if (byLift && !this.seen) { this.seen = true; this.show(true); } else if (!byLift) { this.seen = false; if (!this.panel.hidden) this.show(false); }
     if (z < 1.75 && Math.abs(x - 3.75) < 0.72 && floor < this.top(b)) { this.go(b, floor + 1, 'up'); return; }
     if (z < 1.75 && Math.abs(x - 5.9) < 0.72 && floor > 0) { this.go(b, floor - 1, 'down'); return; }
     if (this.people.length && (this.chat -= dt) <= 0) { const q = pick(this.people); this.crowd.speak(q, pick(TALK), 2.6); this.chat = 6 + Math.random() * 7; }
   }
   // Climbing the stairs lifts you up a little.
-  height(p) { if (!this.at) return 0; const { st, floor, b } = this.at, x = p.x - st.L, z = p.z - st.N; return floor < this.top(b) && Math.abs(x - 3.75) < 0.72 && z < 2.3 ? Math.max(0, (2.3 - z) * 0.62) : 0; }
+  height(p) { if (!this.at || this.at.b.kind === 'station') return 0; const { st, floor, b } = this.at, x = p.x - st.L, z = p.z - st.N; return floor < this.top(b) && Math.abs(x - 3.75) < 0.72 && z < 2.3 ? Math.max(0, (2.3 - z) * 0.62) : 0; }
 }
 const TALK = ['Is it lunchtime yet?', 'Lovely view up here.', 'Has anyone seen my stapler?', 'The lift plays great music.', 'Oh, is that parcel for me?', 'Nice helmet!', 'One more email...', 'I take the stairs. Mostly.', 'Who ate my sandwich?', 'Meeting in five!'];

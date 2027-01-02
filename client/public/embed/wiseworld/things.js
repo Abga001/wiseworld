@@ -40,6 +40,8 @@ function shapesFor() {
   const W = '#ffffff', G = '#d8d4cc', bag = (w, h, d, c, c2) => [box(w, h, d, c, 0, h / 2, 0), box(w * 0.92, 0.02, d * 0.9, c2, 0, h, 0), box(0.035, 0.12, 0.03, c2, -w * 0.2, h + 0.05, 0), box(0.035, 0.12, 0.03, c2, w * 0.2, h + 0.05, 0), box(w * 0.4 + 0.03, 0.03, 0.03, c2, 0, h + 0.11, 0)];
   return {
     bag: { high: 0.4, count: 14, geo: clean([...bag(0.36, 0.3, 0.26, '#d8a568', '#a8743c'), box(0.2, 0.14, 0.01, '#1f8a55', 0, 0.16, 0.135), box(0.2, 0.14, 0.01, '#1f8a55', 0, 0.16, -0.135)]) },
+    log: { high: 0.27, count: 60, geo: clean([tube(0.13, 0.13, 0.9, 8, '#9a6236', 0, 0.13, 0, 0, 0, Math.PI / 2), tube(0.1, 0.1, 0.92, 8, '#e8c088', 0, 0.13, 0, 0, 0, Math.PI / 2), tube(0.05, 0.05, 0.93, 6, '#c8955c', 0, 0.13, 0, 0, 0, Math.PI / 2)]) },
+    crate: { high: S.warehouse.boxHigh, count: 30, tints: S.warehouse.colours, geo: clean([box(0.46, 0.36, 0.4, W, 0, 0.18, 0), box(0.48, 0.05, 0.12, '#f4f0e6', 0, 0.345, 0), box(0.12, 0.37, 0.41, '#e9e4d8', 0, 0.18, 0), box(0.16, 0.1, 0.42, '#8a8478', 0.12, 0.13, 0)]) },
     shoe: { high: 0.2, count: 60, tints: S.sneakers.colours, geo: clean([box(0.44, 0.15, 0.3, W, 0, 0.075, 0), box(0.47, 0.06, 0.33, G, 0, 0.165, 0), box(0.16, 0.07, 0.005, '#8c8c8c', 0, 0.08, 0.153)]) },
     gown: { high: 0.44, count: 60, tints: S.designer.colours, geo: clean([...bag(0.38, 0.33, 0.2, W, G), box(0.07, 0.33, 0.205, '#a8a49c', 0, 0.165, 0), box(0.2, 0.06, 0.21, '#a8a49c', 0, 0.28, 0)]) },
     drink: { high: S.carry.drinkHeight, count: 80, geo: clean([tube(0.135, 0.1, 0.25, 9, '#fbf6ea', 0, 0.125, 0), tube(0.131, 0.119, 0.09, 9, '#1f8a55', 0, 0.135, 0).scale(1.04, 1, 1.04),
@@ -55,7 +57,7 @@ export class Carry {
       k.copies = new Copies(scene, k.geo, k.count);
       for (let i = 0; i < k.count; i++) this.items.push({ kind, on: false, state: 'off', x: 0, y: 0, z: 0, yaw: 0, t: 0, size: 1 });
     }
-    this.arms = []; this.limit = S.carry.limits[0]; this.wait = 0; this.top = null;
+    this.arms = []; this.extra = 0; this.most = S.carry.limits[0]; this.wait = 0; this.top = null;
     this.sway = { x: 0, z: 0, vx: 0, vz: 0 }; this.pose = { x: 0, y: 0, z: 0, yaw: 0, rx: 0, rz: 0 };
   }
 
@@ -68,6 +70,8 @@ export class Carry {
   remove(b) { b.on = false; b.state = 'off'; }
   vanish(b, delay = 0) { b.state = 'leaving'; b.t = -delay; b.by = b.y; }
   get holding() { return this.arms.length ? this.arms[0].kind : null; }
+  get limit() { return this.most + this.extra; }
+  set limit(n) { this.most = n; }
   room(kind) { return this.wait <= 0 && this.arms.length < this.limit && (!this.arms.length || this.arms[0].kind === kind); }
 
   hop(b, state, to, done) { Object.assign(b, { state, t: 0, sx: b.x, sy: b.y, sz: b.z, syaw: b.yaw, to, done }); }
@@ -249,9 +253,10 @@ export class Extras {
 
   // spots: [x, z, size] for everyone else and the furniture
   update(dt, runner, dog, loaded, aim, calm, spots) {
+    if (this.off && !(aim && aim.must)) aim = null;                     // the arrow is switched off
     this.t += dt;
     const big = runner.ride ? runner.ride.size * 1.5 + 0.9 : 1.15, put = (i, x, z, sx, sz) => this.blobs.setMatrixAt(i, M.makeScale(sx, 1, sz).setPosition(x, 0.03, z));
-    put(0, runner.pos.x + 0.04, runner.pos.z - 0.04, big, big); put(1, dog.pos.x + 0.04, dog.pos.z - 0.04, runner.ride ? 0.0001 : 0.95, runner.ride ? 0.0001 : 0.95);
+    put(0, runner.pos.x + 0.04, runner.pos.z - 0.04, big, big); put(1, dog.pos.x + 0.04, dog.pos.z - 0.04, runner.ride || dog.away ? 0.0001 : 0.95, runner.ride || dog.away ? 0.0001 : 0.95);
     const fx = Math.sin(runner.yaw) * 0.53, fz = Math.cos(runner.yaw) * 0.53; put(2, runner.pos.x + fx, runner.pos.z + fz, loaded ? 0.95 : 0.0001, loaded ? 0.95 : 0.0001);
     let n = 3; for (const [x, z, s] of spots) if (n < 64) put(n++, x, z, s, s);
     this.blobs.count = n; this.blobs.instanceMatrix.needsUpdate = true;

@@ -8,7 +8,7 @@ const skinMat = new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 55,
 const lineMat = outlineMaterial(0.02);
 
 // bones: [name, parent, x, y, z]. parts: [bone name, shape].
-function makeRig(bones, parts, ready) {
+export function makeRig(bones, parts, ready) {
   const B = {}, list = [], where = {};
   for (const [name, parent, x, y, z] of bones) {
     const b = new THREE.Bone(); B[name] = b; list.push(b); where[name] = [x, y, z];
@@ -180,14 +180,18 @@ class Person {
 //  Biscuit
 // ------------------------------------------------------------
 export class Dog {
-  constructor(solids, x, z) {
-    const gold = '#f3b958', dark = '#cf7d2c', cream = '#fff0d2';
+  get D() { return S.dog; }
+  // Change into another dog (or cat), in the same place.
+  become(rig, size = 1) { const old = this.root, home = old && old.parent; Object.assign(this, rig); this.root.scale.setScalar(size); if (old) { this.root.visible = old.visible; if (home) { home.remove(old); home.add(this.root); } old.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.skeleton) o.skeleton.dispose(); }); } }
+  constructor(solids, x, z, look) { this.solids = solids; this.pos = new THREE.Vector3(x, 0, z); this.vel = new THREE.Vector3(); this.yaw = 0.9; this.trail = []; this.phase = 0; this.run = 0; this.sit = 0; this.t = 0; this.speed = 0; this.going = false; this.wear(look); }
+  wear({ g: gold, d: dark, c: cream, ears, spots } = { g: '#f3b958', d: '#cf7d2c', c: '#fff0d2' }) {
     const parts = [
       ['body', pill(0.155, 0.36, gold, 0, 0.42, 0, Math.PI / 2)], ['body', ball(0.13, cream, 0, 0.38, 0.2, 0.9, 1, 0.8, 8)],
       ['head', ball(0.2, gold, 0, 0.67, 0.34, 1, 0.96, 1, 12)], ['head', ball(0.1, cream, 0, 0.61, 0.5, 1.05, 0.8, 1, 9)],
       ['head', ball(0.048, '#1a1418', 0, 0.645, 0.59, 1.15, 0.9, 1, 7)],
       ['head', ball(0.03, '#1a1418', 0.085, 0.72, 0.505, 1, 1, 1, 6)], ['head', ball(0.03, '#1a1418', -0.085, 0.72, 0.505, 1, 1, 1, 6)],
-      ['earL', box(0.055, 0.21, 0.12, dark, 0.2, 0.65, 0.32)], ['earR', box(0.055, 0.21, 0.12, dark, -0.2, 0.65, 0.32)],
+      ['earL', ears ? box(0.11, 0.2, 0.05, dark, 0.13, 0.9, 0.32) : box(0.055, 0.21, 0.12, dark, 0.2, 0.65, 0.32)], ['earR', ears ? box(0.11, 0.2, 0.05, dark, -0.13, 0.9, 0.32) : box(0.055, 0.21, 0.12, dark, -0.2, 0.65, 0.32)],
+      ...(spots ? [['body', ball(0.1, dark, 0.09, 0.47, -0.05, 0.9, 0.9, 1.2, 7)], ['body', ball(0.08, dark, -0.1, 0.45, -0.17, 0.8, 1, 1.1, 7)], ['head', ball(0.09, dark, 0.1, 0.74, 0.4, 1, 1, 0.9, 7)]] : []),
       ['body', at(paint(new THREE.TorusGeometry(0.135, 0.028, 6, 12), '#d8322f'), 0, 0.53, 0.24, 0.9)],
       ['tail', pill(0.04, 0.2, gold, 0, 0.64, -0.36, -0.25)],
     ];
@@ -197,14 +201,12 @@ export class Dog {
       ['root', null, 0, 0, 0], ['body', 'root', 0, 0.4, 0], ['head', 'body', 0, 0.55, 0.26], ['earL', 'head', 0.19, 0.74, 0.32], ['earR', 'head', -0.19, 0.74, 0.32],
       ['tail', 'body', 0, 0.5, -0.32], ...legs.map(([n, lx, lz]) => [n, 'body', lx, 0.35, lz]),
     ], parts);
-    Object.assign(this, rig);
-    this.solids = solids; this.pos = new THREE.Vector3(x, 0, z); this.vel = new THREE.Vector3(); this.yaw = 0.9;
-    this.trail = []; this.phase = 0; this.run = 0; this.sit = 0; this.t = 0; this.speed = 0; this.going = false;
+    this.become(rig);
   }
 
   step(dt, runner) {
     if (!(dt > 0)) return;
-    const D = S.dog, P = runner.pos, T = this.trail;
+    const D = this.D, P = runner.pos, T = this.trail;
     // Follow the player's footprints, so he can never get stuck behind the fountain.
     const end = T[T.length - 1];
     if (!end || Math.hypot(P.x - end.x, P.z - end.z) > 0.35) T.push({ x: P.x, z: P.z });
@@ -242,7 +244,7 @@ export class Dog {
     const B = this.B; this.t += dt;
     this.root.position.copy(this.pos); this.root.rotation.y = this.yaw;
     this.run = mix(this.run, Math.min(1, this.speed / 4.5), 1 - Math.exp(-dt * 12));
-    this.sit = mix(this.sit, aboard || (runner.still > S.dog.sitAfter && this.speed < 0.2) ? 1 : 0, 1 - Math.exp(-dt * 8));
+    this.sit = mix(this.sit, aboard || (runner.still > this.D.sitAfter && this.speed < 0.2) ? 1 : 0, 1 - Math.exp(-dt * 8));
     this.phase += this.speed * dt * Math.PI * 2 / 0.95;
     const p = this.phase, r = Math.min(1, this.run * 2), g = this.run, sit = this.sit;
     B.root.position.y = Math.abs(Math.sin(p)) * 0.09 * g;

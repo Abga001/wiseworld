@@ -78,15 +78,20 @@ export class Rides {
   fits(id, x, z) { const A = this.solids.area; return Number.isFinite(x) && Number.isFinite(z) && x > A.x0 && x < A.x1 && z > A.z0 && z < A.z1 && this.solids.free(x, z, S.rides[id].size) && !Object.values(ROOMS).some(r => x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1); }
   place(q, y = 0, roll = 0) { q.g.position.set(q.x, y, q.z); q.g.rotation.set(0, q.yaw, roll, 'YXZ'); }
 
-  hopOn(id) { const q = this.list[id], R = this.runner; this.on = id; R.ride = S.rides[id]; R.path = null; R.pos.x = q.x; R.pos.z = q.z; R.yaw = q.yaw; R.vel.set(0, 0, 0); R.push = 0; this.hooks.on(id); }
+  hopOn(id) { const q = this.list[id], R = this.runner; this.on = id; R.ride = S.rides[id]; R.path = null; R.pos.x = q.x; R.pos.z = q.z; R.yaw = q.yaw; R.vel.set(0, 0, 0); R.push = 0; this.lastYaw = R.yaw; this.fromDoor = this.byDoor(); this.hooks.on(id); }
+  // Are you on a doorstep? If you hop on here, doors leave you alone until you've ridden away from them.
+  byDoor() { const p = this.runner.pos; return BUILDINGS.some(b => (b.kind === 'office' || b.kind === 'home') && Math.hypot(p.x - b.stand.x, p.z - b.stand.z) < 3.4) || Object.values(ROOMS).some(r => Math.hypot(p.x - r.door, p.z - r.z1 - 0.8) < 3.4); }
   hopOff() {
-    const id = this.on, q = this.list[id], R = this.runner; if (!id) return; this.on = null; R.ride = null; q.ready = false; q.x = R.pos.x; q.z = R.pos.z; q.yaw = R.yaw; this.place(q);
+    const id = this.on, q = this.list[id], R = this.runner; if (!id) return; this.on = null; R.ride = null; q.ready = false; q.x = R.pos.x; q.z = R.pos.z; q.yaw = R.yaw;
+    // At a front door, park it to one side, so it isn't in the way when you come out.
+    if (this.byDoor()) { const e = BUILDINGS.some(b => b.faces === 'e' && Math.hypot(q.x - b.stand.x, q.z - b.stand.z) < 3.4); for (const d of [2.9, -2.9, 3.8, -3.8, 4.8, -4.8]) { const x = q.x + (e ? 0.5 : d), z = q.z + (e ? d : 0.5); if (this.fits(id, x, z) && !Object.values(ROOMS).some(r => Math.hypot(x - r.door, z - r.z1 - 0.8) < 2.4)) { q.x = x; q.z = z; q.yaw = e ? 0 : Math.PI / 2; q.ready = true; break; } } }
+    this.place(q);
     // Step out to whichever side is clear, unless you're already on your way through a door.
     if (!this.atDoor()) for (const s of [1, -1]) { const d = KIT[id].near * 0.9, x = q.x + Math.cos(q.yaw) * d * s, z = q.z - Math.sin(q.yaw) * d * s; if (this.solids.free(x, z, S.player.bodyRadius)) { R.pos.x = x; R.pos.z = z; break; } }
     R.vel.set(0, 0, 0); this.hooks.off(id);
   }
   // Riding up to a shop door: the ride stays outside.
-  atDoor() { const p = this.runner.pos; if (BUILDINGS.some(b => (b.kind === 'office' || b.kind === 'home') && (b.faces === 'e' ? Math.abs(p.z - b.z) < 1.4 && p.x < b.x + 1.9 && Math.sin(this.runner.yaw) < -0.45 && p.x > b.x : Math.abs(p.x - b.x) < 1.4 && p.z < b.z + 1.9 && p.z > b.z))) return 'tower'; return Object.values(ROOMS).some(r => Math.abs(p.x - r.door) < 1.5 && p.z < r.z1 + 1.75 && p.z > r.z1 - 0.5); }
+  atDoor() { const p = this.runner.pos; if (BUILDINGS.some(b => (b.kind === 'office' || b.kind === 'home') && (b.faces === 'e' ? Math.abs(p.z - b.z) < 1.4 && p.x < b.x + 1.9 && Math.sin(this.runner.yaw) < -0.45 && p.x > b.x : Math.abs(p.x - b.x) < 1.4 && p.z < b.z + 1.9 && p.z > b.z && Math.cos(this.runner.yaw) < -0.45))) return 'tower'; return Object.values(ROOMS).some(r => Math.abs(p.x - r.door) < 1.5 && p.z < r.z1 + 1.75 && p.z > r.z1 - 0.5); }
 
   // Bring one to you, from the map.
   call(id) {
@@ -110,7 +115,7 @@ export class Rides {
       let turn = Math.atan2(Math.sin(R.yaw - this.lastYaw), Math.cos(R.yaw - this.lastYaw)) / Math.max(dt, 0.001); this.lastYaw = R.yaw;
       const max = this.on === 'car' ? 0.06 : 0.3; turn = Math.max(-max, Math.min(max, -turn * R.speed * (this.on === 'car' ? 0.0016 : 0.01))); this.lean += (turn - this.lean) * (1 - Math.exp(-dt * 9));
       this.place(q, calm ? 0 : Math.abs(Math.sin(this.t * 14)) * 0.012 * Math.min(1, R.speed / 4), this.lean);
-      const door = this.atDoor(); if (door === 'tower' ? R.speed < 9 && (Math.sin(R.yaw) < -0.45 || Math.cos(R.yaw) < -0.45) : door && Math.cos(R.yaw) < -0.45) this.hopOff();
+      if (this.fromDoor && !this.byDoor()) this.fromDoor = false; const door = !this.fromDoor && this.atDoor(); if (door === 'tower' ? R.speed < 9 : door && Math.cos(R.yaw) < -0.45) this.hopOff();
     } else this.lastYaw = R.yaw;
   }
   // Put the rider and the dog in their seats.

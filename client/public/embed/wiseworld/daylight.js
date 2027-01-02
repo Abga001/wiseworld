@@ -32,9 +32,9 @@ export class Daylight {
   get hour() { return this.state.clock; }
   get late() { return this.hour >= 19 || this.hour < 6; }
   words() { const h = Math.floor(this.hour), m = Math.floor(this.hour % 1 * 6) * 10; return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; }
-  tick(dt) { this.state.clock = (this.state.clock + dt * 24 / (S.day.minutes * 60)) % 24; }
+  tick(dt) { const was = this.state.clock; this.state.clock = (was + dt * 24 / (S.day.minutes * 60)) % 24; if (this.state.clock < was) this.state.days++; }
   // Going to bed: wake in the morning, or after a nap, in the evening.
-  sleep() { this.state.clock = this.late ? 7 : 19.6; }
+  sleep() { if (this.late && this.hour > 7) this.state.days++; this.state.clock = this.late ? 7 : 19.6; }
 
   paint(dt, p, indoors, riding, yaw) {
     const h = this.hour; let i = 0; while (i < LOOKS.length - 2 && LOOKS[i + 1].h <= h) i++; const a = LOOKS[i], b = LOOKS[i + 1], k = Math.min(1, Math.max(0, (h - a.h) / (b.h - a.h))), N = this.now, W = this.world, mix = (x, y) => x + (y - x) * k;
@@ -42,9 +42,9 @@ export class Daylight {
     this.scene.background.copy(N.sky.copy(a.sky).lerp(b.sky, k));
     W.hemi.color.copy(N.up.copy(a.up).lerp(b.up, k)).lerp(LIT.up, lit); W.hemi.groundColor.copy(N.down.copy(a.down).lerp(b.down, k)).lerp(LIT.down, lit); W.hemi.intensity = mix(a.bright, b.bright) + (LIT.bright - mix(a.bright, b.bright)) * lit;
     W.sun.color.copy(N.sun.copy(a.sun).lerp(b.sun, k)).lerp(LIT.sun, lit); W.sun.intensity = mix(a.strong, b.strong) + (LIT.strong - mix(a.strong, b.strong)) * lit;
-    const on = Math.max(0, Math.min(1, (dark - 0.18) / 0.5)); this.night.value = on; W.waterMat.color.copy(WHITE).lerp(DARKWATER, dark * 0.85); for (const c of this.clouds) c.color.set('#dff0f6').lerp(DARKCLOUD, dark * 0.85);
+    const on = Math.max(0, Math.min(1, (dark - 0.18) / 0.5)), ease = 1 - Math.exp(-dt * 3); this.seeing = (this.seeing || 0) + ((this.cat ? 1 : 0) - (this.seeing || 0)) * ease; this.gloom = (this.gloom || 0) + ((this.woods ? 1 : 0) - (this.gloom || 0)) * ease; if (!indoors) { const k = on * (1 - this.indoor), dim = 1 - (1 - S.darkWoods) * this.gloom * (1 - this.seeing); W.hemi.intensity *= 1 + k * (dim * (1 + this.seeing * S.cat.sees) - 1); W.sun.intensity *= 1 + k * (dim - 1); } this.mine.scale.setScalar(1 + this.seeing * 0.9); this.night.value = on; W.waterMat.color.copy(WHITE).lerp(DARKWATER, dark * 0.85); for (const c of this.clouds) c.color.set('#dff0f6').lerp(DARKCLOUD, dark * 0.85);
     this.pools.material.opacity = on * 0.62; this.rooms.material.opacity = on * 0.2; this.spill.material.opacity = on * 0.5; for (const q of [this.pools, this.rooms, this.spill, this.bulbs]) q.visible = on > 0.02;
-    this.mine.visible = on > 0.02 && !indoors; this.mine.material.opacity = on * 0.34; this.mine.position.set(p.x, 0.028, p.z); this.beam.visible = !!riding && on > 0.02; if (riding) { this.beam.material.opacity = on * 0.75; this.beam.position.set(p.x + Math.sin(yaw) * (riding === 'car' ? 1 : 0.2), 0, p.z + Math.cos(yaw) * (riding === 'car' ? 1 : 0.2)); this.beam.rotation.y = yaw; }
+    this.mine.visible = on > 0.02 && !indoors; this.mine.material.opacity = on * (0.34 + this.seeing * 0.2); this.mine.position.set(p.x, 0.028, p.z); this.beam.visible = !!riding && on > 0.02; if (riding) { this.beam.material.opacity = on * 0.75; this.beam.position.set(p.x + Math.sin(yaw) * (riding === 'car' ? 1 : 0.2), 0, p.z + Math.cos(yaw) * (riding === 'car' ? 1 : 0.2)); this.beam.rotation.y = yaw; }
     const t = this.words() + on; if (t !== this.shown) { this.shown = t; $('clocktext').textContent = this.words(); $('clock').classList.toggle('moon', dark > 0.5); }
   }
 }
