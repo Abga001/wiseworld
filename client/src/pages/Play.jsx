@@ -1,37 +1,38 @@
 // The games page: every WiseWorld game in one place.
-// Card pictures are the WiseStation cases (800x800 webp in public/play-thumbs).
+// Card pictures are screenshots of each game's start screen (800x800 webp in public/play-thumbs).
+// The WiseStation cases (*-case.webp) are still there for the parked games and for adverts.
 import { Link } from 'react-router-dom'
 import ui from '../styles/ui.module.css'
 import s from './Play.module.css'
 
 const GAMES = [
   {
-    to: '/play/daily-shift', thumb: '/play-thumbs/daily-shift-case.webp', name: 'Daily Shift', bg: '#F2B705', ink: '#000',
+    to: '/play/daily-shift', thumb: '/play-thumbs/daily-shift.webp', name: 'Daily Shift', bg: '#F2B705', ink: '#000',
     line: 'Ten tiny job games, a new mix every day.',
     about: 'Trim a CV, spot the typo, dodge a scam advert and survive the boss interview. Keep your streak going.',
   },
   {
-    to: '/play/paper-plane', thumb: '/play-thumbs/paper-plane-case.webp', name: 'Paper Plane', bg: '#2B5FB4', ink: '#fff',
+    to: '/play/paper-plane', thumb: '/play-thumbs/paper-plane.webp', name: 'Paper Plane', bg: '#2B5FB4', ink: '#fff',
     line: 'Your CV is a paper plane. Tap to keep it flying.',
     about: 'Pick your field, collect skills and get from Sent to Offer. Then dare a friend to beat your score.',
   },
   {
-    to: '/play/match', thumb: '/play-thumbs/its-a-match-case.webp', name: "It's a Match!", bg: '#2B5FB4', ink: '#fff', isNew: true,
+    to: '/play/match', thumb: '/play-thumbs/its-a-match.webp', name: "It's a Match!", bg: '#2B5FB4', ink: '#fff', isNew: true,
     line: 'Match three. Get ahead.',
     about: "Swap briefcases, CVs and grad caps to build combos. Beat today's 60-second target or play endless Classic.",
   },
   {
-    to: '/play/rush-hour', thumb: '/play-thumbs/rush-hour-case.webp', name: 'Rush Hour Interview', bg: '#1a5c3a', ink: '#fff', isNew: true,
+    to: '/play/rush-hour', thumb: '/play-thumbs/rush-hour.webp', name: 'Rush Hour Interview', bg: '#1a5c3a', ink: '#fff', isNew: true,
     line: "You're late. Run.",
     about: 'Dodge taxis, jump the cones and slide under scaffolding to reach a hospital shift, a site induction or an interview before the doors close.',
   },
   {
-    to: '/play/top-of-the-pile', thumb: '/play-thumbs/top-of-the-pile-case.webp', name: 'Top of the Pile', bg: '#3a2a1c', ink: '#f6e9c8', isNew: true,
+    to: '/play/top-of-the-pile', thumb: '/play-thumbs/top-of-the-pile.webp', name: 'Top of the Pile', bg: '#3a2a1c', ink: '#f6e9c8', isNew: true,
     line: 'Tap to stack the CVs. Don\u2019t let them tear.',
     about: 'One tap drops each CV on the pile. Whatever hangs over gets torn off. Climb from Reception to outer space, then dare a friend.',
   },
   {
-    to: '/play/wiseworld', thumb: '/play-thumbs/wiseworld-cartridge.webp', name: 'WiseWorld', bg: '#2a1b12', ink: '#fff3d8', badge: 'EARLY TEST',
+    to: '/play/wiseworld', thumb: '/play-thumbs/wiseworld.webp', name: 'WiseWorld', bg: '#2a1b12', ink: '#fff3d8', badge: 'EARLY TEST',
     line: 'A little town to work your way up in.',
     about: 'Wait tables, make deliveries and get hired, then save up for a bike, a scooter and a car. Still being built: things may break and saves may be reset.',
   },

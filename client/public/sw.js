@@ -3,7 +3,7 @@
 // - /assets/*: file names change with every build, so a saved copy is always right.
 // - Listings and guides (GET /api/...): network first, saved copy when offline.
 // Accounts (/api/auth) are never saved.
-const VERSION = 'ww-v15';
+const VERSION = 'ww-v16';
 const SHELL = `${VERSION}-shell`;
 const ASSETS = `${VERSION}-assets`;
 const DATA = `${VERSION}-data`;
